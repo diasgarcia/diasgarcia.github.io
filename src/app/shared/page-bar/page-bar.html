@@ -1,0 +1,13 @@
+<div class="page-bar" data-testid="page-bar">
+  <a
+    class="home-link"
+    data-testid="page-bar-home"
+    [routerLink]="homeRoute()"
+    [attr.aria-label]="localeStore.copy().home.backHome"
+    [attr.title]="localeStore.copy().home.backHome"
+  >
+    <app-icon name="home" [size]="16" />
+  </a>
+
+  <app-locale-theme-controls [enRoute]="enRoute()" [ptRoute]="ptRoute()" />
+</div>

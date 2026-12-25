@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.marquee-track {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  &.is-scrolling {
+    text-overflow: clip;
+
+    .marquee-inner {
+      display: inline-block;
+      will-change: transform;
+    }
+  }
+}
+
+.marquee-inner {
+  display: inline;
+}

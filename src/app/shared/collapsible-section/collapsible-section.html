@@ -1,0 +1,67 @@
+@let key = sectionKey() || listId();
+
+<section
+  class="simple-section"
+  [attr.aria-labelledby]="headingId()"
+  [attr.data-testid]="'section-' + key"
+>
+  <h2
+    class="simple-section-title"
+    [id]="headingId()"
+    [attr.data-testid]="'section-' + key + '-heading'"
+  >
+    {{ heading() }}
+  </h2>
+
+  <div
+    class="collapsible-body"
+    [class.is-collapsed]="hasMore() && !expanded()"
+    [class.is-compact]="compact()"
+    [id]="listId()"
+    [attr.data-testid]="'section-' + key + '-body'"
+  >
+    <div
+      class="collapsible-preview"
+      [class.has-more]="hasMore() && expanded()"
+      [attr.data-testid]="'section-' + key + '-preview'"
+    >
+      <ng-content select="[preview]" />
+    </div>
+
+    @if (hasMore()) {
+      <div
+        class="disclosure"
+        [class.is-open]="expanded()"
+        [attr.aria-hidden]="!expanded()"
+        [attr.inert]="expanded() ? null : ''"
+        [attr.data-testid]="'section-' + key + '-extra'"
+      >
+        <div class="disclosure-inner">
+          <ng-content select="[extra]" />
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (hasMore()) {
+    <button
+      type="button"
+      class="group-toggle"
+      [attr.aria-expanded]="expanded()"
+      [attr.aria-controls]="listId()"
+      [attr.data-testid]="'section-' + key + '-toggle'"
+      (click)="toggled.emit()"
+    >
+      <span>
+        @if (expanded()) {
+          {{ localeStore.copy().projects.showLess }}
+        } @else {
+          {{ localeStore.copy().projects.showMore }} ({{ totalCount() }})
+        }
+      </span>
+      <span class="toggle-chevron" [class.is-rotated]="expanded()">
+        <app-icon name="chevron-down" [size]="14" />
+      </span>
+    </button>
+  }
+</section>

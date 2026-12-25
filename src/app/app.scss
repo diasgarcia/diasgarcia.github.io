@@ -1,0 +1,13 @@
+.site-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-main {
+  flex: 1 0 auto;
+
+  &:focus {
+    outline: none;
+  }
+}

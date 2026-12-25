@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+
+.collapsible-body {
+  display: flex;
+  flex-direction: column;
+
+  &.is-collapsed .collapsible-preview {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 5.25rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 5.25rem), transparent 100%);
+  }
+
+  &.is-collapsed.is-compact .collapsible-preview {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3.75rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 3.75rem), transparent 100%);
+  }
+}
+
+.collapsible-preview {
+  display: flex;
+  flex-direction: column;
+}
