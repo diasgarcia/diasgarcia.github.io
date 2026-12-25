@@ -230,7 +230,7 @@ async function main() {
     {
       dir: ['pt'],
       lang: 'pt-BR',
-      title: 'Rafael Dias Garcia — Engenharia de Software & Desenvolvimento Fullstack',
+      title: 'Rafael Dias Garcia',
       description:
         'Portfólio e artigos técnicos de Rafael Dias Garcia. Desenvolvedor Fullstack na CWI Software, graduando em Engenharia de Software (UNIFIO), pesquisa PIBIC/CNPq e projetos open-source em Angular, Rust e Python.',
       url: `${SITE_URL}/pt`,

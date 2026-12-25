@@ -88,7 +88,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       toggleThemeDark: 'Ativar tema escuro',
     },
     seo: {
-      homeTitle: 'Rafael Dias Garcia — Engenharia de Software & Desenvolvimento Fullstack',
+      homeTitle: 'Rafael Dias Garcia',
       homeDescription:
         'Portfólio e artigos técnicos de Rafael Dias Garcia. Desenvolvedor Fullstack na CWI Software, graduando em Engenharia de Software (UNIFIO), pesquisa PIBIC/CNPq e projetos open-source em Angular, Rust e Python.',
       projectsTitle: 'Projetos — Rafael Dias Garcia',
@@ -169,7 +169,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       toggleThemeDark: 'Switch to dark theme',
     },
     seo: {
-      homeTitle: 'Rafael Dias Garcia — Software Engineering & Fullstack Development',
+      homeTitle: 'Rafael Dias Garcia',
       homeDescription:
         'Portfolio and technical writing by Rafael Dias Garcia. Fullstack Developer at CWI Software, Software Engineering undergraduate (UNIFIO), PIBIC/CNPq researcher, and open-source builder in Angular, Rust, and Python.',
       projectsTitle: 'Projects — Rafael Dias Garcia',
