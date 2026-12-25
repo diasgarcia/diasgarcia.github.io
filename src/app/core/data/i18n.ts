@@ -1,0 +1,243 @@
+import { Locale } from '../models/locale';
+
+export interface UiCopy {
+  skipToContent: string;
+  nav: {
+    projects: string;
+    writing: string;
+    about: string;
+    toggleThemeLight: string;
+    toggleThemeDark: string;
+  };
+  seo: {
+    homeTitle: string;
+    homeDescription: string;
+    projectsTitle: string;
+    projectsDescription: string;
+    articlesTitle: string;
+    articlesDescription: string;
+    aboutTitle: string;
+    aboutDescription: string;
+  };
+  home: {
+    bioLabel: string;
+    bioDefault: string;
+    bioLong: string;
+    projectsTitle: string;
+    viewAllProjects: string;
+    articlesTitle: string;
+    viewAllArticles: string;
+    contactTitle: string;
+    artAlt: string;
+    backHome: string;
+  };
+  projects: {
+    pageTitle: string;
+    filterCwi: string;
+    filterPublic: string;
+    filterHomelab: string;
+    showMore: string;
+    showLess: string;
+  };
+  writing: {
+    pageTitle: string;
+    readingUnit: string;
+    empty: string;
+    loading: string;
+    error: string;
+    retry: string;
+    languageNotice: string;
+    backToList: string;
+    previousArticle: string;
+    nextArticle: string;
+    notFoundTitle: string;
+    notFoundBody: string;
+  };
+  about: {
+    pageTitle: string;
+    experienceTitle: string;
+    educationTitle: string;
+    certificatesTitle: string;
+  };
+  contact: {
+    formToggle: string;
+    formNote: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    submit: string;
+    submitting: string;
+    success: string;
+    error: string;
+    sendAnother: string;
+  };
+  footer: {
+    sourceCode: string;
+  };
+}
+
+export const UI_COPY: Record<Locale, UiCopy> = {
+  'pt-BR': {
+    skipToContent: 'Ir para o conteúdo principal',
+    nav: {
+      projects: 'Projetos',
+      writing: 'Artigos',
+      about: 'Trajetória',
+      toggleThemeLight: 'Ativar tema claro',
+      toggleThemeDark: 'Ativar tema escuro',
+    },
+    seo: {
+      homeTitle: 'Rafael Dias Garcia — Engenharia de Software & Desenvolvimento Fullstack',
+      homeDescription:
+        'Portfólio e artigos técnicos de Rafael Dias Garcia. Desenvolvedor Fullstack na CWI Software, graduando em Engenharia de Software (UNIFIO), pesquisa PIBIC/CNPq e projetos open-source em Angular, Rust e Python.',
+      projectsTitle: 'Projetos — Rafael Dias Garcia',
+      projectsDescription:
+        'Projetos públicos em Angular, Rust e Python (Tech Skills Brasil, Audile, Thoth, Partituras MCP, MeVeUm), atuação na CWI (OpenCode, Logos, MCP) e homelab no Galaxy M51.',
+      articlesTitle: 'Artigos — Rafael Dias Garcia',
+      articlesDescription:
+        'Artigos técnicos e notas de estudo sobre engenharia de software, desenvolvimento fullstack, sistemas financeiros, testes automatizados, Java, Go e SQL.',
+      aboutTitle: 'Trajetória — Rafael Dias Garcia',
+      aboutDescription:
+        'Experiência na CWI Software, pesquisa PIBIC/CNPq na UNIFIO, formação em Engenharia de Software, Conservatório de Tatuí e certificados.',
+    },
+    home: {
+      bioLabel: 'Bio',
+      bioDefault: 'Resumo',
+      bioLong: 'Completa',
+      projectsTitle: 'Projetos',
+      viewAllProjects: 'Ver todos os projetos',
+      articlesTitle: 'Artigos',
+      viewAllArticles: 'Todos os artigos',
+      contactTitle: 'Contato',
+      artAlt:
+        'Ilustração de uma janela aberta para uma cidade com balão e pássaros, violão clássico, caderno de partituras, xícara e flores',
+      backHome: 'Voltar ao início',
+    },
+    projects: {
+      pageTitle: 'Projetos',
+      filterCwi: 'CWI',
+      filterPublic: 'Públicos',
+      filterHomelab: 'Homelab',
+      showMore: 'Ver mais',
+      showLess: 'Ver menos',
+    },
+    writing: {
+      pageTitle: 'Artigos',
+      readingUnit: 'min de leitura',
+      empty: 'Nenhum artigo publicado ainda.',
+      loading: 'Carregando artigos…',
+      error: 'Não foi possível carregar os artigos agora.',
+      retry: 'Tentar novamente',
+      languageNotice: 'Os artigos são escritos originalmente em português.',
+      backToList: 'Voltar aos artigos',
+      previousArticle: 'Artigo anterior',
+      nextArticle: 'Próximo artigo',
+      notFoundTitle: 'Artigo não encontrado',
+      notFoundBody: 'O endereço acessado não corresponde a nenhum texto publicado.',
+    },
+    about: {
+      pageTitle: 'Trajetória',
+      experienceTitle: 'Experiência',
+      educationTitle: 'Formação acadêmica',
+      certificatesTitle: 'Certificados',
+    },
+    contact: {
+      formToggle: 'Enviar mensagem',
+      formNote: 'Mensagem direta via Formspree.',
+      emailLabel: 'Seu e-mail',
+      emailPlaceholder: 'voce@exemplo.com',
+      messageLabel: 'Mensagem',
+      messagePlaceholder: 'Escreva sua mensagem…',
+      submit: 'Enviar',
+      submitting: 'Enviando…',
+      success: 'Mensagem enviada. Retorno assim que possível.',
+      error: 'Não foi possível enviar agora. Tente novamente ou chame pelo LinkedIn.',
+      sendAnother: 'Enviar outra',
+    },
+    footer: {
+      sourceCode: 'Código-fonte',
+    },
+  },
+  en: {
+    skipToContent: 'Skip to main content',
+    nav: {
+      projects: 'Projects',
+      writing: 'Articles',
+      about: 'Background',
+      toggleThemeLight: 'Switch to light theme',
+      toggleThemeDark: 'Switch to dark theme',
+    },
+    seo: {
+      homeTitle: 'Rafael Dias Garcia — Software Engineering & Fullstack Development',
+      homeDescription:
+        'Portfolio and technical writing by Rafael Dias Garcia. Fullstack Developer at CWI Software, Software Engineering undergraduate (UNIFIO), PIBIC/CNPq researcher, and open-source builder in Angular, Rust, and Python.',
+      projectsTitle: 'Projects — Rafael Dias Garcia',
+      projectsDescription:
+        'Public projects in Angular, Rust, and Python (Tech Skills Brasil, Audile, Thoth, Partituras MCP, MeVeUm), CWI engineering work (OpenCode, Logos, MCP), and a Galaxy M51 home server.',
+      articlesTitle: 'Articles — Rafael Dias Garcia',
+      articlesDescription:
+        'Technical notes and articles on software engineering, fullstack development, financial systems, automated testing, Java, Go, and SQL.',
+      aboutTitle: 'Background — Rafael Dias Garcia',
+      aboutDescription:
+        'Work experience at CWI Software, CNPq research at UNIFIO, Software Engineering studies, Conservatory of Tatuí, and certificates.',
+    },
+    home: {
+      bioLabel: 'Bio',
+      bioDefault: 'Default',
+      bioLong: 'Long',
+      projectsTitle: 'Projects',
+      viewAllProjects: 'View all projects',
+      articlesTitle: 'Articles',
+      viewAllArticles: 'All articles',
+      contactTitle: 'Contact',
+      artAlt:
+        'Illustration of an open window overlooking a town with a hot air balloon and birds, a classical guitar, sheet music notebook, cup, and wildflowers',
+      backHome: 'Back home',
+    },
+    projects: {
+      pageTitle: 'Projects',
+      filterCwi: 'CWI',
+      filterPublic: 'Public',
+      filterHomelab: 'Homelab',
+      showMore: 'Show more',
+      showLess: 'Show less',
+    },
+    writing: {
+      pageTitle: 'Articles',
+      readingUnit: 'min read',
+      empty: 'No articles published yet.',
+      loading: 'Loading articles…',
+      error: 'Could not load articles right now.',
+      retry: 'Try again',
+      languageNotice: 'Articles are written in Brazilian Portuguese.',
+      backToList: 'Back to articles',
+      previousArticle: 'Previous article',
+      nextArticle: 'Next article',
+      notFoundTitle: 'Article not found',
+      notFoundBody: 'The requested URL does not match any published article.',
+    },
+    about: {
+      pageTitle: 'Background',
+      experienceTitle: 'Experience',
+      educationTitle: 'Education',
+      certificatesTitle: 'Certificates',
+    },
+    contact: {
+      formToggle: 'Send a note',
+      formNote: 'Direct message via Formspree.',
+      emailLabel: 'Your email',
+      emailPlaceholder: 'you@example.com',
+      messageLabel: 'Message',
+      messagePlaceholder: 'Write your message…',
+      submit: 'Send',
+      submitting: 'Sending…',
+      success: 'Message sent. I will reply as soon as possible.',
+      error: 'Could not send right now. Please try again or reach out on LinkedIn.',
+      sendAnother: 'Send another',
+    },
+    footer: {
+      sourceCode: 'Source code',
+    },
+  },
+};

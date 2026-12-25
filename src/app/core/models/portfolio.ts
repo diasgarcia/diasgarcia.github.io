@@ -1,0 +1,79 @@
+import { LocalizedText } from './locale';
+
+export type IconName =
+  | 'arrow-up-right'
+  | 'arrow-left'
+  | 'arrow-right'
+  | 'chevron-down'
+  | 'chevron-up'
+  | 'home'
+  | 'github'
+  | 'linkedin'
+  | 'huggingface'
+  | 'kaggle'
+  | 'rss'
+  | 'sun'
+  | 'moon'
+  | 'terminal'
+  | 'server'
+  | 'file-text'
+  | 'check'
+  | 'mail'
+  | 'menu'
+  | 'x';
+
+export interface ProjectLink {
+  label: LocalizedText;
+  url: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  name: string | LocalizedText;
+  icon?: string;
+  year: string;
+  kind: 'public' | 'homelab';
+  summary: LocalizedText;
+  detail: LocalizedText;
+  stack: string[];
+  links: ProjectLink[];
+}
+
+export interface CwiWorkItem {
+  id: string;
+  name: string | LocalizedText;
+  role: LocalizedText;
+  summary: LocalizedText;
+  stack: string[];
+}
+
+export interface ExperienceItem {
+  period: LocalizedText;
+  organization: string;
+  role: LocalizedText;
+  summary: LocalizedText;
+  current?: boolean;
+}
+
+export interface EducationItem {
+  period: LocalizedText;
+  institution: string;
+  degree: LocalizedText;
+  detail: LocalizedText;
+  current?: boolean;
+}
+
+export interface CertificateItem {
+  title: string;
+  issuer: string;
+  file: string;
+}
+
+export interface SocialLink {
+  id: string;
+  label: string;
+  handle: string;
+  url: string;
+  icon: IconName;
+  external: boolean;
+}

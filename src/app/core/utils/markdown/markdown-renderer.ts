@@ -1,0 +1,113 @@
+import hljs from 'highlight.js/lib/core';
+import bash from 'highlight.js/lib/languages/bash';
+import css from 'highlight.js/lib/languages/css';
+import go from 'highlight.js/lib/languages/go';
+import java from 'highlight.js/lib/languages/java';
+import javascript from 'highlight.js/lib/languages/javascript';
+import json from 'highlight.js/lib/languages/json';
+import plaintext from 'highlight.js/lib/languages/plaintext';
+import python from 'highlight.js/lib/languages/python';
+import rust from 'highlight.js/lib/languages/rust';
+import sql from 'highlight.js/lib/languages/sql';
+import typescript from 'highlight.js/lib/languages/typescript';
+import xml from 'highlight.js/lib/languages/xml';
+import yaml from 'highlight.js/lib/languages/yaml';
+import { Marked } from 'marked';
+
+hljs.registerLanguage('bash', bash);
+hljs.registerLanguage('sh', bash);
+hljs.registerLanguage('css', css);
+hljs.registerLanguage('go', go);
+hljs.registerLanguage('java', java);
+hljs.registerLanguage('javascript', javascript);
+hljs.registerLanguage('js', javascript);
+hljs.registerLanguage('json', json);
+hljs.registerLanguage('plaintext', plaintext);
+hljs.registerLanguage('text', plaintext);
+hljs.registerLanguage('python', python);
+hljs.registerLanguage('py', python);
+hljs.registerLanguage('rust', rust);
+hljs.registerLanguage('sql', sql);
+hljs.registerLanguage('typescript', typescript);
+hljs.registerLanguage('ts', typescript);
+hljs.registerLanguage('xml', xml);
+hljs.registerLanguage('html', xml);
+hljs.registerLanguage('yaml', yaml);
+hljs.registerLanguage('yml', yaml);
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+export function stripFrontmatter(raw: string): string {
+  const normalized = raw.replace(/^\uFEFF/, '');
+  const match = normalized.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
+  return match ? normalized.slice(match[0].length) : normalized;
+}
+
+export function stripLeadingH1(markdown: string): string {
+  return markdown.replace(/^\s*#\s+.+(?:\r?\n){1,2}/, '');
+}
+
+export function resolveArticleAssetUrl(url: string, articleFile: string): string {
+  if (!url) return url;
+  if (/^(https?:|mailto:|tel:|#|\/|data:)/i.test(url)) {
+    return url;
+  }
+
+  const normalized = url.replace(/^\.\//, '');
+  if (/^\d{4}\/\d{2}\/\d{2}\//.test(normalized)) {
+    return `/artigos/${normalized}`;
+  }
+
+  const lastSlash = articleFile.lastIndexOf('/');
+  const baseDir = lastSlash === -1 ? '' : articleFile.slice(0, lastSlash + 1);
+  return `/artigos/${baseDir}${normalized}`;
+}
+
+function rewriteInlineHtmlAssetUrls(html: string, articleFile: string): string {
+  return html.replace(/(<img\b[^>]*?\bsrc=["'])([^"']+)(["'])/gi, (_match, prefix: string, src: string, suffix: string) => {
+    return `${prefix}${resolveArticleAssetUrl(src, articleFile)}${suffix}`;
+  });
+}
+
+export function renderArticleMarkdown(rawMarkdown: string, articleFile: string): string {
+  const withoutFrontmatter = stripFrontmatter(rawMarkdown);
+  const body = stripLeadingH1(withoutFrontmatter);
+
+  const parser = new Marked({
+    gfm: true,
+    breaks: false,
+    renderer: {
+      code({ text, lang }) {
+        const language = lang?.trim().toLowerCase() ?? '';
+        const highlighted =
+          language && hljs.getLanguage(language)
+            ? hljs.highlight(text, { language }).value
+            : escapeHtml(text);
+        const langClass = language ? ` language-${escapeHtml(language)}` : '';
+        return `<pre><code class="hljs${langClass}">${highlighted}</code></pre>\n`;
+      },
+      image({ href, title, text }) {
+        const resolved = resolveArticleAssetUrl(href, articleFile);
+        const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
+        return `<img src="${escapeHtml(resolved)}" alt="${escapeHtml(text)}" loading="lazy" decoding="async"${titleAttr}>`;
+      },
+      link({ href, title, tokens }) {
+        const label = this.parser.parseInline(tokens);
+        const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
+        const external = /^https?:\/\//i.test(href);
+        const relAttr = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a href="${escapeHtml(href)}"${titleAttr}${relAttr}>${label}</a>`;
+      },
+    },
+  });
+
+  const html = parser.parse(body);
+  const rendered = typeof html === 'string' ? html : '';
+  return rewriteInlineHtmlAssetUrls(rendered, articleFile);
+}
