@@ -1,0 +1,19 @@
+<a
+  class="article-row"
+  [class.has-border]="showBorder()"
+  [routerLink]="link()"
+  [attr.data-testid]="'article-row-' + article().id"
+>
+  @if (marquee()) {
+    <app-marquee-title class="article-title" data-testid="article-row-title" [text]="title()" />
+  } @else {
+    <span class="article-title" data-testid="article-row-title">{{ title() }}</span>
+  }
+  <time
+    class="article-date tabular-nums"
+    data-testid="article-row-date"
+    [attr.datetime]="article().date"
+  >
+    {{ formattedDate() }}
+  </time>
+</a>

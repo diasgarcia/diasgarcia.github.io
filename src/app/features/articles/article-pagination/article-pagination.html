@@ -1,0 +1,35 @@
+@if (previous() || next()) {
+  <nav class="article-pagination" aria-label="Adjacent articles" data-testid="article-pagination">
+    <div class="pagination-slot">
+      @if (previous(); as prev) {
+        <a
+          class="pagination-link"
+          data-testid="article-pagination-prev"
+          [routerLink]="linkOf(prev.id)"
+        >
+          <span class="pagination-label">
+            <app-icon name="arrow-left" [size]="14" />
+            <span>{{ localeStore.copy().writing.previousArticle }}</span>
+          </span>
+          <span class="pagination-title">{{ titleOf(prev) }}</span>
+        </a>
+      }
+    </div>
+
+    <div class="pagination-slot is-end">
+      @if (next(); as nextPost) {
+        <a
+          class="pagination-link"
+          data-testid="article-pagination-next"
+          [routerLink]="linkOf(nextPost.id)"
+        >
+          <span class="pagination-label">
+            <span>{{ localeStore.copy().writing.nextArticle }}</span>
+            <app-icon name="arrow-right" [size]="14" />
+          </span>
+          <span class="pagination-title">{{ titleOf(nextPost) }}</span>
+        </a>
+      }
+    </div>
+  </nav>
+}

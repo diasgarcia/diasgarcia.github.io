@@ -1,0 +1,24 @@
+<header class="article-header" data-testid="article-header">
+  <h1 class="article-title" data-testid="article-title">{{ article().title }}</h1>
+  <app-page-bar [enRoute]="enRoute()" [ptRoute]="ptRoute()" />
+
+  <div class="article-subbar">
+    <div class="article-meta tabular-nums">
+      <time [attr.datetime]="article().date" data-testid="article-date">{{ formattedDate() }}</time>
+      <span aria-hidden="true">·</span>
+      <span data-testid="article-reading-time">
+        {{ article().readingMinutes }} {{ localeStore.copy().writing.readingUnit }}
+      </span>
+    </div>
+    <a class="back-link" data-testid="article-back-to-list" [routerLink]="articlesRoute()">
+      <app-icon name="arrow-left" [size]="14" />
+      <span>{{ localeStore.copy().writing.backToList }}</span>
+    </a>
+  </div>
+
+  @if (localeStore.locale() === 'en' && !article().hasEnglish) {
+    <p class="language-note" data-testid="article-language-note">
+      {{ localeStore.copy().writing.languageNotice }}
+    </p>
+  }
+</header>

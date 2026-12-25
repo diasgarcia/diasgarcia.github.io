@@ -1,0 +1,40 @@
+<div class="page-container simple-page" data-testid="articles-page">
+  <header class="simple-header">
+    <h1 class="simple-title" data-testid="articles-title">
+      {{ localeStore.copy().writing.pageTitle }}
+    </h1>
+    <app-page-bar enRoute="/articles" ptRoute="/pt/artigos" />
+  </header>
+
+  @if (articlesStore.loading() && articlesStore.articles().length === 0) {
+    <p class="state-message" data-testid="articles-loading">
+      {{ localeStore.copy().writing.loading }}
+    </p>
+  } @else if (articlesStore.error()) {
+    <p class="state-message" data-testid="articles-error">
+      {{ localeStore.copy().writing.error }}
+      <button
+        type="button"
+        class="retry-btn"
+        data-testid="articles-retry"
+        (click)="articlesStore.loadIndex(true)"
+      >
+        {{ localeStore.copy().writing.retry }}
+      </button>
+    </p>
+  } @else if (articlesStore.articles().length === 0) {
+    <p class="state-message" data-testid="articles-empty">
+      {{ localeStore.copy().writing.empty }}
+    </p>
+  } @else {
+    <ul class="article-index" data-testid="articles-list">
+      @for (post of articlesStore.articles(); track post.id; let last = $last) {
+        <li>
+          <app-article-row [article]="post" [showBorder]="!last" />
+        </li>
+      }
+    </ul>
+  }
+
+  <app-page-footer />
+</div>

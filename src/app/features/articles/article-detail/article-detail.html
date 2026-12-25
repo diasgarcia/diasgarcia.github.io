@@ -1,0 +1,33 @@
+<div class="page-container reading-shell" data-testid="article-detail-page">
+  @if (loading()) {
+    <p class="state-message" data-testid="article-loading">
+      {{ localeStore.copy().writing.loading }}
+    </p>
+  } @else if (loadError()) {
+    <div class="state-message" data-testid="article-error">
+      <p>{{ localeStore.copy().writing.error }}</p>
+      <button type="button" class="retry-btn" data-testid="article-retry" (click)="reload()">
+        {{ localeStore.copy().writing.retry }}
+      </button>
+    </div>
+  } @else if (notFound()) {
+    <div class="not-found" data-testid="article-not-found">
+      <h1 class="not-found-title">{{ localeStore.copy().writing.notFoundTitle }}</h1>
+      <app-page-bar [enRoute]="enArticleRoute()" [ptRoute]="ptArticleRoute()" />
+      <p class="not-found-body">{{ localeStore.copy().writing.notFoundBody }}</p>
+      <a class="back-link" data-testid="article-not-found-back" [routerLink]="articlesRoute()">
+        <app-icon name="arrow-left" [size]="15" />
+        <span>{{ localeStore.copy().writing.backToList }}</span>
+      </a>
+    </div>
+  } @else if (article(); as post) {
+    <article class="article-document" data-testid="article-document">
+      <app-article-header [article]="post" />
+      <div class="article-prose" data-testid="article-prose" [innerHTML]="safeHtml()"></div>
+      <app-article-pagination [previous]="neighbors().previous" [next]="neighbors().next" />
+      <app-article-comments [slug]="post.id" />
+    </article>
+  }
+
+  <app-page-footer />
+</div>

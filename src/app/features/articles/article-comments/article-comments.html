@@ -1,0 +1,6 @@
+<section class="comments-section" aria-labelledby="comments-heading" data-testid="article-comments">
+  <h2 id="comments-heading" class="comments-heading">
+    {{ localeStore.locale() === 'pt-BR' ? 'Comentários' : 'Comments' }}
+  </h2>
+  <div #giscusHost class="giscus-host" data-testid="article-comments-host"></div>
+</section>
