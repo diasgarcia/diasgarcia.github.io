@@ -1,0 +1,29 @@
+<section class="home-section" aria-labelledby="home-articles-heading" data-testid="home-articles">
+  <div class="section-heading-row">
+    <h2 id="home-articles-heading" class="section-heading">
+      {{ localeStore.copy().home.articlesTitle }}
+    </h2>
+    <a class="section-more" data-testid="home-articles-view-all" [routerLink]="articlesRoute()">
+      <span>{{ localeStore.copy().home.viewAllArticles }}</span>
+      <app-icon name="arrow-right" [size]="14" />
+    </a>
+  </div>
+
+  @if (articlesStore.loading() && latestArticles().length === 0) {
+    <p class="state-message" data-testid="home-articles-loading">
+      {{ localeStore.copy().writing.loading }}
+    </p>
+  } @else if (articlesStore.error()) {
+    <p class="state-message" data-testid="home-articles-error">
+      {{ localeStore.copy().writing.error }}
+    </p>
+  } @else {
+    <ul class="blog-list" data-testid="home-articles-list">
+      @for (post of latestArticles(); track post.id; let last = $last) {
+        <li>
+          <app-article-row [article]="post" [marquee]="true" [showBorder]="!last" />
+        </li>
+      }
+    </ul>
+  }
+</section>

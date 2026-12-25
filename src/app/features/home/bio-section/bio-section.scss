@@ -1,0 +1,110 @@
+.home-section {
+  margin-bottom: 2.75rem;
+}
+
+.section-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bio-label {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.bio-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bio-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+
+  button {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--ease-editorial);
+
+    &:hover {
+      color: var(--text-primary);
+    }
+
+    &.is-active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+  }
+}
+
+.bar-divider {
+  width: 1px;
+  height: 0.9rem;
+  background-color: var(--border-subtle);
+}
+
+.bio-prose {
+  p {
+    margin: 0 0 1.05rem;
+    font-size: 1.02rem;
+    line-height: 1.72;
+    color: var(--text-secondary);
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  a:not(.bio-subtle-link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 0.22em;
+    transition:
+      color var(--duration-fast) var(--ease-editorial),
+      text-decoration-color var(--duration-fast) var(--ease-editorial);
+
+    &:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+  }
+
+  a.bio-subtle-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-editorial);
+
+    &:hover {
+      color: var(--text-primary);
+    }
+  }
+}
+
+.bio-nav-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}

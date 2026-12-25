@@ -1,0 +1,28 @@
+<div class="home-surface" data-testid="home-page">
+  <div class="page-container home-layout">
+    <div class="home-column">
+      <header class="home-header">
+        <h1 class="home-title" data-testid="home-title">@diasgarcia</h1>
+      </header>
+
+      <app-bio-section />
+      <app-projects-section />
+      <app-articles-section />
+      <app-contact-section />
+      <app-page-footer />
+    </div>
+  </div>
+
+  <aside class="home-art-fixed" aria-hidden="true">
+    <div class="home-art-frame">
+      <img
+        class="home-art-img"
+        data-testid="home-art-image"
+        src="/images/home-art.webp"
+        [alt]="localeStore.copy().home.artAlt"
+        width="1752"
+        height="2336"
+      />
+    </div>
+  </aside>
+</div>

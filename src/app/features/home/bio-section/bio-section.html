@@ -1,0 +1,175 @@
+<section class="home-section" aria-labelledby="bio-heading" data-testid="home-bio">
+  <div class="section-bar">
+    <h2 id="bio-heading" class="bio-label">{{ localeStore.copy().home.bioLabel }}</h2>
+    <div class="bio-controls">
+      <div class="bio-toggle" role="group" aria-label="Bio length">
+        <button
+          type="button"
+          data-testid="bio-toggle-short"
+          [class.is-active]="bioMode() === 'short'"
+          [attr.aria-pressed]="bioMode() === 'short'"
+          (click)="setBioMode('short')"
+        >
+          {{ localeStore.copy().home.bioDefault }}
+        </button>
+        <button
+          type="button"
+          data-testid="bio-toggle-long"
+          [class.is-active]="bioMode() === 'long'"
+          [attr.aria-pressed]="bioMode() === 'long'"
+          (click)="setBioMode('long')"
+        >
+          {{ localeStore.copy().home.bioLong }}
+        </button>
+      </div>
+
+      <span class="bar-divider" aria-hidden="true"></span>
+
+      <app-locale-theme-controls enRoute="/" ptRoute="/pt" />
+    </div>
+  </div>
+
+  <div class="bio-prose" data-testid="bio-prose">
+    @if (localeStore.locale() === 'en') {
+      @if (bioMode() === 'short') {
+        <div data-testid="bio-content-short">
+          <p>
+            I'm a fullstack developer at
+            <a class="bio-subtle-link" data-testid="bio-link-cwi" [href]="bioLinks.cwi" target="_blank" rel="noopener noreferrer">CWI Software</a>
+            with a strong background in test automation and web application security. I study
+            Software Engineering at
+            <a class="bio-subtle-link" data-testid="bio-link-unifio" [href]="bioLinks.unifio" target="_blank" rel="noopener noreferrer">UNIFIO</a>
+            and conduct
+            <a class="bio-subtle-link" data-testid="bio-link-cnpq" [href]="bioLinks.cnpq" target="_blank" rel="noopener noreferrer">CNPq</a>-funded
+            research behind
+            <a class="bio-subtle-link" data-testid="bio-link-tech-skills" [href]="bioLinks.techSkills" target="_blank" rel="noopener noreferrer">Tech Skills Brasil</a>.
+          </p>
+          <p>
+            Before software, I studied classical guitar for 10 years — 7 privately and 3 at the
+            Conservatory of Tatuí. Here you can browse my
+            <a data-testid="bio-nav-projects" [routerLink]="projectsRoute()">projects</a>, my
+            <a data-testid="bio-nav-about" [routerLink]="aboutRoute()">background</a>, and the
+            <a data-testid="bio-nav-articles" [routerLink]="articlesRoute()">articles</a> I write along the way.
+          </p>
+        </div>
+      } @else {
+        <div data-testid="bio-content-long">
+          <p>
+            Before moving into tech, I spent a decade studying classical guitar — 7 years with a
+            private teacher followed by 3 years at the Conservatory of Tatuí — while earning a
+            degree in Music Education at the same time. That routine shaped how I approach
+            engineering today: steady practice, patience with hard problems, and close attention to
+            detail.
+          </p>
+          <p>
+            When I transitioned into Software Engineering at
+            <a class="bio-subtle-link" data-testid="bio-link-unifio" [href]="bioLinks.unifio" target="_blank" rel="noopener noreferrer">UNIFIO</a>,
+            things moved fast: right in my second semester I joined the Crescer training program at
+            <a class="bio-subtle-link" data-testid="bio-link-cwi" [href]="bioLinks.cwi" target="_blank" rel="noopener noreferrer">CWI Software</a>,
+            made it through the selection stages, and have been part of the engineering team ever
+            since. Today I work as a fullstack developer shipping generative AI products, internal
+            MCP platforms, and developer tooling like CWI's internal OpenCode distribution — working
+            across TypeScript, React, Next.js, Node.js (Express/Prisma), Python (FastAPI), REST
+            APIs, gRPC, PostgreSQL, Liquibase, Redis, Docker, and Azure (Azure DevOps), alongside
+            Playwright E2E/API suites, k6 load testing, and web security hardening (strict CSP,
+            Security Headers, RBAC, and runtime updates).
+          </p>
+          <p>
+            In my third semester I earned a
+            <a class="bio-subtle-link" data-testid="bio-link-cnpq" [href]="bioLinks.cnpq" target="_blank" rel="noopener noreferrer">CNPq</a>
+            undergraduate research fellowship (PIBIC), and I plan to keep pursuing research
+            throughout my degree. My research powers
+            <a class="bio-subtle-link" data-testid="bio-link-tech-skills" [href]="bioLinks.techSkills" target="_blank" rel="noopener noreferrer">Tech Skills Brasil</a>,
+            an open observatory that continuously collects, normalizes, and analyzes thousands of
+            Brazilian tech job postings to map real market demand across languages, frameworks, and
+            engineering practices. The project combines an automated Python and SQLite pipeline with
+            curated YAML taxonomies, daily cron jobs running on a 24/7 Debian ARM64 home server
+            built on an old Galaxy M51, an Angular dashboard, open datasets on Kaggle and Hugging
+            Face, and reports/papers in LaTeX.
+          </p>
+          <p>
+            Outside work and research, I completed Harvard's CS50, keep building local-first
+            open-source tools in Angular and Rust, and write about what I learn along the way.
+          </p>
+          <p class="bio-nav-line">
+            <a data-testid="bio-nav-projects" [routerLink]="projectsRoute()">{{ localeStore.copy().nav.projects }}</a>
+            <span aria-hidden="true">·</span>
+            <a data-testid="bio-nav-about" [routerLink]="aboutRoute()">{{ localeStore.copy().nav.about }}</a>
+            <span aria-hidden="true">·</span>
+            <a data-testid="bio-nav-articles" [routerLink]="articlesRoute()">{{ localeStore.copy().nav.writing }}</a>
+          </p>
+        </div>
+      }
+    } @else {
+      @if (bioMode() === 'short') {
+        <div data-testid="bio-content-short">
+          <p>
+            Sou desenvolvedor fullstack na
+            <a class="bio-subtle-link" data-testid="bio-link-cwi" [href]="bioLinks.cwi" target="_blank" rel="noopener noreferrer">CWI Software</a>,
+            com forte atuação em qualidade, automação de testes e segurança de aplicações. Curso
+            Engenharia de Software na
+            <a class="bio-subtle-link" data-testid="bio-link-unifio" [href]="bioLinks.unifio" target="_blank" rel="noopener noreferrer">UNIFIO</a>
+            e conduzo pesquisa
+            <a class="bio-subtle-link" data-testid="bio-link-cnpq" [href]="bioLinks.cnpq" target="_blank" rel="noopener noreferrer">PIBIC/CNPq</a>
+            por trás do
+            <a class="bio-subtle-link" data-testid="bio-link-tech-skills" [href]="bioLinks.techSkills" target="_blank" rel="noopener noreferrer">Tech Skills Brasil</a>.
+          </p>
+          <p>
+            Antes da tecnologia, estudei violão clássico por 10 anos — 7 particulares e 3 no
+            Conservatório de Tatuí. Por aqui você encontra meus
+            <a data-testid="bio-nav-projects" [routerLink]="projectsRoute()">projetos</a>, minha
+            <a data-testid="bio-nav-about" [routerLink]="aboutRoute()">trajetória</a> e os
+            <a data-testid="bio-nav-articles" [routerLink]="articlesRoute()">artigos</a> que escrevo sobre o que aprendo.
+          </p>
+        </div>
+      } @else {
+        <div data-testid="bio-content-long">
+          <p>
+            Antes de migrar para tecnologia, estudei violão clássico por 10 anos — 7 anos com aulas
+            particulares seguidos de 3 anos no Conservatório de Tatuí — cursando Licenciatura em
+            Música ao mesmo tempo. Essa rotina moldou a forma como encaro engenharia hoje: estudo
+            constante, paciência com problemas difíceis e atenção aos detalhes.
+          </p>
+          <p>
+            Quando mudei para Engenharia de Software na
+            <a class="bio-subtle-link" data-testid="bio-link-unifio" [href]="bioLinks.unifio" target="_blank" rel="noopener noreferrer">UNIFIO</a>,
+            as coisas aconteceram rápido: logo no meu segundo semestre participei do Programa
+            Crescer da
+            <a class="bio-subtle-link" data-testid="bio-link-cwi" [href]="bioLinks.cwi" target="_blank" rel="noopener noreferrer">CWI Software</a>,
+            consegui passar pelas etapas e sigo no time de engenharia desde então. Hoje atuo como
+            desenvolvedor fullstack em produtos corporativos de IA generativa, plataformas internas
+            baseadas em MCP e ferramentas como o OpenCode — trabalhando com TypeScript, React,
+            Next.js, Node.js (Express/Prisma), Python (FastAPI), APIs REST, gRPC, PostgreSQL,
+            Liquibase, Redis, Docker e Azure (Azure DevOps), além de suítes E2E/API com Playwright,
+            testes de carga com k6 e hardening de segurança web (CSP estrita, Security Headers, RBAC
+            e runtimes).
+          </p>
+          <p>
+            No meu terceiro semestre conquistei a bolsa de iniciação científica do
+            <a class="bio-subtle-link" data-testid="bio-link-cnpq" [href]="bioLinks.cnpq" target="_blank" rel="noopener noreferrer">CNPq</a>
+            (PIBIC), linha de pesquisa que pretendo continuar levando adiante durante a graduação. O
+            projeto é o
+            <a class="bio-subtle-link" data-testid="bio-link-tech-skills" [href]="bioLinks.techSkills" target="_blank" rel="noopener noreferrer">Tech Skills Brasil</a>,
+            um observatório aberto que coleta, normaliza e analisa continuamente milhares de vagas
+            de tecnologia no Brasil para mapear o que o mercado realmente demanda em linguagens,
+            frameworks e práticas de engenharia. A pesquisa reúne pipeline automatizado em Python e
+            SQLite com taxonomias curadas em YAML, cron jobs diários rodando 24/7 no meu servidor
+            Debian ARM64 num Galaxy M51 antigo, interface em Angular, datasets públicos no Kaggle e
+            Hugging Face e relatórios/artigos em LaTeX.
+          </p>
+          <p>
+            Fora do trabalho e da IC, concluí o CS50 de Harvard, construo ferramentas open-source
+            local-first em Angular e Rust e escrevo por aqui sobre o que vou aprendendo no caminho.
+          </p>
+          <p class="bio-nav-line">
+            <a data-testid="bio-nav-projects" [routerLink]="projectsRoute()">{{ localeStore.copy().nav.projects }}</a>
+            <span aria-hidden="true">·</span>
+            <a data-testid="bio-nav-about" [routerLink]="aboutRoute()">{{ localeStore.copy().nav.about }}</a>
+            <span aria-hidden="true">·</span>
+            <a data-testid="bio-nav-articles" [routerLink]="articlesRoute()">{{ localeStore.copy().nav.writing }}</a>
+          </p>
+        </div>
+      }
+    }
+  </div>
+</section>
