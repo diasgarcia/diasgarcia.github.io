@@ -1,0 +1,40 @@
+<div class="page-container simple-page" data-testid="projects-page">
+  <header class="simple-header">
+    <h1 class="simple-title" data-testid="projects-title">
+      {{ localeStore.copy().projects.pageTitle }}
+    </h1>
+    <app-page-bar enRoute="/projects" ptRoute="/pt/projetos" />
+  </header>
+
+  @for (group of groups; track group.id) {
+    @let expanded = expandedGroups()[group.id];
+    @let hasMore = group.items.length > visibleCount;
+    @let previewItems = group.items.slice(0, visibleCount);
+    @let extraItems = group.items.slice(visibleCount);
+
+    <app-collapsible-section
+      [sectionKey]="'projects-' + group.id"
+      [headingId]="'projects-' + group.id"
+      [heading]="localeStore.copy().projects[group.labelKey]"
+      [listId]="'projects-list-' + group.id"
+      [totalCount]="group.items.length"
+      [hasMore]="hasMore"
+      [expanded]="expanded"
+      (toggled)="toggleGroup(group.id)"
+    >
+      <div preview class="entries-stack">
+        @for (project of previewItems; track project.id; let last = $last) {
+          <app-project-entry [project]="project" [showBorder]="!last || (hasMore && expanded)" />
+        }
+      </div>
+
+      <div extra class="entries-stack">
+        @for (project of extraItems; track project.id; let last = $last) {
+          <app-project-entry [project]="project" [showBorder]="!last" />
+        }
+      </div>
+    </app-collapsible-section>
+  }
+
+  <app-page-footer />
+</div>

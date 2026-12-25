@@ -1,0 +1,45 @@
+<article
+  class="project-entry"
+  [class.has-border]="showBorder()"
+  [attr.id]="project().id"
+  [attr.data-testid]="'project-entry-' + project().id"
+>
+  <div class="project-head">
+    <h3 class="project-name" [attr.data-testid]="'project-name-' + project().id">
+      <span>{{ localeStore.text(project().name) }}</span>
+      @if (project().icon) {
+        <img
+          class="project-app-icon"
+          [attr.data-testid]="'project-icon-' + project().id"
+          [src]="project().icon"
+          alt=""
+          aria-hidden="true"
+          width="18"
+          height="18"
+          loading="lazy"
+        />
+      }
+    </h3>
+    <span class="project-meta" data-testid="project-meta">{{ localeStore.text(project().meta) }}</span>
+  </div>
+  <p class="project-summary" data-testid="project-summary">{{ localeStore.text(project().summary) }}</p>
+  @if (project().stack.length > 0) {
+    <p class="project-stack" data-testid="project-stack">{{ project().stack.join(' · ') }}</p>
+  }
+  @if (project().links.length > 0) {
+    <p class="project-links">
+      @for (link of project().links; track link.url) {
+        <a
+          class="project-link"
+          data-testid="project-link"
+          [href]="link.url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{{ localeStore.text(link.label) }}</span>
+          <app-icon name="arrow-up-right" [size]="12" />
+        </a>
+      }
+    </p>
+  }
+</article>
