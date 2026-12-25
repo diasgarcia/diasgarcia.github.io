@@ -1,7 +1,7 @@
 # DESIGN.md — Sistema Visual e Contrato de Interface
 
 ## Arquitetura visual
-- **Home (`/` e `/pt`):** layout em duas colunas no desktop. A coluna esquerda rola normalmente com `@diasgarcia`, bio com alternância `Default | Long` + `EN / PT` + tema, grade 2×2 de projetos (`Public`, `CWI`, `Homelab`, mantida em 2×2 também no mobile), lista de artigos recentes com rolagem horizontal constante no hover, ícones sociais + Formspree discreto e rodapé. A coluna direita exibe a arte vertical `/images/home-art.webp` (`3:4`, sem recorte) fixa na viewport (`position: fixed`), simétrica às margens externas e limitada à altura máxima `--art-max-h: 76rem`.
+- **Home (`/` e `/pt`):** layout em duas colunas no desktop. A coluna esquerda rola normalmente com `@diasgarcia`, bio com alternância `Default | Long` + `EN / PT` + tema, grade 2×2 de projetos (`Public`, `CWI`, `Homelab`, mantida em 2×2 também no mobile), lista de artigos recentes com rolagem horizontal constante, ícones sociais + Formspree discreto e rodapé. A arte `/images/home-art.webp` aparece fixa à direita (`position: fixed`, `3:4`, sem recorte, limitada a `--art-max-h: 76rem`) no desktop e como filete atmosférico dissolvido no topo atrás de `@diasgarcia` no mobile (`< 60rem`).
 - **Páginas internas (`/projects`, `/about`, `/articles` e equivalentes `/pt/*`):** coluna única centralizada (`46rem`), título `<h1>` no topo, barra compartilhada `PageBar` logo abaixo (retorno à Home à esquerda; `EN / PT` e tema à direita), divisores horizontais de `1px` e rodapé `PageFooter` na mesma proporção.
 - **Leitura de artigos (`/articles/:slug` e `/pt/artigos/:slug`):** coluna editorial de `68ch` com `ArticleHeader`, corpo Markdown renderizado com destaque de sintaxe (`highlight.js`), `ArticlePagination` (anterior/próximo), comentários `ArticleComments` (Giscus) e `PageFooter`.
 
@@ -20,7 +20,7 @@
 - **`PageFooter`:** exibe `© 2025–2027 Rafael Dias Garcia` à esquerda e link `Source code` à direita em todas as telas.
 - **`CollapsibleSection`:** limita visualmente listas longas em Projetos e Trajetória com máscara de fade inferior e abertura/fechamento suave via `.disclosure` (`grid-template-rows: 0fr ↔ 1fr`).
 - **`ProjectEntry`:** exibe ícones de aplicativos (`18×18px`) à direita do título para `Tech Skills Brasil`, `Audile`, `Thoth` e `Partituras MCP`.
-- **`MarqueeTitle`:** aplica reticências quando o título do artigo ultrapassa a linha na Home; no hover, rola horizontalmente à velocidade constante de `45 px/s` via Web Animations API, pausa ao final e reinicia, sem tooltip nativo do navegador.
+- **`MarqueeTitle`:** aplica reticências quando o título do artigo ultrapassa a linha na Home; no desktop rola horizontalmente no hover à velocidade constante de `45 px/s` via Web Animations API (sem tooltip nativo); em dispositivos touch (`(hover: none)`), o `TouchMarqueeCoordinator` anima apenas 1 título visível por vez em revezamento sequencial.
 - **`ArticleComments` (Giscus):** usa temas nativos `transparent_dark` (escuro) e `noborder_light` (claro), sincronizando tema e idioma por `postMessage` após o handshake do iframe.
 
 ## Movimento e continuidade de navegação
