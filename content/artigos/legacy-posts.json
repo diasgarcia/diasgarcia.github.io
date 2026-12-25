@@ -1,0 +1,58 @@
+[
+    {
+        "id": "sistema-financeiro-na-pratica-cwi",
+        "title": "Sistema Financeiro Nacional na prática: o que mudou no meu jeito de olhar software",
+        "date": "2026-06-05",
+        "excerpt": "Uma síntese pública e autoral da iniciação em Sistema Financeiro Nacional na CWI, conectando crédito, investimentos, tesouraria, Pix, CNAB, antifraude e arquitetura de sistemas.",
+        "file": "2026/06/05/sistema-financeiro-na-pratica-cwi/index.md"
+    },
+    {
+        "id": "trabalho-final-cwi-crescer-28",
+        "title": "DEFI Finances: automação de testes no trabalho final do CWI Crescer 28",
+        "date": "2026-04-10",
+        "excerpt": "Como estruturamos a estratégia de qualidade e a automação de testes da POC DEFI Finances — arquitetura em camadas com Playwright, contract tests, race conditions e 95% de cobertura em duas semanas.",
+        "file": "2026/04/10/trabalho-final-cwi-crescer-28/index.md"
+    },
+    {
+        "id": "api-partituras-spring-crescer",
+        "title": "Uma API de Partituras com Spring Boot no Crescer",
+        "date": "2026-03-04",
+        "excerpt": "Como usei uma API de partituras para treinar arquitetura em camadas com Spring Boot durante o Crescer Level 2, conectando controllers, services, mappers, validators e banco de dados.",
+        "file": "2026/03/04/api-partituras-spring-crescer/index.md"
+    },
+    {
+        "id": "modelagem-3d-projeto-integrador",
+        "title": "Projeto Integrador III: Iniciando a Modelagem 3D",
+        "date": "2026-02-24",
+        "excerpt": "Primeiros passos na modelagem 3D com Blender para a disciplina de Projeto Integrador III. Comparativo de modelos iniciais e aprendizados.",
+        "file": "2026/02/24/modelagem-3d-projeto-integrador/index.md"
+    },
+    {
+        "id": "go-lang-teo-me-why",
+        "title": "Aprendendo Go com Téo Me Why",
+        "date": "2026-02-03",
+        "excerpt": "Primeiras impressões do curso de Go do Téo Me Why. Explorando a sintaxe, performance e o que torna essa linguagem tão especial.",
+        "file": "2026/02/03/go-lang-teo-me-why/index.md"
+    },
+    {
+        "id": "primeiras-magias-sql",
+        "title": "Primeiras Magias no SQL",
+        "date": "2026-01-12",
+        "excerpt": "Concluí o curso gratuito de SQL do Téo Calvo! Confira minhas resoluções e o material de apoio.",
+        "file": "2026/01/12/primeiras-magias-sql/index.md"
+    },
+    {
+        "id": "roadmap-java",
+        "title": "Roadmap Java Backend: Minha Jornada",
+        "date": "2026-01-04",
+        "excerpt": "Compartilhando minha rotina de estudos, o prompt que utilizo para aprender com IA e a prática de código baseada no roadmap de mercado.",
+        "file": "2026/01/04/roadmap-java/index.md"
+    },
+    {
+        "id": "post-teste",
+        "title": "Post de Teste",
+        "date": "2025-12-15",
+        "excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "file": "2025/12/15/post-teste/index.md"
+    }
+]
