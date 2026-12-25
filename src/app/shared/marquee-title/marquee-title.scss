@@ -10,8 +10,10 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  transition: color var(--duration-fast) var(--ease-editorial);
 
   &.is-scrolling {
+    color: var(--accent);
     text-overflow: clip;
 
     .marquee-inner {

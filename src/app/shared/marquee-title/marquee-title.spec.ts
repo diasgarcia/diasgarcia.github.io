@@ -6,8 +6,8 @@ import { MarqueeTitle } from './marquee-title';
 @Component({
   imports: [MarqueeTitle],
   template: `
-    <app-marquee-title text="Primeiro artigo longo que ultrapassa o limite horizontal" />
-    <app-marquee-title text="Segundo artigo longo que também ultrapassa o limite horizontal" />
+    <a class="row-stub"><app-marquee-title text="Primeiro artigo longo que ultrapassa o limite horizontal" /></a>
+    <a class="row-stub"><app-marquee-title text="Segundo artigo longo que também ultrapassa o limite horizontal" /></a>
   `,
 })
 class TouchListStub {}
@@ -114,5 +114,64 @@ describe('MarqueeTitle', () => {
     expect(secondActiveInitially).toBe(false);
     expect(firstActiveAfterCycle).toBe(false);
     expect(secondActiveAfterCycle).toBe(true);
+  });
+
+  it('deve transferir imediatamente a animação para o título tocado no celular e continuar o revezamento depois', () => {
+    const animations: { onfinish: (() => void) | null; cancel: ReturnType<typeof vi.fn> }[] = [];
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(hover: none)',
+    }));
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+      cb(0);
+      return 1;
+    });
+    Object.defineProperty(window, 'innerHeight', { value: 844, configurable: true });
+    TestBed.configureTestingModule({
+      imports: [TouchListStub],
+      providers: [provideZonelessChangeDetection()],
+    });
+    const fixture = TestBed.createComponent(TouchListStub);
+    fixture.detectChanges();
+    const hosts = Array.from(
+      fixture.nativeElement.querySelectorAll('app-marquee-title')
+    ) as HTMLElement[];
+    const tracks = Array.from(
+      fixture.nativeElement.querySelectorAll('.marquee-track')
+    ) as HTMLElement[];
+    const inners = Array.from(
+      fixture.nativeElement.querySelectorAll('.marquee-inner')
+    ) as HTMLElement[];
+    for (const track of tracks) {
+      Object.defineProperty(track, 'clientWidth', { value: 180, configurable: true });
+      Object.defineProperty(track, 'scrollWidth', { value: 340, configurable: true });
+    }
+    for (const inner of inners) {
+      inner.animate = vi.fn().mockImplementation(() => {
+        const anim = { onfinish: null as (() => void) | null, cancel: vi.fn() };
+        animations.push(anim);
+        return anim as unknown as Animation;
+      });
+    }
+    const rows = Array.from(
+      fixture.nativeElement.querySelectorAll('a.row-stub')
+    ) as HTMLElement[];
+    hosts[0].getBoundingClientRect = () => ({ top: 580, bottom: 610, height: 30 }) as DOMRect;
+    hosts[1].getBoundingClientRect = () => ({ top: 440, bottom: 470, height: 30 }) as DOMRect;
+    window.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+
+    rows[1].dispatchEvent(new Event('touchstart'));
+    fixture.detectChanges();
+    const firstActiveAfterTouch = tracks[0].classList.contains('is-scrolling');
+    const secondActiveAfterTouch = tracks[1].classList.contains('is-scrolling');
+    animations.at(-1)?.onfinish?.();
+    fixture.detectChanges();
+    const firstActiveAfterFinish = tracks[0].classList.contains('is-scrolling');
+    const secondActiveAfterFinish = tracks[1].classList.contains('is-scrolling');
+
+    expect(firstActiveAfterTouch).toBe(false);
+    expect(secondActiveAfterTouch).toBe(true);
+    expect(firstActiveAfterFinish).toBe(true);
+    expect(secondActiveAfterFinish).toBe(false);
   });
 });

@@ -23,7 +23,7 @@ const ENTRY_FOCAL_RATIO = 0.75;
 interface TouchMarqueeTarget {
   element: HTMLElement;
   hasOverflow: () => boolean;
-  activate: (onCycleComplete: () => void) => void;
+  activate: (onCycleComplete: () => void, immediate?: boolean) => void;
   deactivate: () => void;
 }
 
@@ -34,17 +34,18 @@ export class TouchMarqueeCoordinator {
   private activeTarget: TouchMarqueeTarget | null = null;
   private rafId: number | null = null;
   private listening = false;
+  private touchActivated = false;
 
   private readonly onViewportChange = (): void => {
     this.scheduleEvaluate();
   };
 
   register(target: TouchMarqueeTarget): void {
-    if (!this.isTouchOnly()) {
+    this.targets.add(target);
+    if (!this.isTouchEnvironment()) {
       return;
     }
 
-    this.targets.add(target);
     this.attachListeners();
     this.scheduleEvaluate();
   }
@@ -65,6 +66,27 @@ export class TouchMarqueeCoordinator {
     }
 
     this.scheduleEvaluate();
+  }
+
+  focus(target: TouchMarqueeTarget): void {
+    if (this.prefersReducedMotion() || !this.targets.has(target) || !target.hasOverflow()) {
+      return;
+    }
+
+    this.touchActivated = true;
+    this.attachListeners();
+
+    if (this.activeTarget === target) {
+      return;
+    }
+
+    this.activeTarget?.deactivate();
+    this.activeTarget = target;
+    this.activeTarget.activate(() => this.advanceFrom(target), true);
+  }
+
+  isTouchMode(): boolean {
+    return this.touchActivated || this.isTouchEnvironment();
   }
 
   scheduleEvaluate(): void {
@@ -171,11 +193,18 @@ export class TouchMarqueeCoordinator {
     return visible;
   }
 
-  private isTouchOnly(): boolean {
-    return (
-      Boolean(globalThis.matchMedia?.('(hover: none)').matches) &&
-      !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  private isTouchEnvironment(): boolean {
+    if (this.prefersReducedMotion()) {
+      return false;
+    }
+    return Boolean(
+      globalThis.matchMedia?.('(hover: none)').matches ||
+        globalThis.matchMedia?.('(pointer: coarse)').matches
     );
+  }
+
+  private prefersReducedMotion(): boolean {
+    return Boolean(globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   }
 
   private attachListeners(): void {
@@ -212,10 +241,8 @@ export class TouchMarqueeCoordinator {
   styleUrl: './marquee-title.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    '(mouseenter)': 'startScroll()',
-    '(mouseleave)': 'stopScroll()',
-    '(focusin)': 'startScroll()',
-    '(focusout)': 'stopScroll()',
+    '(focusin)': 'onFocusIn()',
+    '(focusout)': 'onFocusOut()',
   },
 })
 export class MarqueeTitle {
@@ -230,13 +257,32 @@ export class MarqueeTitle {
   protected readonly scrolling = signal(false);
   private animation: Animation | null = null;
   private autoFinishCallback: (() => void) | null = null;
+  private rowElement: HTMLElement | null = null;
+
+  private readonly onRowMouseEnter = (): void => {
+    this.onPointerHoverStart();
+  };
+
+  private readonly onRowMouseLeave = (): void => {
+    this.onPointerHoverEnd();
+  };
+
+  private readonly onRowTouchStart = (): void => {
+    this.coordinator.focus(this.touchTarget);
+  };
+
+  private readonly onRowPointerDown = (event: PointerEvent): void => {
+    if (event.pointerType !== 'mouse') {
+      this.coordinator.focus(this.touchTarget);
+    }
+  };
 
   private readonly touchTarget: TouchMarqueeTarget = {
     element: this.hostRef.nativeElement,
     hasOverflow: () => this.measureOverflow() > 2,
-    activate: (onCycleComplete) => {
+    activate: (onCycleComplete, immediate = false) => {
       this.autoFinishCallback = onCycleComplete;
-      this.startScroll(true, onCycleComplete);
+      this.startScroll(true, onCycleComplete, immediate);
     },
     deactivate: () => {
       this.autoFinishCallback = null;
@@ -245,7 +291,16 @@ export class MarqueeTitle {
   };
 
   constructor() {
-    afterNextRender(() => this.coordinator.register(this.touchTarget));
+    afterNextRender(() => {
+      const host = this.hostRef.nativeElement;
+      const interactive = host.closest('a') ?? host;
+      this.rowElement = interactive;
+      interactive.addEventListener('mouseenter', this.onRowMouseEnter);
+      interactive.addEventListener('mouseleave', this.onRowMouseLeave);
+      interactive.addEventListener('touchstart', this.onRowTouchStart, { passive: true });
+      interactive.addEventListener('pointerdown', this.onRowPointerDown, { passive: true });
+      this.coordinator.register(this.touchTarget);
+    });
 
     effect(() => {
       this.text();
@@ -256,12 +311,46 @@ export class MarqueeTitle {
     });
 
     this.destroyRef.onDestroy(() => {
+      this.rowElement?.removeEventListener('mouseenter', this.onRowMouseEnter);
+      this.rowElement?.removeEventListener('mouseleave', this.onRowMouseLeave);
+      this.rowElement?.removeEventListener('touchstart', this.onRowTouchStart);
+      this.rowElement?.removeEventListener('pointerdown', this.onRowPointerDown);
+      this.rowElement = null;
       this.coordinator.unregister(this.touchTarget);
       this.cancelAnimation();
     });
   }
 
-  protected startScroll(auto = false, onCycleComplete?: () => void): void {
+  protected onPointerHoverStart(): void {
+    if (this.coordinator.isTouchMode()) {
+      return;
+    }
+    this.startScroll();
+  }
+
+  protected onPointerHoverEnd(): void {
+    if (this.coordinator.isTouchMode()) {
+      return;
+    }
+    this.stopScroll();
+  }
+
+  protected onFocusIn(): void {
+    if (this.coordinator.isTouchMode()) {
+      this.coordinator.focus(this.touchTarget);
+      return;
+    }
+    this.startScroll();
+  }
+
+  protected onFocusOut(): void {
+    if (this.coordinator.isTouchMode()) {
+      return;
+    }
+    this.stopScroll();
+  }
+
+  protected startScroll(auto = false, onCycleComplete?: () => void, immediate = false): void {
     const inner = this.innerRef()?.nativeElement;
     const overflow = this.measureOverflow();
     if (!inner || overflow <= 2) {
@@ -279,7 +368,7 @@ export class MarqueeTitle {
       return;
     }
 
-    const startPauseMs = auto ? AUTO_START_PAUSE_MS : HOVER_START_PAUSE_MS;
+    const startPauseMs = !auto || immediate ? HOVER_START_PAUSE_MS : AUTO_START_PAUSE_MS;
     const scrollMs = (overflow / SPEED_PX_PER_SEC) * 1000;
     const totalMs = startPauseMs + scrollMs + END_PAUSE_MS + RESET_PAUSE_MS;
     const startOffset = startPauseMs / totalMs;

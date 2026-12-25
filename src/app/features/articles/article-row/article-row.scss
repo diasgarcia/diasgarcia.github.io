@@ -10,8 +10,14 @@
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  &:hover .article-title {
+  &:active .article-title {
     color: var(--accent);
+  }
+
+  @media (hover: hover) {
+    &:hover .article-title {
+      color: var(--accent);
+    }
   }
 }
 
