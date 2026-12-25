@@ -1,0 +1,14 @@
+@import url('https://giscus.app/themes/noborder_light.css');
+
+main {
+  --bg-default: 228, 224, 216;
+  --color-canvas-default: transparent;
+  --color-canvas-inset: rgba(28, 25, 23, 0.03);
+  --color-canvas-subtle: transparent;
+  --color-canvas-overlay: #eceae5;
+  --color-border-default: #d5d0c7;
+  --color-border-muted: #dfdad2;
+  --color-btn-bg: rgba(28, 25, 23, 0.05);
+  --color-btn-hover-bg: rgba(28, 25, 23, 0.09);
+  --color-btn-border: #d5d0c7;
+}

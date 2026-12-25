@@ -48,10 +48,18 @@ describe('ArticleComments', () => {
 
     themeStore.setTheme('dark');
     fixture.detectChanges();
-    const script = fixture.nativeElement.querySelector(
+    const darkScript = fixture.nativeElement.querySelector(
+      'script[src="https://giscus.app/client.js"]'
+    ) as HTMLScriptElement | null;
+    themeStore.setTheme('light');
+    fixture.detectChanges();
+    const lightScript = fixture.nativeElement.querySelector(
       'script[src="https://giscus.app/client.js"]'
     ) as HTMLScriptElement | null;
 
-    expect(script?.getAttribute('data-theme')).toBe('transparent_dark');
+    expect(darkScript?.getAttribute('data-theme')).toBe('transparent_dark');
+    expect(lightScript?.getAttribute('data-theme')).toBe(
+      'https://diasgarcia.github.io/giscus-light.css'
+    );
   });
 });

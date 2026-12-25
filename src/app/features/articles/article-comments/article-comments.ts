@@ -9,12 +9,14 @@ import {
   input,
   viewChild,
 } from '@angular/core';
+import { SITE_URL } from '../../../core/data/portfolio';
 import { Locale } from '../../../core/models/locale';
 import { Theme } from '../../../core/models/theme';
 import { LocaleStore } from '../../../core/services/locale/locale-store';
 import { ThemeStore } from '../../../core/services/theme/theme-store';
 
 const GISCUS_ORIGIN = 'https://giscus.app';
+const GISCUS_LIGHT_THEME = `${SITE_URL}/giscus-light.css`;
 const GISCUS_CONFIG = {
   repo: 'diasgarcia/diasgarcia.github.io',
   repoId: 'R_kgDOPrMwJw',
@@ -97,7 +99,7 @@ export class ArticleComments {
   }
 
   private resolveTheme(theme: Theme): string {
-    return theme === 'dark' ? 'transparent_dark' : 'noborder_light';
+    return theme === 'dark' ? 'transparent_dark' : GISCUS_LIGHT_THEME;
   }
 
   private resolveLang(locale: Locale): string {
