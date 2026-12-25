@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rafael Dias Garcia — Software Engineering &amp; Fullstack Development</title>
+  <meta
+    name="description"
+    content="Portfolio and technical writing by Rafael Dias Garcia. Fullstack Developer at CWI Software, Software Engineering undergraduate (UNIFIO), PIBIC/CNPq researcher, and open-source builder in Angular, Rust, and Python."
+  >
+  <meta name="author" content="Rafael Dias Garcia">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#eceae5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0b08" media="(prefers-color-scheme: dark)">
+
+  <link rel="canonical" href="https://diasgarcia.github.io/">
+  <link rel="alternate" hreflang="en" href="https://diasgarcia.github.io/">
+  <link rel="alternate" hreflang="pt-BR" href="https://diasgarcia.github.io/pt">
+  <link rel="alternate" hreflang="x-default" href="https://diasgarcia.github.io/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Rafael Dias Garcia — Articles RSS" href="/rss.xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rafael Dias Garcia">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:title" content="Rafael Dias Garcia — Software Engineering &amp; Fullstack Development">
+  <meta
+    property="og:description"
+    content="Fullstack Developer at CWI Software, open-source projects in Angular, Rust, and Python, PIBIC/CNPq research, and technical writing."
+  >
+  <meta property="og:url" content="https://diasgarcia.github.io/">
+  <meta property="og:image" content="https://diasgarcia.github.io/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rafael Dias Garcia (@diasgarcia) — Fullstack Software Developer">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rafael Dias Garcia — Software Engineering &amp; Fullstack Development">
+  <meta
+    name="twitter:description"
+    content="Fullstack Developer at CWI Software, open-source projects in Angular, Rust, and Python, PIBIC/CNPq research, and technical writing."
+  >
+  <meta name="twitter:image" content="https://diasgarcia.github.io/images/og-card.png">
+
+  <script id="structured-data" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://diasgarcia.github.io/#person",
+          "name": "Rafael Dias Garcia",
+          "alternateName": "@diasgarcia",
+          "url": "https://diasgarcia.github.io/",
+          "jobTitle": "Fullstack Software Developer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "CWI Software"
+          },
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "UNIFIO — Centro Universitário das Faculdades Integradas de Ourinhos"
+          },
+          "alumniOf": {
+            "@type": "EducationalOrganization",
+            "name": "Conservatório Dramático e Musical Dr. Carlos de Campos (Tatuí)"
+          },
+          "sameAs": [
+            "https://github.com/diasgarcia",
+            "https://www.linkedin.com/in/diasgarcia/",
+            "https://huggingface.co/diasgarcia",
+            "https://www.kaggle.com/rafaeldiasgarcia"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://diasgarcia.github.io/#website",
+          "name": "Rafael Dias Garcia",
+          "url": "https://diasgarcia.github.io/",
+          "inLanguage": ["en", "pt-BR"],
+          "author": {
+            "@id": "https://diasgarcia.github.io/#person"
+          }
+        }
+      ]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var storedTheme = localStorage.getItem('rdg:theme');
+        var theme = storedTheme === 'dark' || storedTheme === 'light' ? storedTheme : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+
+        var path = window.location.pathname || '/';
+        if (path === '/pt' || path.indexOf('/pt/') === 0) {
+          document.documentElement.lang = 'pt-BR';
+        }
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  >
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FYL1VH5W53"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-FYL1VH5W53');
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

@@ -1,7 +1,37 @@
 {
-  "name": "rafaeldiasgarcia.github.io",
+  "name": "diasgarcia.github.io",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-site.mjs"
+    "ng": "ng",
+    "prepare:content": "node scripts/build-articles.mjs",
+    "prestart": "npm run prepare:content",
+    "start": "ng serve",
+    "prebuild": "npm run prepare:content",
+    "build": "ng build --base-href / && node scripts/seo/postbuild-seo.mjs && node scripts/seo/verify-seo.mjs",
+    "verify:seo": "node scripts/seo/verify-seo.mjs",
+    "pretest": "npm run prepare:content",
+    "test": "ng test",
+    "test:ci": "ng test --watch=false --coverage"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/platform-browser": "^22.3.3",
+    "@angular/router": "^22.3.3",
+    "highlight.js": "^11.11.1",
+    "marked": "^15.0.12",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.1",
+    "@angular/cli": "^22.3.1",
+    "@angular/compiler-cli": "^22.3.3",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^26.0.0",
+    "typescript": "~6.0.0",
+    "vitest": "^5.1.2"
   }
 }

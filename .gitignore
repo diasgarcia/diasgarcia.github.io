@@ -1,0 +1,22 @@
+# Dependências e artefatos de build
+/node_modules
+/dist
+/out-tsc
+/.angular
+/coverage
+
+# Arquivos gerados pelo prebuild de artigos e SEO
+/public/artigos
+/public/rss.xml
+/public/pt/rss.xml
+/public/sitemap.xml
+/public/llms.txt
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.playwright-mcp/
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.log

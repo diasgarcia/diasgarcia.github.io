@@ -1,0 +1,27 @@
+.disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 300ms var(--ease-editorial),
+    opacity 220ms ease-out;
+
+  &.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+.disclosure-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.toggle-chevron {
+  display: inline-flex;
+  transition: transform 240ms var(--ease-editorial);
+
+  &.is-rotated {
+    transform: rotate(180deg);
+  }
+}

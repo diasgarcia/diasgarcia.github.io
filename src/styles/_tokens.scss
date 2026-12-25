@@ -1,0 +1,96 @@
+:root {
+  --font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  --surface-home: #eceae5;
+  --surface-canvas: #e8e5df;
+  --surface-card: #f2f0eb;
+  --surface-subtle: #dedad2;
+  --surface-code: #e2ded7;
+
+  --text-primary: #1c1917;
+  --text-secondary: #433e39;
+  --text-muted: #665f58;
+
+  --accent: #8f6214;
+  --accent-hover: #734d0d;
+  --accent-soft: rgba(143, 98, 20, 0.12);
+  --accent-contrast: #f7f5f2;
+
+  --border-subtle: #d6d1c8;
+  --border-strong: #b8b1a6;
+
+  --shadow-card:
+    0 1px 2px rgba(28, 25, 23, 0.05),
+    0 6px 20px -8px rgba(28, 25, 23, 0.1);
+  --shadow-card-hover:
+    0 2px 6px rgba(28, 25, 23, 0.07),
+    0 14px 30px -10px rgba(28, 25, 23, 0.15);
+  --shadow-art: 0 18px 44px -22px rgba(28, 25, 23, 0.28);
+
+  --status-success: #166534;
+  --status-error: #b91c1c;
+
+  --hl-base: #292524;
+  --hl-keyword: #8f6214;
+  --hl-string: #0f6b4b;
+  --hl-comment: #6b645c;
+  --hl-title: #881337;
+  --hl-attr: #0e5a8a;
+  --hl-number: #6d28d9;
+
+  --container-max: 68rem;
+  --measure-reading: 43rem;
+  --gutter: clamp(1.25rem, 4vw, 2.75rem);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-motion: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --surface-home: #0f0b08;
+  --surface-canvas: #120e0b;
+  --surface-card: #18130f;
+  --surface-subtle: #211b17;
+  --surface-code: #15110d;
+
+  --text-primary: #edeae4;
+  --text-secondary: #c9c2b9;
+  --text-muted: #9a9188;
+
+  --accent: #c9973b;
+  --accent-hover: #deb054;
+  --accent-soft: rgba(201, 151, 59, 0.14);
+  --accent-contrast: #0f0b08;
+
+  --border-subtle: #2a221c;
+  --border-strong: #3d332b;
+
+  --shadow-card:
+    0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 2px 6px rgba(0, 0, 0, 0.28),
+    0 12px 28px -12px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 4px 12px rgba(0, 0, 0, 0.36),
+    0 18px 36px -14px rgba(0, 0, 0, 0.68);
+  --shadow-art: 0 20px 50px -20px rgba(0, 0, 0, 0.72);
+
+  --status-success: #7ed09a;
+  --status-error: #f87171;
+
+  --hl-base: #edeae4;
+  --hl-keyword: #d8a74a;
+  --hl-string: #9bd4a5;
+  --hl-comment: #8b8076;
+  --hl-title: #f0b07a;
+  --hl-attr: #8cc7e8;
+  --hl-number: #d9b3ff;
+}
