@@ -1,9 +1,22 @@
-import { provideZonelessChangeDetection } from '@angular/core';
+import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MarqueeTitle } from './marquee-title';
 
+@Component({
+  imports: [MarqueeTitle],
+  template: `
+    <app-marquee-title text="Primeiro artigo longo que ultrapassa o limite horizontal" />
+    <app-marquee-title text="Segundo artigo longo que também ultrapassa o limite horizontal" />
+  `,
+})
+class TouchListStub {}
+
 describe('MarqueeTitle', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it('deve ativar rolagem no hover apenas quando o texto ultrapassar a largura do container', () => {
     TestBed.configureTestingModule({
       imports: [MarqueeTitle],
@@ -47,5 +60,59 @@ describe('MarqueeTitle', () => {
     fixture.detectChanges();
 
     expect(track.classList.contains('is-scrolling')).toBe(false);
+  });
+
+  it('deve revezar a rolagem entre títulos visíveis em dispositivos sem hover ao concluir cada ciclo', () => {
+    const animations: { onfinish: (() => void) | null; cancel: ReturnType<typeof vi.fn> }[] = [];
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(hover: none)',
+    }));
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+      cb(0);
+      return 1;
+    });
+    Object.defineProperty(window, 'innerHeight', { value: 844, configurable: true });
+    TestBed.configureTestingModule({
+      imports: [TouchListStub],
+      providers: [provideZonelessChangeDetection()],
+    });
+    const fixture = TestBed.createComponent(TouchListStub);
+    fixture.detectChanges();
+    const hosts = Array.from(
+      fixture.nativeElement.querySelectorAll('app-marquee-title')
+    ) as HTMLElement[];
+    const tracks = Array.from(
+      fixture.nativeElement.querySelectorAll('.marquee-track')
+    ) as HTMLElement[];
+    const inners = Array.from(
+      fixture.nativeElement.querySelectorAll('.marquee-inner')
+    ) as HTMLElement[];
+    for (const track of tracks) {
+      Object.defineProperty(track, 'clientWidth', { value: 180, configurable: true });
+      Object.defineProperty(track, 'scrollWidth', { value: 340, configurable: true });
+    }
+    for (const inner of inners) {
+      inner.animate = vi.fn().mockImplementation(() => {
+        const anim = { onfinish: null as (() => void) | null, cancel: vi.fn() };
+        animations.push(anim);
+        return anim as unknown as Animation;
+      });
+    }
+    hosts[0].getBoundingClientRect = () => ({ top: 580, bottom: 610, height: 30 }) as DOMRect;
+    hosts[1].getBoundingClientRect = () => ({ top: 440, bottom: 470, height: 30 }) as DOMRect;
+
+    window.dispatchEvent(new Event('scroll'));
+    fixture.detectChanges();
+    const firstActiveInitially = tracks[0].classList.contains('is-scrolling');
+    const secondActiveInitially = tracks[1].classList.contains('is-scrolling');
+    animations[0]?.onfinish?.();
+    fixture.detectChanges();
+    const firstActiveAfterCycle = tracks[0].classList.contains('is-scrolling');
+    const secondActiveAfterCycle = tracks[1].classList.contains('is-scrolling');
+
+    expect(firstActiveInitially).toBe(true);
+    expect(secondActiveInitially).toBe(false);
+    expect(firstActiveAfterCycle).toBe(false);
+    expect(secondActiveAfterCycle).toBe(true);
   });
 });
