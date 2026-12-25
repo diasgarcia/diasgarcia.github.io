@@ -1,0 +1,117 @@
+<div class="page-container simple-page" data-testid="background-page">
+  <header class="simple-header">
+    <h1 class="simple-title" data-testid="background-title">
+      {{ localeStore.copy().about.pageTitle }}
+    </h1>
+    <app-page-bar enRoute="/about" ptRoute="/pt/trajetoria" />
+  </header>
+
+  @let expExpanded = expandedSections().experience;
+  @let expHasMore = experience.length > visibleCounts.experience;
+
+  <app-collapsible-section
+    sectionKey="background-experience"
+    headingId="exp-heading"
+    [heading]="localeStore.copy().about.experienceTitle"
+    listId="background-list-experience"
+    [totalCount]="experience.length"
+    [hasMore]="expHasMore"
+    [expanded]="expExpanded"
+    (toggled)="toggleSection('experience')"
+  >
+    <div preview class="entries-stack">
+      @for (item of experience.slice(0, visibleCounts.experience); track item.organization + item.period['pt-BR']; let last = $last) {
+        <app-timeline-entry
+          [title]="item.organization"
+          [period]="localeStore.text(item.period)"
+          [subtitle]="localeStore.text(item.role)"
+          [summary]="localeStore.text(item.summary)"
+          [current]="!!item.current"
+          [showBorder]="!last || (expHasMore && expExpanded)"
+        />
+      }
+    </div>
+
+    <div extra class="entries-stack">
+      @for (item of experience.slice(visibleCounts.experience); track item.organization + item.period['pt-BR']; let last = $last) {
+        <app-timeline-entry
+          [title]="item.organization"
+          [period]="localeStore.text(item.period)"
+          [subtitle]="localeStore.text(item.role)"
+          [summary]="localeStore.text(item.summary)"
+          [current]="!!item.current"
+          [showBorder]="!last"
+        />
+      }
+    </div>
+  </app-collapsible-section>
+
+  @let eduExpanded = expandedSections().education;
+  @let eduHasMore = education.length > visibleCounts.education;
+
+  <app-collapsible-section
+    sectionKey="background-education"
+    headingId="edu-heading"
+    [heading]="localeStore.copy().about.educationTitle"
+    listId="background-list-education"
+    [totalCount]="education.length"
+    [hasMore]="eduHasMore"
+    [expanded]="eduExpanded"
+    (toggled)="toggleSection('education')"
+  >
+    <div preview class="entries-stack">
+      @for (item of education.slice(0, visibleCounts.education); track item.institution; let last = $last) {
+        <app-timeline-entry
+          [title]="item.institution"
+          [period]="localeStore.text(item.period)"
+          [subtitle]="localeStore.text(item.degree)"
+          [summary]="localeStore.text(item.detail)"
+          [current]="!!item.current"
+          [showBorder]="!last || (eduHasMore && eduExpanded)"
+        />
+      }
+    </div>
+
+    <div extra class="entries-stack">
+      @for (item of education.slice(visibleCounts.education); track item.institution; let last = $last) {
+        <app-timeline-entry
+          [title]="item.institution"
+          [period]="localeStore.text(item.period)"
+          [subtitle]="localeStore.text(item.degree)"
+          [summary]="localeStore.text(item.detail)"
+          [current]="!!item.current"
+          [showBorder]="!last"
+        />
+      }
+    </div>
+  </app-collapsible-section>
+
+  @let certExpanded = expandedSections().certificates;
+  @let certHasMore = certificates.length > visibleCounts.certificates;
+
+  <app-collapsible-section
+    sectionKey="background-certificates"
+    headingId="cert-heading"
+    [heading]="localeStore.copy().about.certificatesTitle"
+    listId="background-list-certificates"
+    [totalCount]="certificates.length"
+    [hasMore]="certHasMore"
+    [expanded]="certExpanded"
+    [compact]="true"
+    (toggled)="toggleSection('certificates')"
+  >
+    <div preview class="entries-stack">
+      @for (cert of certificates.slice(0, visibleCounts.certificates); track cert.file; let last = $last) {
+        <app-certificate-row [certificate]="cert" [showBorder]="!last || (certHasMore && certExpanded)" />
+      }
+    </div>
+
+    <div extra class="entries-stack">
+      @for (cert of certificates.slice(visibleCounts.certificates); track cert.file; let last = $last) {
+        <app-certificate-row [certificate]="cert" [showBorder]="!last" />
+      }
+    </div>
+  </app-collapsible-section>
+
+  <app-page-footer />
+</div>

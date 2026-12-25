@@ -1,0 +1,12 @@
+<a
+  class="cert-row"
+  data-testid="certificate-row"
+  [class.has-border]="showBorder()"
+  [href]="certificate().file"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <span class="cert-title" data-testid="certificate-title">{{ certificate().title }}</span>
+  <span class="cert-issuer" data-testid="certificate-issuer">{{ certificate().issuer }}</span>
+  <app-icon name="arrow-up-right" [size]="13" />
+</a>

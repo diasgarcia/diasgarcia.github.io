@@ -1,0 +1,14 @@
+<article class="timeline-entry" [class.has-border]="showBorder()" data-testid="timeline-entry">
+  <div class="entry-head">
+    <h3 class="entry-name" data-testid="timeline-entry-title">{{ title() }}</h3>
+    <span
+      class="entry-period tabular-nums"
+      data-testid="timeline-entry-period"
+      [class.is-current]="current()"
+    >
+      {{ period() }}
+    </span>
+  </div>
+  <p class="entry-role" data-testid="timeline-entry-subtitle">{{ subtitle() }}</p>
+  <p class="entry-summary" data-testid="timeline-entry-summary">{{ summary() }}</p>
+</article>

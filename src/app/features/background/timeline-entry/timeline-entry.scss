@@ -1,0 +1,48 @@
+.timeline-entry {
+  padding-block: 1.25rem;
+
+  &.has-border {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.25rem;
+}
+
+.entry-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.entry-period {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+
+  &.is-current {
+    color: var(--accent);
+  }
+}
+
+.entry-role {
+  margin: 0.2rem 0 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.entry-summary {
+  margin: 0.55rem 0 0;
+  max-width: 40rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
