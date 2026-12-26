@@ -139,10 +139,6 @@
       margin: 0;
       padding-right: 4.5rem;
     }
-
-    &:hover .code-copy-btn {
-      opacity: 1;
-    }
   }
 
   .code-copy-btn {
@@ -164,25 +160,17 @@
     letter-spacing: 0.02em;
     color: var(--text-muted);
     cursor: pointer;
-    opacity: 0.82;
     transition:
-      opacity var(--duration-fast) var(--ease-editorial),
       color var(--duration-fast) var(--ease-editorial),
       border-color var(--duration-fast) var(--ease-editorial);
 
-    @media (hover: hover) {
-      opacity: 0.42;
-    }
-
     &:hover,
     &:focus-visible {
-      opacity: 1;
       color: var(--text-primary);
       border-color: var(--border-strong);
     }
 
     &.is-copied {
-      opacity: 1;
       color: var(--accent);
       border-color: var(--accent);
     }
