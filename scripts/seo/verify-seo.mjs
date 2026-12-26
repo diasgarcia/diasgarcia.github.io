@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, 'dist', 'portfolio', 'browser');
-const SITE_URL = 'https://diasgarcia.github.io';
+const SITE_URL = 'https://diasgarcia.com';
 
 const errors = [];
 
@@ -45,6 +45,8 @@ async function checkStaticFiles() {
     'llms.txt',
     'manifest.webmanifest',
     'giscus.json',
+    '_headers',
+    '_redirects',
     'images/og-card.png',
     'images/home-art.webp',
     'artigos/posts.json',

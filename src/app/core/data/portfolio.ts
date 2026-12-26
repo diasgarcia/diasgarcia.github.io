@@ -7,7 +7,7 @@ import {
   SocialLink,
 } from '../models/portfolio';
 
-export const SITE_URL = 'https://diasgarcia.github.io';
+export const SITE_URL = 'https://diasgarcia.com';
 export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xrbqbvyy';
 export const PORTFOLIO_REPO_URL = 'https://github.com/diasgarcia/diasgarcia.github.io';
 

@@ -12,7 +12,7 @@ const rssFeedPtPath = path.join(publicDir, 'pt', 'rss.xml');
 const sitemapPath = path.join(publicDir, 'sitemap.xml');
 const llmsTxtPath = path.join(publicDir, 'llms.txt');
 
-const SITE_URL = 'https://diasgarcia.github.io';
+const SITE_URL = 'https://diasgarcia.com';
 
 function toPosix(filePath) {
   return filePath.split(path.sep).join('/');

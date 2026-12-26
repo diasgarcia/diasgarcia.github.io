@@ -6,7 +6,7 @@ const distDir = path.join(rootDir, 'dist', 'portfolio', 'browser');
 const indexHtmlPath = path.join(distDir, 'index.html');
 const postsJsonPath = path.join(distDir, 'artigos', 'posts.json');
 
-const SITE_URL = 'https://diasgarcia.github.io';
+const SITE_URL = 'https://diasgarcia.com';
 const SOCIAL_IMAGE = `${SITE_URL}/images/og-card.png`;
 
 function escapeHtml(value) {

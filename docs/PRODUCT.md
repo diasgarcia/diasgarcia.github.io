@@ -1,4 +1,4 @@
-# PRODUCT.md — Portfólio Rafael Dias Garcia (`diasgarcia.github.io`)
+# PRODUCT.md — Portfólio Rafael Dias Garcia (`diasgarcia.com`)
 
 ## Propósito
 Portfólio pessoal, registro de engenharia e caderno de artigos técnicos de **Rafael Dias Garcia** — graduando em Engenharia de Software (UNIFIO), bolsista de iniciação científica (PIBIC/CNPq) e desenvolvedor fullstack com forte base em qualidade (QA/automação) e segurança web (AppSec) na CWI Software.
@@ -9,7 +9,7 @@ Portfólio pessoal, registro de engenharia e caderno de artigos técnicos de **R
 - **Comunidade acadêmica e de dados:** acessam pesquisa PIBIC/CNPq, datasets públicos (Hugging Face e Kaggle) e relatórios do Tech Skills Brasil.
 
 ## Arquitetura técnica
-- **Runtime:** Angular 22 (`standalone`, zoneless, signals, `OnPush`) servido 100% estaticamente no **GitHub Pages** (`https://diasgarcia.github.io/`).
+- **Runtime:** Angular 22 (`standalone`, zoneless, signals, `OnPush`) servido 100% estaticamente no **Cloudflare Pages** (`https://diasgarcia.com/`).
 - **Estrutura modular:**
   - `src/app/core/`: dados do portfólio e i18n, modelos, roteamento (`SameComponentReuseStrategy` e `AppScrollManager`), stores (`LocaleStore`, `ThemeStore`, `ArticlesStore`), `SeoService`, tokens de navegador e utilitários (`date-format`, `markdown-renderer`).
   - `src/app/shared/`: `CollapsibleSection`, `Icon`, `LocaleThemeControls`, `MarqueeTitle`, `PageBar` e `PageFooter`.
@@ -33,7 +33,7 @@ Portfólio pessoal, registro de engenharia e caderno de artigos técnicos de **R
 - `scripts/seo/postbuild-seo.mjs` gera HTML estático dedicado para todas as rotas bilíngues, artigos e `404.html`, injetando `<html lang>`, `<title>`, `description`, `canonical`, `hreflang`, `<link rel="alternate" type="application/rss+xml">` por idioma, Open Graph (`/images/og-card.png`) e JSON-LD (`@graph` `Person` + `WebSite` ou `BlogPosting`).
 - `scripts/seo/verify-seo.mjs` executa auditoria pós-build em Node.js puro validando todas as páginas, `sitemap.xml`, feeds RSS, `llms.txt` e `manifest.webmanifest`.
 - Google Analytics (`G-FYL1VH5W53`) mantido em `src/index.html` e formulário de contato discreto via Formspree na Home.
-- Deploy automatizado pelo workflow `.github/workflows/deploy.yml` (Node 24 LTS → `npm run test:ci` → `npm run build` → upload e deploy no GitHub Pages).
+- Deploy automatizado pelo workflow `.github/workflows/deploy.yml` (Node 24 LTS → `npm run test:ci` → `npm run build` → Playwright E2E Desktop/Mobile → upload e deploy no Cloudflare Pages, com `public/_headers` de segurança/cache e `public/_redirects`).
 
 ## Restrições de conteúdo
 - Projetos corporativos da CWI (`OpenCode · CWI`, `Rocket`, `Logos`, servidores MCP) são descritos apenas em alto nível como mantenedor/contribuidor, sem expor código, dados ou detalhes internos.

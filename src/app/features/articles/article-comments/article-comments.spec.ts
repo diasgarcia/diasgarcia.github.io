@@ -59,7 +59,7 @@ describe('ArticleComments', () => {
 
     expect(darkScript?.getAttribute('data-theme')).toBe('transparent_dark');
     expect(lightScript?.getAttribute('data-theme')).toBe(
-      'https://diasgarcia.github.io/giscus-light.css'
+      'https://diasgarcia.com/giscus-light.css'
     );
   });
 });

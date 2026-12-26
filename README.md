@@ -13,27 +13,27 @@
     <a href="LICENSE"><img src="https://img.shields.io/badge/code-AGPL--3.0-8957e5?style=flat-square&labelColor=242428" alt="code AGPL-3.0" /></a>
     <a href="LICENSE-CONTENT"><img src="https://img.shields.io/badge/content-CC%20BY--NC--ND%204.0-c9973b?style=flat-square&labelColor=242428" alt="content CC BY-NC-ND 4.0" /></a>
     <a href="package.json"><img src="https://img.shields.io/badge/angular-22-dd0031?style=flat-square&labelColor=242428" alt="angular 22" /></a>
-    <a href="https://diasgarcia.github.io/"><img src="https://img.shields.io/badge/host-GitHub%20Pages-3fb950?style=flat-square&labelColor=242428" alt="GitHub Pages" /></a>
+    <a href="https://diasgarcia.com/"><img src="https://img.shields.io/badge/host-Cloudflare%20Pages-f38020?style=flat-square&labelColor=242428" alt="Cloudflare Pages" /></a>
     <a href="docs/PRODUCT.md"><img src="https://img.shields.io/badge/i18n-EN%20%7C%20PT--BR-0078d4?style=flat-square&labelColor=242428" alt="i18n EN | PT-BR" /></a>
   </p>
 
   <p>
     Portfólio pessoal, projetos de engenharia e artigos técnicos<br />
-    em Angular 22, servido estaticamente no GitHub Pages.
+    em Angular 22, servido estaticamente no Cloudflare Pages.
   </p>
 
   <p>
-    <a href="https://diasgarcia.github.io/">Abrir site</a> ·
+    <a href="https://diasgarcia.com/">Abrir site</a> ·
     <a href="docs/PRODUCT.md">Produto</a> ·
     <a href="docs/DESIGN.md">Design</a> ·
-    <a href="https://diasgarcia.github.io/rss.xml">RSS (EN)</a> ·
-    <a href="https://diasgarcia.github.io/pt/rss.xml">RSS (PT)</a>
+    <a href="https://diasgarcia.com/rss.xml">RSS (EN)</a> ·
+    <a href="https://diasgarcia.com/pt/rss.xml">RSS (PT)</a>
   </p>
 </div>
 
 <br />
 
-Código-fonte do meu site pessoal em [diasgarcia.github.io](https://diasgarcia.github.io/), reunindo bio, projetos públicos, atuação em engenharia, trajetória acadêmica/profissional e artigos técnicos bilíngues — sem backend, com SEO estático por rota, feeds RSS separados por idioma e comentários via GitHub Discussions.
+Código-fonte do meu site pessoal em [diasgarcia.com](https://diasgarcia.com/), reunindo bio, projetos públicos, atuação em engenharia, trajetória acadêmica/profissional e artigos técnicos bilíngues — sem backend, com SEO estático por rota, feeds RSS separados por idioma e comentários via GitHub Discussions.
 
 ## O que tem por aqui
 

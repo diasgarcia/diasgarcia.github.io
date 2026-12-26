@@ -21,8 +21,8 @@ describe('SeoService', () => {
       locale: 'pt-BR',
       publishedTime: '2026-06-05',
       alternates: [
-        { hreflang: 'pt-BR', href: 'https://diasgarcia.github.io/' },
-        { hreflang: 'en', href: 'https://diasgarcia.github.io/en' },
+        { hreflang: 'pt-BR', href: 'https://diasgarcia.com/' },
+        { hreflang: 'en', href: 'https://diasgarcia.com/en' },
       ],
       structuredData: { '@type': 'BlogPosting', headline: 'Artigo Teste' },
     });
@@ -33,7 +33,7 @@ describe('SeoService', () => {
     expect(title.getTitle()).toBe('Artigo Teste — Rafael Dias Garcia');
     expect(meta.getTag('property="og:type"')?.content).toBe('article');
     expect(meta.getTag('property="article:published_time"')?.content).toBe('2026-06-05');
-    expect(canonical?.getAttribute('href')).toBe('https://diasgarcia.github.io/artigos/teste');
+    expect(canonical?.getAttribute('href')).toBe('https://diasgarcia.com/artigos/teste');
     expect(alternates.length).toBe(2);
     expect(script?.textContent).toContain('"BlogPosting"');
   });
