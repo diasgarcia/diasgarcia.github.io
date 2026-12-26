@@ -2,7 +2,7 @@
   <div class="section-bar">
     <h2 id="bio-heading" class="bio-label">{{ localeStore.copy().home.bioLabel }}</h2>
     <div class="bio-controls">
-      <div class="bio-toggle" role="group" aria-label="Bio length">
+      <div class="bio-toggle" role="group" [attr.aria-label]="localeStore.copy().home.bioLengthLabel">
         <button
           type="button"
           data-testid="bio-toggle-short"

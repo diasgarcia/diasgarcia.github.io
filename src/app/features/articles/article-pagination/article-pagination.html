@@ -1,5 +1,9 @@
 @if (previous() || next()) {
-  <nav class="article-pagination" aria-label="Adjacent articles" data-testid="article-pagination">
+  <nav
+    class="article-pagination"
+    [attr.aria-label]="localeStore.copy().writing.adjacentArticlesLabel"
+    data-testid="article-pagination"
+  >
     <div class="pagination-slot">
       @if (previous(); as prev) {
         <a

@@ -8,6 +8,7 @@ export interface UiCopy {
     about: string;
     toggleThemeLight: string;
     toggleThemeDark: string;
+    languageLabel: string;
   };
   seo: {
     homeTitle: string;
@@ -21,6 +22,7 @@ export interface UiCopy {
   };
   home: {
     bioLabel: string;
+    bioLengthLabel: string;
     bioDefault: string;
     bioLong: string;
     projectsTitle: string;
@@ -49,6 +51,7 @@ export interface UiCopy {
     backToList: string;
     previousArticle: string;
     nextArticle: string;
+    adjacentArticlesLabel: string;
     notFoundTitle: string;
     notFoundBody: string;
   };
@@ -85,6 +88,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       about: 'Trajetória',
       toggleThemeLight: 'Ativar tema claro',
       toggleThemeDark: 'Ativar tema escuro',
+      languageLabel: 'Idioma',
     },
     seo: {
       homeTitle: 'Rafael Dias Garcia',
@@ -102,6 +106,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     home: {
       bioLabel: 'Bio',
+      bioLengthLabel: 'Extensão da bio',
       bioDefault: 'Resumo',
       bioLong: 'Completa',
       projectsTitle: 'Projetos',
@@ -130,6 +135,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       backToList: 'Voltar aos artigos',
       previousArticle: 'Artigo anterior',
       nextArticle: 'Próximo artigo',
+      adjacentArticlesLabel: 'Artigos adjacentes',
       notFoundTitle: 'Artigo não encontrado',
       notFoundBody: 'O endereço acessado não corresponde a nenhum texto publicado.',
     },
@@ -164,6 +170,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       about: 'Background',
       toggleThemeLight: 'Switch to light theme',
       toggleThemeDark: 'Switch to dark theme',
+      languageLabel: 'Language',
     },
     seo: {
       homeTitle: 'Rafael Dias Garcia',
@@ -181,6 +188,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     home: {
       bioLabel: 'Bio',
+      bioLengthLabel: 'Bio length',
       bioDefault: 'Default',
       bioLong: 'Long',
       projectsTitle: 'Projects',
@@ -209,6 +217,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       backToList: 'Back to articles',
       previousArticle: 'Previous article',
       nextArticle: 'Next article',
+      adjacentArticlesLabel: 'Adjacent articles',
       notFoundTitle: 'Article not found',
       notFoundBody: 'The requested URL does not match any published article.',
     },

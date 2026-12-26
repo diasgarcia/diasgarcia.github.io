@@ -1,5 +1,5 @@
 <div class="controls-inline" data-testid="locale-theme-controls">
-  <div class="lang-inline" role="group" aria-label="Language">
+  <div class="lang-inline" role="group" [attr.aria-label]="localeStore.copy().nav.languageLabel">
     <button
       type="button"
       data-testid="locale-switch-en"
