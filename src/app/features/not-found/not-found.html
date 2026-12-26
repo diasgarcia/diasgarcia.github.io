@@ -1,0 +1,32 @@
+<div class="page-container simple-page" data-testid="not-found-page">
+  <header class="simple-header">
+    <p class="not-found-code tabular-nums" aria-hidden="true">404</p>
+    <h1 class="simple-title" data-testid="not-found-title">
+      {{ localeStore.copy().notFound.title }}
+    </h1>
+    <app-page-bar enRoute="/" ptRoute="/pt" />
+  </header>
+
+  <section class="not-found-content">
+    <p class="not-found-body" data-testid="not-found-body">
+      {{ localeStore.copy().notFound.body }}
+    </p>
+
+    <nav class="not-found-actions" [attr.aria-label]="localeStore.copy().notFound.backHome">
+      <a class="not-found-primary" data-testid="not-found-home" [routerLink]="homeRoute()">
+        <app-icon name="arrow-left" [size]="15" />
+        <span>{{ localeStore.copy().notFound.backHome }}</span>
+      </a>
+      <span class="not-found-sep" aria-hidden="true">·</span>
+      <a class="not-found-link" data-testid="not-found-projects" [routerLink]="projectsRoute()">
+        {{ localeStore.copy().nav.projects }}
+      </a>
+      <span class="not-found-sep" aria-hidden="true">·</span>
+      <a class="not-found-link" data-testid="not-found-articles" [routerLink]="articlesRoute()">
+        {{ localeStore.copy().nav.writing }}
+      </a>
+    </nav>
+  </section>
+
+  <app-page-footer />
+</div>

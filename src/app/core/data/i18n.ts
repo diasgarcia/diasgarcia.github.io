@@ -77,6 +77,12 @@ export interface UiCopy {
   footer: {
     sourceCode: string;
   };
+  notFound: {
+    seoTitle: string;
+    title: string;
+    body: string;
+    backHome: string;
+  };
 }
 
 export const UI_COPY: Record<Locale, UiCopy> = {
@@ -161,6 +167,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     footer: {
       sourceCode: 'Código-fonte',
     },
+    notFound: {
+      seoTitle: '404 — Rafael Dias Garcia',
+      title: 'Página não encontrada',
+      body: 'O endereço acessado não existe ou pode ter sido movido.',
+      backHome: 'Voltar para o início',
+    },
   },
   en: {
     skipToContent: 'Skip to main content',
@@ -242,6 +254,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
     },
     footer: {
       sourceCode: 'Source code',
+    },
+    notFound: {
+      seoTitle: '404 — Rafael Dias Garcia',
+      title: 'Page not found',
+      body: 'The address you tried to open does not exist or may have moved.',
+      backHome: 'Back to home',
     },
   },
 };

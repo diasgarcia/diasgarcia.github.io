@@ -17,6 +17,7 @@ export interface SeoPayload {
   locale: Locale;
   image?: string;
   publishedTime?: string;
+  robots?: string;
   alternates?: SeoAlternate[];
   structuredData?: Record<string, unknown>;
 }
@@ -36,6 +37,7 @@ export class SeoService {
 
     this.title.setTitle(payload.title);
     this.meta.updateTag({ name: 'description', content: payload.description });
+    this.meta.updateTag({ name: 'robots', content: payload.robots ?? 'index, follow' });
     this.meta.updateTag({ property: 'og:type', content: payload.type });
     this.meta.updateTag({ property: 'og:title', content: payload.title });
     this.meta.updateTag({ property: 'og:description', content: payload.description });

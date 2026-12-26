@@ -65,6 +65,6 @@ export const routes: Routes = [
   { path: 'trajetoria', pathMatch: 'full', redirectTo: 'pt/trajetoria' },
   {
     path: '**',
-    redirectTo: '',
+    loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFoundPage),
   },
 ];
