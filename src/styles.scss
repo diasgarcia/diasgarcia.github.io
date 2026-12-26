@@ -206,6 +206,11 @@ app-collapsible-section + app-collapsible-section {
   font-variant-numeric: tabular-nums;
 }
 
+.giscus-frame {
+  width: 100%;
+  border: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
