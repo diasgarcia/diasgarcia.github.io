@@ -96,6 +96,10 @@ function addLazyLoadingToIframes(html: string): string {
   });
 }
 
+function wrapTables(html: string): string {
+  return html.replace(/<table\b[\s\S]*?<\/table>/gi, (tableHtml) => `<div class="table-wrap">${tableHtml}</div>`);
+}
+
 export function renderArticleMarkdown(
   rawMarkdown: string,
   articleFile: string,
@@ -136,5 +140,5 @@ export function renderArticleMarkdown(
 
   const html = parser.parse(body);
   const rendered = typeof html === 'string' ? html : '';
-  return addLazyLoadingToIframes(rewriteInlineHtmlAssetUrls(rendered, articleFile));
+  return wrapTables(addLazyLoadingToIframes(rewriteInlineHtmlAssetUrls(rendered, articleFile)));
 }

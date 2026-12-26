@@ -77,4 +77,13 @@ describe('markdown-renderer', () => {
     expect(html).toContain('<iframe loading="lazy" src="https://www.youtube.com/embed/abc" title="Video">');
     expect(html).toContain('<iframe src="https://example.com" title="Custom" loading="eager">');
   });
+
+  it('deve envolver tabelas markdown em um wrapper rolável .table-wrap', () => {
+    const markdown = ['| Camada | Local |', '| --- | --- |', '| Pages | pages/ |'].join('\n');
+
+    const html = renderArticleMarkdown(markdown, '2026/04/10/test/index.md');
+
+    expect(html).toContain('<div class="table-wrap"><table>');
+    expect(html).toContain('</table></div>');
+  });
 });
