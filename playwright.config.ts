@@ -22,8 +22,8 @@ export default defineConfig({
     actionTimeout: 10_000,
     navigationTimeout: 15_000,
     trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    screenshot: 'on',
+    video: 'on',
     permissions: ['clipboard-read', 'clipboard-write'],
   },
   ...(useLocalServer
