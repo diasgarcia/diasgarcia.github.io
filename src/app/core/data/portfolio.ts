@@ -97,7 +97,7 @@ export const PUBLIC_PROJECTS: ProjectItem[] = [
     links: [
       {
         label: { 'pt-BR': 'Site', en: 'Live site' },
-        url: 'https://diasgarcia.github.io/tech-skills-br',
+        url: 'https://techskills.diasgarcia.com/',
       },
       {
         label: { 'pt-BR': 'GitHub', en: 'GitHub' },
@@ -137,7 +137,7 @@ export const PUBLIC_PROJECTS: ProjectItem[] = [
     links: [
       {
         label: { 'pt-BR': 'Abrir app', en: 'Open app' },
-        url: 'https://diasgarcia.github.io/audile/',
+        url: 'https://audile.diasgarcia.com/',
       },
       {
         label: { 'pt-BR': 'GitHub', en: 'GitHub' },
@@ -165,7 +165,7 @@ export const PUBLIC_PROJECTS: ProjectItem[] = [
     links: [
       {
         label: { 'pt-BR': 'Documentação', en: 'Docs' },
-        url: 'https://diasgarcia.github.io/thoth/',
+        url: 'https://thoth.diasgarcia.com/',
       },
       {
         label: { 'pt-BR': 'GitHub', en: 'GitHub' },

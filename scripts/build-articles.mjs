@@ -398,9 +398,9 @@ async function buildLlmsTxt(posts) {
 
 ## Selected Projects
 
-- [Tech Skills Brasil](https://diasgarcia.github.io/tech-skills-br): Open observatory analyzing Brazilian tech job postings (PIBIC/CNPq research).
-- [Audile](https://diasgarcia.github.io/audile/): 100% client-side Angular 22 PWA for TTS, local OCR, and offline translation.
-- [Thoth](https://diasgarcia.github.io/thoth/): Local-first Rust CLI + TUI for dual-track meeting recording, GPU transcription, and Obsidian notes.
+- [Tech Skills Brasil](https://techskills.diasgarcia.com/): Open observatory analyzing Brazilian tech job postings (PIBIC/CNPq research).
+- [Audile](https://audile.diasgarcia.com/): 100% client-side Angular 22 PWA for TTS, local OCR, and offline translation.
+- [Thoth](https://thoth.diasgarcia.com/): Local-first Rust CLI + TUI for dual-track meeting recording, GPU transcription, and Obsidian notes.
 - [Partituras MCP](https://github.com/diasgarcia/partituras-mcp): Sheet music repertoire manager connected to AI agents via MCP.
 - [MeVeUm](https://meveum.com.br): Restaurant operating platform (Spring Boot + PostgreSQL backend & Playwright automation).
 - OpenCode · CWI: Maintainer of CWI's internal OpenCode distribution.
