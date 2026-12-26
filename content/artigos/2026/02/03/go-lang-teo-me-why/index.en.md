@@ -254,8 +254,8 @@ Finishing this course exceeded my expectations. For the final challenge, I built
 **Is Go worth learning in 2026?** An emphatic yes — especially if you enjoy clean, fast code that works predictably without hidden magic.
 
 <div class="text-center my-5">
-    <a href="https://github.com/rafaeldiasgarcia/curso-go-ds" target="_blank" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
-        <i class="fab fa-github me-2"></i> View Repository on GitHub
+    <a href="https://github.com/rafaeldiasgarcia/curso-go-ds" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
+        View Repository on GitHub
     </a>
 </div>
 

@@ -221,7 +221,8 @@ Esse projetinho simples acabou virando uma ponte entre **Crescer**, **faculdade*
 <p class="text-center my-4">
     <a href="https://github.com/rafaeldiasgarcia/partituras-api"
        target="_blank"
+       rel="noopener noreferrer"
        class="text-muted small text-decoration-none article-github-link">
-        <i class="fab fa-github me-1"></i> Ver código da API no GitHub
+        Ver código da API no GitHub
     </a>
 </p>

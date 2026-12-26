@@ -120,7 +120,7 @@ Para acompanhar as magias, aqui está a apresentação oficial do curso. Você p
 Todo o meu progresso, resoluções de desafios e as anotações que fiz estão documentados no meu GitHub:
 
 <div class="text-center my-4">
-    <a href="https://github.com/rafaeldiasgarcia/primeiras-magias-na-linguagem-dos-dados" target="_blank" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
-        <i class="fab fa-github me-2"></i> Ver Minhas Resoluções
+    <a href="https://github.com/rafaeldiasgarcia/primeiras-magias-na-linguagem-dos-dados" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
+        Ver Minhas Resoluções
     </a>
 </div>

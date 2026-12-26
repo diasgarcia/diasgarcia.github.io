@@ -111,8 +111,8 @@ Isso garante uma curva de aprendizado muito mais rápida e didática.
 Este roadmap não é um plano de 3 meses; é uma construção de carreira. O Java 2026 exige profundidade técnica e adaptabilidade. Se você quer acompanhar minha evolução prática e os desafios que estou resolvendo em cada uma dessas fases, confira meu repositório de estudos:
 
 <div class="text-center my-5">
-    <a href="https://github.com/rafaeldiasgarcia/formacao-java-backend" target="_blank" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
-        <i class="fab fa-github me-2"></i> Ver Repositório no GitHub
+    <a href="https://github.com/rafaeldiasgarcia/formacao-java-backend" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
+        Ver Repositório no GitHub
     </a>
 </div>
 

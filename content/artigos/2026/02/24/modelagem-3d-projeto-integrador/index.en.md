@@ -118,7 +118,8 @@ Our group is currently brainstorming and researching our own project scope. I'll
 <p class="text-center my-5">
     <a href="https://github.com/rafaeldiasgarcia/trabalho-integrador-blender"
        target="_blank"
+       rel="noopener noreferrer"
        class="text-muted small text-decoration-none article-github-link">
-        <i class="fab fa-github me-1"></i> View full project on GitHub
+        View full project on GitHub
     </a>
 </p>

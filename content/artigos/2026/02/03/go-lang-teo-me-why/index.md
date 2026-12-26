@@ -385,8 +385,8 @@ Como desafio final do curso, implementei um [simulador de álbum de figurinhas](
 O curso do Téo é gratuito, didático e vai direto ao ponto. Se você tem curiosidade, não tem desculpa para não experimentar.
 
 <div class="text-center my-5">
-    <a href="https://github.com/rafaeldiasgarcia/curso-go-ds" target="_blank" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
-        <i class="fab fa-github me-2"></i> Ver Repositório no GitHub
+    <a href="https://github.com/rafaeldiasgarcia/curso-go-ds" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
+        Ver Repositório no GitHub
     </a>
 </div>
 

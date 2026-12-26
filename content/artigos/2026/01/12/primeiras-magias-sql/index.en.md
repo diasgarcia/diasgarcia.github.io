@@ -109,7 +109,7 @@ FROM avg_cliente
 All of my exercises, notes, and query solutions are documented on GitHub:
 
 <div class="text-center my-4">
-    <a href="https://github.com/rafaeldiasgarcia/primeiras-magias-na-linguagem-dos-dados" target="_blank" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
-        <i class="fab fa-github me-2"></i> View My Solutions
+    <a href="https://github.com/rafaeldiasgarcia/primeiras-magias-na-linguagem-dos-dados" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
+        View My Solutions
     </a>
 </div>

@@ -119,7 +119,8 @@ Vou continuar documentando o progresso e as escolhas do nosso grupo por aqui.
 <p class="text-center my-5">
     <a href="https://github.com/rafaeldiasgarcia/trabalho-integrador-blender"
        target="_blank"
+       rel="noopener noreferrer"
        class="text-muted small text-decoration-none article-github-link">
-        <i class="fab fa-github me-1"></i> Ver projeto completo no GitHub
+        Ver projeto completo no GitHub
     </a>
 </p>

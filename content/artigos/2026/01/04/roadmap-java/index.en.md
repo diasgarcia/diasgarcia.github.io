@@ -85,8 +85,8 @@ Instead of asking vague questions like *"What is a constructor?"*, I use a struc
 This roadmap isn't a 3-month sprint — it's long-term career building. You can follow my exercises and progress across each stage on GitHub:
 
 <div class="text-center my-5">
-    <a href="https://github.com/rafaeldiasgarcia/formacao-java-backend" target="_blank" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
-        <i class="fab fa-github me-2"></i> View Repository on GitHub
+    <a href="https://github.com/rafaeldiasgarcia/formacao-java-backend" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
+        View Repository on GitHub
     </a>
 </div>
 

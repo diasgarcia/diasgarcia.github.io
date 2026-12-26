@@ -197,7 +197,8 @@ Seeing entity-relationship diagrams from class translate straight into JPA annot
 <p class="text-center my-4">
     <a href="https://github.com/rafaeldiasgarcia/partituras-api"
        target="_blank"
+       rel="noopener noreferrer"
        class="text-muted small text-decoration-none article-github-link">
-        <i class="fab fa-github me-1"></i> View API source code on GitHub
+        View API source code on GitHub
     </a>
 </p>
