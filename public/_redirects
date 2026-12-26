@@ -5,7 +5,7 @@
 /projetos /pt/projetos 301
 /artigos /pt/artigos 301
 /trajetoria /pt/trajetoria 301
-/artigos/:slug /pt/artigos/:slug 301
+/pt/artigos/posts.json /artigos/posts.json 200
 
 /github https://github.com/diasgarcia 302
 /linkedin https://www.linkedin.com/in/diasgarcia/ 302
