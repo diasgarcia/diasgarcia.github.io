@@ -41,7 +41,7 @@ Código-fonte do meu site pessoal em [diasgarcia.github.io](https://diasgarcia.g
 - **Bilíngue de ponta a ponta (`EN` e `PT-BR`):** Inglês como idioma principal na raiz (`/`) e Português em `/pt/`, com reuso de componentes na troca de idioma sem recarregar imagem ou desmontar a leitura.
 - **Artigos em Markdown com tradução em arquivos irmãos:** cada artigo em `content/artigos/YYYY/MM/DD/<slug>/` mantém `index.md` e `index.en.md` compartilhando `assets/`, destaque de sintaxe (`highlight.js`) e comentários unificados via **Giscus**.
 - **SEO estático e auditoria automática:** geração pós-build de HTML dedicado por rota (`canonical`, `hreflang`, Open Graph, JSON-LD `@graph`), `sitemap.xml`, `llms.txt` e feeds RSS bilíngues validados pelo `verify-seo.mjs` no build.
-- **Qualidade e manutenção:** Angular 22 (`standalone`, zoneless, signals, `OnPush`), suíte unitária em **Vitest 5** no padrão AAA e `data-testid` padronizados em todos os componentes para testes E2E com Playwright.
+- **Qualidade e manutenção:** Angular 22 (`standalone`, zoneless, signals, `OnPush`), suíte unitária em **Vitest 5** no padrão AAA e testes **E2E em Playwright** (Desktop + Mobile) com Page Objects, massas mockadas e execução no CI antes do deploy.
 
 ## Rotas
 
@@ -63,6 +63,8 @@ npm ci
 npm start            # Prepara artigos/feeds e sobe em http://localhost:4200
 npm run test:ci      # Testes unitários Vitest com cobertura
 npm run build        # Build estático, HTMLs de SEO e auditoria verify-seo
+npm run test:e2e     # Suíte E2E Playwright (Desktop + Mobile) contra dist/
+npm run test:e2e:ui  # Interface interativa do Playwright
 ```
 
 ## Documentação
@@ -72,5 +74,5 @@ npm run build        # Build estático, HTMLs de SEO e auditoria verify-seo
 
 ## Licença
 
-- **Código-fonte** (`src/`, `scripts/`, `.github/`): [GNU AGPL v3.0](LICENSE).
+- **Código-fonte** (`src/`, `e2e/`, `scripts/`, `.github/`): [GNU AGPL v3.0](LICENSE).
 - **Conteúdo autoral** (`content/artigos/`, `public/images/`, `public/certificates/` e textos biográficos): [CC BY-NC-ND 4.0](LICENSE-CONTENT).
