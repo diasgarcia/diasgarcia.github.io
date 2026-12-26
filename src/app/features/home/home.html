@@ -15,14 +15,25 @@
 
   <aside class="home-art-fixed" aria-hidden="true">
     <div class="home-art-frame">
-      <img
-        class="home-art-img"
-        data-testid="home-art-image"
-        src="/images/home-art.webp"
-        [alt]="localeStore.copy().home.artAlt"
-        width="1752"
-        height="2336"
-      />
+      <picture class="home-art-picture">
+        <source media="(max-width: 59.999rem)" srcset="/images/home-art-800.webp" type="image/webp" />
+        <source
+          media="(min-width: 60rem)"
+          srcset="/images/home-art-800.webp 800w, /images/home-art.webp 1752w"
+          sizes="min(46vw, 680px)"
+          type="image/webp"
+        />
+        <img
+          class="home-art-img"
+          data-testid="home-art-image"
+          src="/images/home-art.webp"
+          alt=""
+          width="1752"
+          height="2336"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
     </div>
   </aside>
 </div>

@@ -28,7 +28,6 @@ export interface UiCopy {
     articlesTitle: string;
     viewAllArticles: string;
     contactTitle: string;
-    artAlt: string;
     backHome: string;
   };
   projects: {
@@ -110,8 +109,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       articlesTitle: 'Artigos',
       viewAllArticles: 'Todos os artigos',
       contactTitle: 'Contato',
-      artAlt:
-        'Ilustração de uma janela aberta para uma cidade com balão e pássaros, violão clássico, caderno de partituras, xícara e flores',
       backHome: 'Voltar ao início',
     },
     projects: {
@@ -191,8 +188,6 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       articlesTitle: 'Articles',
       viewAllArticles: 'All articles',
       contactTitle: 'Contact',
-      artAlt:
-        'Illustration of an open window overlooking a town with a hot air balloon and birds, a classical guitar, sheet music notebook, cup, and wildflowers',
       backHome: 'Back home',
     },
     projects: {
