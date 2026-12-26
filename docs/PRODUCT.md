@@ -32,7 +32,7 @@ Portfólio pessoal, registro de engenharia e caderno de artigos técnicos de **R
 ## SEO estático, analytics e deploy
 - `scripts/seo/postbuild-seo.mjs` gera HTML estático dedicado para todas as rotas bilíngues, artigos e `404.html`, injetando `<html lang>`, `<title>`, `description`, `canonical`, `hreflang`, `<link rel="alternate" type="application/rss+xml">` por idioma, Open Graph (`/images/og-card.png`) e JSON-LD (`@graph` `Person` + `WebSite` ou `BlogPosting`).
 - `scripts/seo/verify-seo.mjs` executa auditoria pós-build em Node.js puro validando todas as páginas, `sitemap.xml`, feeds RSS, `llms.txt` e `manifest.webmanifest`.
-- Google Analytics (`G-FYL1VH5W53`) mantido em `src/index.html` e formulário de contato discreto via Formspree na Home.
+- Métricas privacy-first via **Cloudflare Web Analytics** (sem cookies) e formulário de contato discreto via Formspree na Home.
 - Deploy automatizado pelo workflow `.github/workflows/deploy.yml` (Node 24 LTS → `npm run test:ci` → `npm run build` → Playwright E2E Desktop/Mobile → upload e deploy no Cloudflare Pages, com `public/_headers` de segurança/cache e `public/_redirects`).
 
 ## Restrições de conteúdo

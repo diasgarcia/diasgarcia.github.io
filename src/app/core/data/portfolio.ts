@@ -97,7 +97,7 @@ export const PUBLIC_PROJECTS: ProjectItem[] = [
     links: [
       {
         label: { 'pt-BR': 'Site', en: 'Live site' },
-        url: 'https://techskills.diasgarcia.com/',
+        url: 'https://techskillsbr.diasgarcia.com/',
       },
       {
         label: { 'pt-BR': 'GitHub', en: 'GitHub' },

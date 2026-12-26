@@ -42,7 +42,7 @@ export class BioSection {
     cwi: 'https://cwi.com.br/',
     unifio: 'https://www.unifio.edu.br/',
     cnpq: 'https://www.gov.br/cnpq/',
-    techSkills: 'https://techskills.diasgarcia.com/',
+    techSkills: 'https://techskillsbr.diasgarcia.com/',
   };
 
   protected setBioMode(mode: BioMode): void {

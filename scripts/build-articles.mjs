@@ -398,7 +398,7 @@ async function buildLlmsTxt(posts) {
 
 ## Selected Projects
 
-- [Tech Skills Brasil](https://techskills.diasgarcia.com/): Open observatory analyzing Brazilian tech job postings (PIBIC/CNPq research).
+- [Tech Skills Brasil](https://techskillsbr.diasgarcia.com/): Open observatory analyzing Brazilian tech job postings (PIBIC/CNPq research).
 - [Audile](https://audile.diasgarcia.com/): 100% client-side Angular 22 PWA for TTS, local OCR, and offline translation.
 - [Thoth](https://thoth.diasgarcia.com/): Local-first Rust CLI + TUI for dual-track meeting recording, GPU transcription, and Obsidian notes.
 - [Partituras MCP](https://github.com/diasgarcia/partituras-mcp): Sheet music repertoire manager connected to AI agents via MCP.

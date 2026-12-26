@@ -49,8 +49,8 @@ export const test = base.extend<FrontendFixtures>({
       });
     });
 
-    await page.route('https://www.googletagmanager.com/**', (route) => route.abort());
-    await page.route('https://www.google-analytics.com/**', (route) => route.abort());
+    await page.route('https://static.cloudflareinsights.com/**', (route) => route.abort());
+    await page.route('https://cloudflareinsights.com/**', (route) => route.abort());
     await page.route('https://giscus.app/**', (route) => route.abort());
 
     await use(page);
