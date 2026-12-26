@@ -1,0 +1,79 @@
+---
+title: "Turning an old Galaxy M51 into a 24/7 ARM64 Linux server"
+excerpt: "How I compiled a custom Linux kernel, booted Debian 12 ARM64 with pivot_root and Docker on a spare phone, and deployed four private 24/7 services over Tailscale."
+date: "2026-12-17"
+---
+
+I needed a quiet 24/7 Linux machine for personal infrastructure: a shared memory server for AI agents ([`ai-memory`](https://github.com/akitaonrails/ai-memory)), daily Python sync jobs for [Tech Skills Brasil](https://techskillsbr.diasgarcia.com/), private DNS ad blocking, and simple network file storage.
+
+Renting a VPS adds a recurring monthly bill. Buying a mini PC or Raspberry Pi made little sense when I already had an unused **Samsung Galaxy M51**. It has an 8-core Snapdragon 730G (`arm64`), about 5.4 GB of usable RAM, 128 GB of UFS storage, and a 7,000 mAh battery that works as a built-in UPS during power outages.
+
+<figure class="text-center my-4">
+    <figcaption class="mb-2 text-muted small fw-bold">
+        Four-layer architecture of the Galaxy M51 home server
+    </figcaption>
+    <img src="2026/12/17/servidor-debian-galaxy-m51/assets/m51-architecture.svg"
+         alt="Four-layer architecture diagram showing Galaxy M51 hardware, custom Linux kernel on LineageOS, Debian 12 ARM64 with Docker and Tailscale, and four 24/7 services"
+         width="1280"
+         height="720"
+         class="img-fluid rounded shadow-sm">
+</figure>
+
+---
+
+## Using the battery as a safe built-in UPS
+
+Keeping a phone plugged in at 100% charge wears down the battery quickly. To prevent swelling, I enabled Samsung's `store_mode=1` flag through `sysfs`, capping battery charge between 60% and 70%.
+
+Within that band, the phone stays cool, avoids continuous trickle stress, and keeps services running for hours if home power drops.
+
+---
+
+## Why I had to build a custom Linux kernel
+
+A stock Android kernel lacks features required by [Docker Engine](https://docs.docker.com/engine/). It ships without full namespaces, `OverlayFS`, `veth` virtual interfaces, container cgroups, and required `netfilter/iptables` modules.
+
+I kept Android strictly as a hardware driver layer:
+
+1. Unlocked the bootloader and flashed [**LineageOS 23.2**](https://lineageos.org/) (clean driver base) plus [**Magisk 31.1**](https://github.com/topjohnwu/Magisk) to run boot hooks.
+2. Forked the kernel source at [diasgarcia/android_kernel_samsung_a71](https://github.com/diasgarcia/android_kernel_samsung_a71) and cross-compiled Linux `4.14.336+` inside WSL Debian using Clang 19 with Thin LTO.
+3. Enabled container kernel flags: `PID_NS`, `USER_NS`, `IPC_NS`, `NET_NS`, `UTS_NS`, `CGROUP_DEVICE`, `CGROUP_PIDS`, `OVERLAY_FS`, `VETH`, `SYSVIPC`, `POSIX_MQUEUE`, and `iptables` modules.
+
+During testing, I hit a real kernel bug: `__range_close()` in `fs/file.c` entered an infinite loop at 100% CPU whenever modern binaries called `close_range()`. That hung `sudo`, `su`, and `sshd`. I patched the loop directly in my fork (`close-range-fix` branch) before flashing the final boot image.
+
+---
+
+## Real Debian 12 ARM64 via `pivot_root` and real trade-offs
+
+Instead of relying on userspace emulation (such as PRoot), I created a 40 GB sparse `ext4` image under `/data/local/` with a clean [**Debian 12 (`bookworm`)**](https://www.debian.org/) arm64 root filesystem.
+
+At boot, a Magisk script mounts the image, enables low-latency Wi-Fi via Android's native command (`cmd wifi force-low-latency-mode enabled`), and enters the isolated Linux environment.
+
+Switching from plain `chroot` to **`pivot_root`** was essential:
+
+- Under plain `chroot`, `docker exec` and container healthchecks failed because `setns(mnt_ns)` reset `fs->root` back to Android's root partition.
+- With `pivot_root . .oldroot` followed by `umount -l /.oldroot`, Debian owns a proper root mount namespace for Docker.
+
+Running Linux alongside Android still comes with two clear constraints:
+
+- **No `systemd`:** Android's `init` holds PID 1. Native services (`sshd`, `smbd`, `cron`, `tailscaled`, `dockerd`) start from custom boot scripts, while containers use `restart: unless-stopped`.
+- **No Docker `--memory` flag:** Android owns the `cgroup2` memory controller. Docker runs with `overlay2`, `iptables-legacy`, `--ip6tables=false`, and without per-container `--memory` caps.
+
+---
+
+## Four 24/7 services with zero exposed ports
+
+Nothing on the M51 faces the public internet, and my home router remains untouched. Every connection runs over a private [**Tailscale**](https://tailscale.com/) ([WireGuard](https://www.wireguard.com/)) mesh:
+
+1. **`ai-memory` (Docker):** central memory server for my AI coding agents, exposed only inside the private mesh via `tailscale serve`. It runs full search (`fts`, `entity`, `vector`, `graph`, `observation`) with local `all-MiniLM-L6-v2` embeddings. A cron job uploads verified `.tar.gz` backups to a private GitHub Release across three rotating slots (noon, midnight, and weekly).
+2. **[AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) (Docker):** private DNS server using parallel DNS-over-HTTPS (Cloudflare + Quad9) and blocklists, bound strictly to the Tailscale interface. A public fallback resolver keeps devices online whenever the phone reboots.
+3. **Tech Skills Brasil daily cron:** a ~73 MB sparse-clone with a minimal Python virtual environment runs the daily job-posting sync and alerts Discord only on errors.
+4. **[Samba](https://www.samba.org/) (SMB3) and [OpenSSH](https://www.openssh.com/):** key-only SSH (passwords disabled) and an SMB3 share restricted to the Tailscale subnet so my Windows machine mounts server files directly.
+
+---
+
+## Key takeaways
+
+- **Older mobile hardware still has plenty of headroom:** with all four services active, the M51 runs with comfortable CPU, RAM, and storage margins at a few watts.
+- **Debugging kernel constraints teaches container internals:** fixing `__range_close()`, configuring `pivot_root`, and working around Android cgroups taught me more about Linux than any container tutorial.
+- **Tailscale removes exposure overhead:** with zero open router ports, no static IP, and no public admin panels, daily maintenance is just a single SSH command.

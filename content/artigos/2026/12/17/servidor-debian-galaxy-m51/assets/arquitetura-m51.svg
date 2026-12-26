@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Arquitetura em camadas do servidor Galaxy M51</title>
+  <desc id="desc">Diagrama em quatro camadas mostrando hardware do Galaxy M51, Android base com kernel customizado, Debian 12 ARM64 isolado com pivot_root e serviços ativos acessados via Tailscale.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#171614"/>
+      <stop offset="100%" stop-color="#11100e"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-10%" width="108%" height="124%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" rx="24" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1278" height="718" rx="23" fill="none" stroke="#2c2924" stroke-width="2"/>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="640" y="54" text-anchor="middle" font-size="28" font-weight="700" fill="#f2ede4">
+      Galaxy M51 como servidor Linux ARM64 24/7
+    </text>
+    <text x="640" y="84" text-anchor="middle" font-size="15" fill="#9f978b">
+      Pilhas de hardware, kernel, isolamento Linux e serviços privados na rede Tailscale
+    </text>
+
+    <!-- LAYER 4: SERVICES -->
+    <g transform="translate(48 114)" filter="url(#cardShadow)">
+      <rect width="1184" height="148" rx="14" fill="#1e1c19" stroke="#3a352e" stroke-width="1.5"/>
+      <text x="24" y="34" font-size="13" font-weight="700" letter-spacing="1.4" fill="#d4a259">CAMADA 4 · SERVIÇOS 24/7 (EXCLUSIVOS VIA TAILSCALE)</text>
+
+      <rect x="24" y="52" width="268" height="76" rx="10" fill="#26231f" stroke="#474036" stroke-width="1"/>
+      <text x="40" y="80" font-size="17" font-weight="700" fill="#f2ede4">ai-memory (Docker)</text>
+      <text x="40" y="102" font-size="13" fill="#b4aca0">MCP + embeddings locais</text>
+      <text x="40" y="119" font-size="12" fill="#8b8378">Backup 3 slots via cron</text>
+
+      <rect x="312" y="52" width="268" height="76" rx="10" fill="#26231f" stroke="#474036" stroke-width="1"/>
+      <text x="328" y="80" font-size="17" font-weight="700" fill="#f2ede4">AdGuard Home (Docker)</text>
+      <text x="328" y="102" font-size="13" fill="#b4aca0">DNS privado com DoH</text>
+      <text x="328" y="119" font-size="12" fill="#8b8378">Sem mexer no roteador</text>
+
+      <rect x="600" y="52" width="268" height="76" rx="10" fill="#26231f" stroke="#474036" stroke-width="1"/>
+      <text x="616" y="80" font-size="17" font-weight="700" fill="#f2ede4">Tech Skills BR (Cron)</text>
+      <text x="616" y="102" font-size="13" fill="#b4aca0">Sync diário em Python</text>
+      <text x="616" y="119" font-size="12" fill="#8b8378">Sparse-clone + alertas</text>
+
+      <rect x="888" y="52" width="272" height="76" rx="10" fill="#26231f" stroke="#474036" stroke-width="1"/>
+      <text x="904" y="80" font-size="17" font-weight="700" fill="#f2ede4">Samba SMB3 &amp; OpenSSH</text>
+      <text x="904" y="102" font-size="13" fill="#b4aca0">Disco de rede + shell SSH</text>
+      <text x="904" y="119" font-size="12" fill="#8b8378">Acesso só por chave e VPN</text>
+    </g>
+
+    <!-- LAYER 3: DEBIAN 12 + DOCKER -->
+    <g transform="translate(48 282)" filter="url(#cardShadow)">
+      <rect width="1184" height="126" rx="14" fill="#1e1c19" stroke="#3a352e" stroke-width="1.5"/>
+      <text x="24" y="34" font-size="13" font-weight="700" letter-spacing="1.4" fill="#d4a259">CAMADA 3 · ESPAÇO DE USUÁRIO LINUX</text>
+
+      <rect x="24" y="50" width="560" height="58" rx="10" fill="#25221d" stroke="#3c372f" stroke-width="1"/>
+      <text x="40" y="75" font-size="16" font-weight="700" fill="#f2ede4">Debian 12 (bookworm) arm64 em imagem ext4</text>
+      <text x="40" y="96" font-size="13" fill="#b4aca0">Isolamento via pivot_root (sem systemd · scripts de boot próprios)</text>
+
+      <rect x="604" y="50" width="556" height="58" rx="10" fill="#25221d" stroke="#3c372f" stroke-width="1"/>
+      <text x="620" y="75" font-size="16" font-weight="700" fill="#f2ede4">Docker Engine (overlay2 + iptables-legacy) + Tailscale</text>
+      <text x="620" y="96" font-size="13" fill="#b4aca0">Malha WireGuard criptografada · zero portas expostas na internet</text>
+    </g>
+
+    <!-- LAYER 2: ANDROID + CUSTOM KERNEL -->
+    <g transform="translate(48 428)" filter="url(#cardShadow)">
+      <rect width="1184" height="126" rx="14" fill="#1e1c19" stroke="#3a352e" stroke-width="1.5"/>
+      <text x="24" y="34" font-size="13" font-weight="700" letter-spacing="1.4" fill="#d4a259">CAMADA 2 · KERNEL CUSTOMIZADO E BASE ANDROID</text>
+
+      <rect x="24" y="50" width="664" height="58" rx="10" fill="#25221d" stroke="#3c372f" stroke-width="1"/>
+      <text x="40" y="75" font-size="16" font-weight="700" fill="#f2ede4">Kernel Linux 4.14.336+ compilado com Clang 19 (LTO Thin)</text>
+      <text x="40" y="96" font-size="13" fill="#b4aca0">Namespaces, OverlayFS, VETH, cgroups + correção em __range_close()</text>
+
+      <rect x="708" y="50" width="452" height="58" rx="10" fill="#25221d" stroke="#3c372f" stroke-width="1"/>
+      <text x="724" y="75" font-size="16" font-weight="700" fill="#f2ede4">LineageOS 23.2 + Magisk 31.1</text>
+      <text x="724" y="96" font-size="13" fill="#b4aca0">Camada de drivers, Wi-Fi baixa latência e boot hook</text>
+    </g>
+
+    <!-- LAYER 1: HARDWARE -->
+    <g transform="translate(48 574)" filter="url(#cardShadow)">
+      <rect width="1184" height="106" rx="14" fill="#181613" stroke="#d4a259" stroke-opacity="0.45" stroke-width="1.5"/>
+      <text x="24" y="34" font-size="13" font-weight="700" letter-spacing="1.4" fill="#d4a259">CAMADA 1 · HARDWARE</text>
+      <text x="24" y="64" font-size="18" font-weight="700" fill="#f2ede4">Samsung Galaxy M51</text>
+      <text x="24" y="88" font-size="14" fill="#b4aca0">
+        Snapdragon 730G (8 cores arm64) · ~5,4 GB RAM úteis · 128 GB UFS · Bateria 7.000 mAh travada em 60–70% (nobreak integrado)
+      </text>
+    </g>
+  </g>
+</svg>
