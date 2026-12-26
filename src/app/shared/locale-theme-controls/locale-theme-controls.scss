@@ -13,9 +13,13 @@
   color: var(--text-muted);
 
   button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: transparent;
     border: 0;
-    padding: 0;
+    padding: 0.35rem 0.35rem;
+    margin: -0.35rem -0.35rem;
     font-family: inherit;
     font-size: inherit;
     font-weight: 500;
@@ -40,7 +44,8 @@
   justify-content: center;
   background: transparent;
   border: 0;
-  padding: 0.2rem;
+  padding: 0.5rem;
+  margin: -0.3rem;
   color: var(--text-muted);
   cursor: pointer;
   transition: color var(--duration-fast) var(--ease-editorial);

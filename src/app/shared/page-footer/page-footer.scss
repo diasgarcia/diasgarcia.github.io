@@ -11,6 +11,10 @@
   color: var(--text-muted);
 
   a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.25rem;
+    margin: -0.3rem -0.25rem;
     color: var(--text-muted);
     text-decoration: underline;
     text-decoration-color: var(--border-subtle);
