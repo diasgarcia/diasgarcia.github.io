@@ -52,6 +52,8 @@ export interface UiCopy {
     previousArticle: string;
     nextArticle: string;
     adjacentArticlesLabel: string;
+    copyCode: string;
+    copiedCode: string;
     notFoundTitle: string;
     notFoundBody: string;
   };
@@ -142,6 +144,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       previousArticle: 'Artigo anterior',
       nextArticle: 'Próximo artigo',
       adjacentArticlesLabel: 'Artigos adjacentes',
+      copyCode: 'Copiar',
+      copiedCode: 'Copiado',
       notFoundTitle: 'Artigo não encontrado',
       notFoundBody: 'O endereço acessado não corresponde a nenhum texto publicado.',
     },
@@ -230,6 +234,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       previousArticle: 'Previous article',
       nextArticle: 'Next article',
       adjacentArticlesLabel: 'Adjacent articles',
+      copyCode: 'Copy',
+      copiedCode: 'Copied',
       notFoundTitle: 'Article not found',
       notFoundBody: 'The requested URL does not match any published article.',
     },

@@ -126,4 +126,61 @@ describe('ArticleDetailPage', () => {
     expect(articleNodeAfter).toBe(articleNodeBefore);
     expect(fixture.nativeElement.textContent).toContain('Parágrafo em português.');
   });
+
+  it('deve copiar o código do bloco e mostrar feedback visual ao clicar no botão', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+    const posts = [
+      {
+        id: 'post-code',
+        title: 'Post Code',
+        date: '2026-01-10',
+        excerpt: 'Code excerpt',
+        file: '2026/01/10/post-code/index.md',
+        readingMinutes: 1,
+      },
+    ];
+    const fetchMock = vi.fn().mockImplementation((url: string) => {
+      if (url === '/artigos/posts.json') {
+        return Promise.resolve(new Response(JSON.stringify(posts), { status: 200 }));
+      }
+      return Promise.resolve(
+        new Response('# Post Code\n\n```sql\nSELECT 1;\n```', { status: 200 })
+      );
+    });
+    TestBed.configureTestingModule({
+      imports: [ArticleDetailPage],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        { provide: FETCH_TOKEN, useValue: fetchMock },
+        { provide: LOCAL_STORAGE_TOKEN, useValue: null },
+      ],
+    });
+    const fixture = TestBed.createComponent(ArticleDetailPage);
+    fixture.componentRef.setInput('slug', 'post-code');
+    fixture.detectChanges();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      if (!fixture.nativeElement.querySelector('[data-testid="article-code-copy"]')) {
+        throw new Error('pending');
+      }
+    });
+    const copyButton = fixture.nativeElement.querySelector(
+      '[data-testid="article-code-copy"]'
+    ) as HTMLButtonElement;
+
+    copyButton.click();
+    await vi.waitFor(() => {
+      if (!copyButton.classList.contains('is-copied')) {
+        throw new Error('pending');
+      }
+    });
+
+    expect(writeText).toHaveBeenCalledWith('SELECT 1;');
+    expect(copyButton.textContent?.trim()).toBe('Copied');
+  });
 });

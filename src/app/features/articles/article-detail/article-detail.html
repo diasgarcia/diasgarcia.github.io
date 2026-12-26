@@ -23,7 +23,12 @@
   } @else if (article(); as post) {
     <article class="article-document" data-testid="article-document">
       <app-article-header [article]="post" />
-      <div class="article-prose" data-testid="article-prose" [innerHTML]="safeHtml()"></div>
+      <div
+        class="article-prose"
+        data-testid="article-prose"
+        [innerHTML]="safeHtml()"
+        (click)="onProseClick($event)"
+      ></div>
       <app-article-pagination [previous]="neighbors().previous" [next]="neighbors().next" />
       <app-article-comments [slug]="post.id" />
     </article>

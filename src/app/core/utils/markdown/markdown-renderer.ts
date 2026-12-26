@@ -13,6 +13,7 @@ import typescript from 'highlight.js/lib/languages/typescript';
 import xml from 'highlight.js/lib/languages/xml';
 import yaml from 'highlight.js/lib/languages/yaml';
 import { Marked } from 'marked';
+import { Locale } from '../../models/locale';
 
 hljs.registerLanguage('bash', bash);
 hljs.registerLanguage('sh', bash);
@@ -95,9 +96,15 @@ function addLazyLoadingToIframes(html: string): string {
   });
 }
 
-export function renderArticleMarkdown(rawMarkdown: string, articleFile: string): string {
+export function renderArticleMarkdown(
+  rawMarkdown: string,
+  articleFile: string,
+  locale: Locale = 'en'
+): string {
   const withoutFrontmatter = stripFrontmatter(rawMarkdown);
   const body = stripLeadingH1(withoutFrontmatter);
+  const copyLabel = locale === 'pt-BR' ? 'Copiar' : 'Copy';
+  const copyAria = locale === 'pt-BR' ? 'Copiar código' : 'Copy code';
 
   const parser = new Marked({
     gfm: true,
@@ -110,7 +117,7 @@ export function renderArticleMarkdown(rawMarkdown: string, articleFile: string):
             ? hljs.highlight(text, { language }).value
             : escapeHtml(text);
         const langClass = language ? ` language-${escapeHtml(language)}` : '';
-        return `<pre><code class="hljs${langClass}">${highlighted}</code></pre>\n`;
+        return `<div class="code-block"><button type="button" class="code-copy-btn" data-testid="article-code-copy" aria-label="${copyAria}">${copyLabel}</button><pre><code class="hljs${langClass}">${highlighted}</code></pre></div>\n`;
       },
       image({ href, title, text }) {
         const resolved = resolveArticleAssetUrl(href, articleFile);

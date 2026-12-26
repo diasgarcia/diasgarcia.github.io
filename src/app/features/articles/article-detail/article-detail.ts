@@ -65,8 +65,13 @@ export class ArticleDetailPage {
   );
   protected readonly enArticleRoute = computed(() => `/articles/${this.slug()}`);
   protected readonly ptArticleRoute = computed(() => `/pt/artigos/${this.slug()}`);
+  private readonly copyResetTimers = new Map<HTMLButtonElement, ReturnType<typeof setTimeout>>();
 
   constructor() {
+    this.destroyRef.onDestroy(() => {
+      this.copyResetTimers.forEach((timer) => clearTimeout(timer));
+      this.copyResetTimers.clear();
+    });
     this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
       const routeLocale = data['locale'] as Locale | undefined;
       if (routeLocale === 'pt-BR' || routeLocale === 'en') {
@@ -127,6 +132,44 @@ export class ArticleDetailPage {
 
   protected reload(): void {
     void this.fetchArticle(this.slug(), this.localeStore.locale());
+  }
+
+  protected onProseClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement | null;
+    const button = target?.closest<HTMLButtonElement>('button.code-copy-btn');
+    if (!button) {
+      return;
+    }
+
+    const codeText = button.closest('.code-block')?.querySelector('code')?.textContent ?? '';
+    if (!codeText) {
+      return;
+    }
+
+    void this.copyToClipboard(codeText, button);
+  }
+
+  private async copyToClipboard(text: string, button: HTMLButtonElement): Promise<void> {
+    try {
+      await navigator.clipboard?.writeText(text);
+    } catch {
+      return;
+    }
+
+    const copy = this.localeStore.copy().writing;
+    button.textContent = copy.copiedCode;
+    button.classList.add('is-copied');
+
+    const previous = this.copyResetTimers.get(button);
+    if (previous) {
+      clearTimeout(previous);
+    }
+    const timer = setTimeout(() => {
+      button.textContent = copy.copyCode;
+      button.classList.remove('is-copied');
+      this.copyResetTimers.delete(button);
+    }, 1800);
+    this.copyResetTimers.set(button, timer);
   }
 
   private async fetchArticle(slug: string, locale: Locale): Promise<void> {

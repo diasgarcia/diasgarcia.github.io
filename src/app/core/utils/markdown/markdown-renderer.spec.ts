@@ -60,6 +60,7 @@ describe('markdown-renderer', () => {
     expect(html).not.toContain('<h1>');
     expect(html).toContain('target="_blank" rel="noopener noreferrer"');
     expect(html).toContain('class="hljs language-ts"');
+    expect(html).toContain('data-testid="article-code-copy"');
     expect(html).toContain('src="/artigos/2026/06/05/sfn/assets/camadas.svg"');
     expect(html).toContain('loading="lazy"');
     expect(html).toContain('decoding="async"');
