@@ -209,8 +209,10 @@ A lógica foi: automatize o que é estável e crítico (autenticação, transaç
     <figcaption class="mb-2 text-muted small fw-bold">
         Suíte completa passando ao final do ciclo
     </figcaption>
-    <img src="2026/04/10/trabalho-final-cwi-crescer-28/assets/testes-passando.png"
+    <img src="2026/04/10/trabalho-final-cwi-crescer-28/assets/testes-passando.webp"
          alt="Screenshot dos testes passando no Playwright"
+         width="1127"
+         height="979"
          class="img-fluid rounded shadow-sm">
 </figure>
 

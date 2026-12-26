@@ -70,8 +70,19 @@ export function resolveArticleAssetUrl(url: string, articleFile: string): string
 }
 
 function rewriteInlineHtmlAssetUrls(html: string, articleFile: string): string {
-  return html.replace(/(<img\b[^>]*?\bsrc=["'])([^"']+)(["'])/gi, (_match, prefix: string, src: string, suffix: string) => {
-    return `${prefix}${resolveArticleAssetUrl(src, articleFile)}${suffix}`;
+  return html.replace(/<img\b([^>]*)>/gi, (_match, rawAttrs: string) => {
+    let attrs = rawAttrs.replace(
+      /(\bsrc=["'])([^"']+)(["'])/i,
+      (_srcMatch: string, prefix: string, src: string, suffix: string) =>
+        `${prefix}${resolveArticleAssetUrl(src, articleFile)}${suffix}`
+    );
+    if (!/\bloading\s*=/i.test(attrs)) {
+      attrs += ' loading="lazy"';
+    }
+    if (!/\bdecoding\s*=/i.test(attrs)) {
+      attrs += ' decoding="async"';
+    }
+    return `<img${attrs}>`;
   });
 }
 

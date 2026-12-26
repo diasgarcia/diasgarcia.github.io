@@ -31,7 +31,7 @@ Téo emphasizes that SQL isn't about memorizing keywords — it's about answerin
 
 While the course uses VS Code with a SQLite extension, my daily environment is IntelliJ IDEA because of Java, so I tried JetBrains' built-in database tools. Having the query console, schema browser, and autocomplete right next to my Java code made the workflow seamless.
 
-![My IntelliJ setup querying SQLite](2026/01/12/primeiras-magias-sql/assets/image.png)
+<img src="2026/01/12/primeiras-magias-sql/assets/image.webp" alt="My IntelliJ setup querying SQLite" width="1919" height="1032">
 *(Caption: Exploring tables and running queries directly in IntelliJ IDEA)*
 
 ---

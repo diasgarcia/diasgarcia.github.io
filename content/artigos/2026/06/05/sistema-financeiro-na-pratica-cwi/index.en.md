@@ -25,6 +25,8 @@ In my head, the picture settled like this: at the top, those who define the rule
     </figcaption>
     <img src="2026/06/05/sistema-financeiro-na-pratica-cwi/assets/camadas-sfn.svg"
          alt="Layered diagram of Brazil's National Financial System showing regulatory bodies, supervisors, and operators"
+         width="1280"
+         height="690"
          class="img-fluid rounded shadow-sm">
 </figure>
 

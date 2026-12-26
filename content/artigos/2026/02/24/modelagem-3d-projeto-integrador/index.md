@@ -33,13 +33,13 @@ Este foi um dos primeiros exercícios para entender a manipulação de formas pr
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">Referência</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/robo-modelo.png" alt="Modelo de Referência do Robô" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/robo-modelo.webp" alt="Modelo de Referência do Robô" width="701" height="564" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">Minha Modelagem</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/robo.png" alt="Minha modelagem do Robô" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/robo.webp" alt="Minha modelagem do Robô" width="747" height="775" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
 </div>
@@ -52,13 +52,13 @@ Um pouco mais de detalhe nas asas e hélice. Aqui o desafio foi manter a propor�
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">Referência</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/aviao-modelo.png" alt="Modelo de Referência do Avião" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/aviao-modelo.webp" alt="Modelo de Referência do Avião" width="708" height="565" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">Minha Modelagem</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/aviao.png" alt="Minha modelagem do Avião" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/aviao.webp" alt="Minha modelagem do Avião" width="995" height="541" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
 </div>
@@ -71,13 +71,13 @@ Exercício focado em repetição e estruturas cilíndricas.
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">Referência</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/castelo-modelo.png" alt="Modelo de Referência do Castelo" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/castelo-modelo.webp" alt="Modelo de Referência do Castelo" width="705" height="563" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">Minha Modelagem</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/castelo.png" alt="Minha modelagem do Castelo" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/castelo.webp" alt="Minha modelagem do Castelo" width="446" height="525" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
 </div>
@@ -90,13 +90,13 @@ Formas mais curvas e suaves.
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">Referência</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/abajur-modelo.png" alt="Modelo de Referência do Abajur" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/abajur-modelo.webp" alt="Modelo de Referência do Abajur" width="644" height="518" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">Minha Modelagem</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/abajur.png" alt="Minha modelagem do Abajur" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/abajur.webp" alt="Minha modelagem do Abajur" width="802" height="517" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
 </div>

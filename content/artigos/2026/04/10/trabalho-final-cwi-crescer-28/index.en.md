@@ -214,8 +214,10 @@ Our guiding principle: automate what is deterministic and critical (authenticati
     <figcaption class="mb-2 text-muted small fw-bold">
         Full Playwright suite passing at the end of the cycle
     </figcaption>
-    <img src="2026/04/10/trabalho-final-cwi-crescer-28/assets/testes-passando.png"
+    <img src="2026/04/10/trabalho-final-cwi-crescer-28/assets/testes-passando.webp"
          alt="Screenshot of Playwright tests passing"
+         width="1127"
+         height="979"
          class="img-fluid rounded shadow-sm">
 </figure>
 

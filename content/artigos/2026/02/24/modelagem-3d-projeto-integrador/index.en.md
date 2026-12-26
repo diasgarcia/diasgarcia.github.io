@@ -34,13 +34,13 @@ One of the first exercises to practice positioning and shaping basic primitives.
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">Reference</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/robo-modelo.png" alt="Robot reference model" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/robo-modelo.webp" alt="Robot reference model" width="701" height="564" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">My Model</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/robo.png" alt="My 3D model of the robot" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/robo.webp" alt="My 3D model of the robot" width="747" height="775" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
 </div>
@@ -53,13 +53,13 @@ More detail in the wings and propeller, where keeping proportions right was the 
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">Reference</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/aviao-modelo.png" alt="Airplane reference model" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/aviao-modelo.webp" alt="Airplane reference model" width="708" height="565" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">My Model</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/aviao.png" alt="My 3D model of the airplane" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/aviao.webp" alt="My 3D model of the airplane" width="995" height="541" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
 </div>
@@ -72,13 +72,13 @@ Focused on repetition and cylindrical structures.
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">Reference</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/castelo-modelo.png" alt="Castle reference model" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/castelo-modelo.webp" alt="Castle reference model" width="705" height="563" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">My Model</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/castelo.png" alt="My 3D model of the castle" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/castelo.webp" alt="My 3D model of the castle" width="446" height="525" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
 </div>
@@ -91,13 +91,13 @@ Smoother, curved geometry.
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">Reference</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/abajur-modelo.png" alt="Lamp reference model" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/abajur-modelo.webp" alt="Lamp reference model" width="644" height="518" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
     <div class="col-md-6 mb-3">
         <figure class="text-center">
             <figcaption class="mb-2 text-muted small fw-bold">My Model</figcaption>
-            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/abajur.png" alt="My 3D model of the lamp" class="img-fluid rounded shadow-sm">
+            <img src="2026/02/24/modelagem-3d-projeto-integrador/assets/abajur.webp" alt="My 3D model of the lamp" width="802" height="517" class="img-fluid rounded shadow-sm">
         </figure>
     </div>
 </div>

@@ -173,8 +173,10 @@ To visualize how the layers collaborate, I sketched the `POST /partituras` flow:
     <figcaption class="mb-2 text-muted small fw-bold">
         Sequence diagram for the POST /partituras flow
     </figcaption>
-    <img src="2026/03/04/api-partituras-spring-crescer/assets/diagrama.png"
+    <img src="2026/03/04/api-partituras-spring-crescer/assets/diagrama.webp"
          alt="Sequence diagram of the sheet music API"
+         width="3164"
+         height="1302"
          class="img-fluid rounded shadow-sm">
 </figure>
 

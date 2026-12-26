@@ -20,6 +20,8 @@ Na minha cabeça, o desenho ficou mais ou menos assim: em cima quem define a reg
     </figcaption>
     <img src="2026/06/05/sistema-financeiro-na-pratica-cwi/assets/camadas-sfn.svg"
          alt="Diagrama em camadas do Sistema Financeiro Nacional, com órgãos normativos, supervisores e operadores"
+         width="1280"
+         height="690"
          class="img-fluid rounded shadow-sm">
 </figure>
 

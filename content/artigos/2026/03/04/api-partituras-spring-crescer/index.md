@@ -191,8 +191,10 @@ Para visualizar melhor como as camadas conversam, peguei o fluxo do `POST /parti
     <figcaption class="mb-2 text-muted small fw-bold">
         Diagrama de sequência do fluxo POST /partituras
     </figcaption>
-    <img src="2026/03/04/api-partituras-spring-crescer/assets/diagrama.png"
+    <img src="2026/03/04/api-partituras-spring-crescer/assets/diagrama.webp"
          alt="Diagrama de sequência da API de partituras"
+         width="3164"
+         height="1302"
          class="img-fluid rounded shadow-sm">
 </figure>
 
