@@ -62,6 +62,27 @@ describe('MarqueeTitle', () => {
     expect(track.classList.contains('is-scrolling')).toBe(false);
   });
 
+  it('deve ativar rolagem no hover mesmo quando o overflow for pequeno (1–2px) e disparar reticências', () => {
+    TestBed.configureTestingModule({
+      imports: [MarqueeTitle],
+      providers: [provideZonelessChangeDetection()],
+    });
+    const fixture = TestBed.createComponent(MarqueeTitle);
+    fixture.componentRef.setInput(
+      'text',
+      'Audile: leitura em voz alta, OCR e tradução local no navegador'
+    );
+    fixture.detectChanges();
+    const track = fixture.nativeElement.querySelector('.marquee-track') as HTMLElement;
+    Object.defineProperty(track, 'clientWidth', { value: 391, configurable: true });
+    Object.defineProperty(track, 'scrollWidth', { value: 393, configurable: true });
+
+    fixture.nativeElement.dispatchEvent(new MouseEvent('mouseenter'));
+    fixture.detectChanges();
+
+    expect(track.classList.contains('is-scrolling')).toBe(true);
+  });
+
   it('deve revezar a rolagem entre títulos visíveis em dispositivos sem hover ao concluir cada ciclo', () => {
     const animations: { onfinish: (() => void) | null; cancel: ReturnType<typeof vi.fn> }[] = [];
     vi.stubGlobal('matchMedia', (query: string) => ({

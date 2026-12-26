@@ -279,7 +279,7 @@ export class MarqueeTitle {
 
   private readonly touchTarget: TouchMarqueeTarget = {
     element: this.hostRef.nativeElement,
-    hasOverflow: () => this.measureOverflow() > 2,
+    hasOverflow: () => this.measureOverflow() > 0,
     activate: (onCycleComplete, immediate = false) => {
       this.autoFinishCallback = onCycleComplete;
       this.startScroll(true, onCycleComplete, immediate);
@@ -353,7 +353,7 @@ export class MarqueeTitle {
   protected startScroll(auto = false, onCycleComplete?: () => void, immediate = false): void {
     const inner = this.innerRef()?.nativeElement;
     const overflow = this.measureOverflow();
-    if (!inner || overflow <= 2) {
+    if (!inner || overflow <= 0) {
       this.stopScroll();
       return;
     }
@@ -413,7 +413,14 @@ export class MarqueeTitle {
     if (!track) {
       return 0;
     }
-    return Math.ceil(track.scrollWidth - track.clientWidth);
+    const inner = this.innerRef()?.nativeElement;
+    const trackRectWidth = track.getBoundingClientRect?.().width ?? 0;
+    const innerRectWidth = inner?.getBoundingClientRect?.().width ?? 0;
+    const subpixelOverflow =
+      trackRectWidth > 0 && innerRectWidth > 0 ? innerRectWidth - trackRectWidth : 0;
+    const integerOverflow = track.scrollWidth - track.clientWidth;
+    const rawOverflow = Math.max(subpixelOverflow, integerOverflow);
+    return rawOverflow > 0.5 ? Math.ceil(rawOverflow) + 2 : 0;
   }
 
   private cancelAnimation(): void {
