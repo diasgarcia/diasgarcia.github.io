@@ -5,7 +5,7 @@ main {
   --color-canvas-default: transparent;
   --color-canvas-inset: rgba(28, 25, 23, 0.03);
   --color-canvas-subtle: transparent;
-  --color-canvas-overlay: #eceae5;
+  --color-canvas-overlay: #e8e5df;
   --color-border-default: #d5d0c7;
   --color-border-muted: #dfdad2;
   --color-btn-bg: rgba(28, 25, 23, 0.05);
