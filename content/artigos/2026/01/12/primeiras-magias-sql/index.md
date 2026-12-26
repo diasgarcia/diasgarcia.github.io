@@ -110,7 +110,7 @@ FROM avg_cliente
 Para acompanhar as magias, aqui está a apresentação oficial do curso. Você pode navegar pelos slides diretamente aqui:
 
 <div class="ratio ratio-16x9 my-5 shadow-lg rounded overflow-hidden">
-    <iframe src="https://docs.google.com/presentation/d/1eDEYXim51tBJcIkkeJ_HZtQO6o45xxEQx0lsmbBcDS0/embed?start=false&loop=false&delayms=3000" frameborder="0" width="960" height="569" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+    <iframe src="https://docs.google.com/presentation/d/1eDEYXim51tBJcIkkeJ_HZtQO6o45xxEQx0lsmbBcDS0/embed?start=false&loop=false&delayms=3000" title="Slides do Curso de SQL — Téo Me Why" frameborder="0" width="960" height="569" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
 </div>
 
 ---

@@ -62,4 +62,16 @@ describe('markdown-renderer', () => {
     expect(html).toContain('class="hljs language-ts"');
     expect(html).toContain('src="/artigos/2026/06/05/sfn/assets/camadas.svg"');
   });
+
+  it('deve adicionar loading="lazy" em iframes embutidos sem sobrescrever atributo existente', () => {
+    const markdown = [
+      '<iframe src="https://www.youtube.com/embed/abc" title="Video"></iframe>',
+      '<iframe src="https://example.com" title="Custom" loading="eager"></iframe>',
+    ].join('\n');
+
+    const html = renderArticleMarkdown(markdown, '2026/01/04/test/index.md');
+
+    expect(html).toContain('<iframe loading="lazy" src="https://www.youtube.com/embed/abc" title="Video">');
+    expect(html).toContain('<iframe src="https://example.com" title="Custom" loading="eager">');
+  });
 });

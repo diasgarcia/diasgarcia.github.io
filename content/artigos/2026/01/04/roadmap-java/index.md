@@ -11,7 +11,7 @@ Neste artigo, detalho o roadmap estratégico que estou seguindo, baseado na vis�
 Para uma visualização panorâmica de todo o conteúdo, o Matheus disponibilizou este mapa mental incrível no Figma:
 
 <div class="ratio ratio-16x9 my-5 shadow-lg rounded overflow-hidden">
-    <iframe src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fboard%2FnxnEzw2kYXUobTrKvXUQD5%2FMapa-Mental-Java-2026%3Fnode-id%3D0-1%26p%3Df" allowfullscreen></iframe>
+    <iframe src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fboard%2FnxnEzw2kYXUobTrKvXUQD5%2FMapa-Mental-Java-2026%3Fnode-id%3D0-1%26p%3Df" title="Roadmap Java 2026 — mapa mental no Figma" allowfullscreen></iframe>
 </div>
 
 ---

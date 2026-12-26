@@ -75,6 +75,15 @@ function rewriteInlineHtmlAssetUrls(html: string, articleFile: string): string {
   });
 }
 
+function addLazyLoadingToIframes(html: string): string {
+  return html.replace(/<iframe\b([^>]*)>/gi, (match, attrs: string) => {
+    if (/\bloading\s*=/i.test(attrs)) {
+      return match;
+    }
+    return `<iframe loading="lazy"${attrs}>`;
+  });
+}
+
 export function renderArticleMarkdown(rawMarkdown: string, articleFile: string): string {
   const withoutFrontmatter = stripFrontmatter(rawMarkdown);
   const body = stripLeadingH1(withoutFrontmatter);
@@ -109,5 +118,5 @@ export function renderArticleMarkdown(rawMarkdown: string, articleFile: string):
 
   const html = parser.parse(body);
   const rendered = typeof html === 'string' ? html : '';
-  return rewriteInlineHtmlAssetUrls(rendered, articleFile);
+  return addLazyLoadingToIframes(rewriteInlineHtmlAssetUrls(rendered, articleFile));
 }
