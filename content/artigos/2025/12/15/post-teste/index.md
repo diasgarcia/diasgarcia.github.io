@@ -1,3 +1,9 @@
+---
+title: "Post de Teste"
+excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+date: "2025-12-15"
+---
+
 # Post de Teste
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 

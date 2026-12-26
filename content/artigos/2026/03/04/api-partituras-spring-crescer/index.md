@@ -1,3 +1,9 @@
+---
+title: "Uma API de Partituras com Spring Boot no Crescer"
+excerpt: "Como usei uma API de partituras para treinar arquitetura em camadas com Spring Boot durante o Crescer Level 2, conectando controllers, services, mappers, validators e banco de dados."
+date: "2026-03-04"
+---
+
 Neste começo de 2026 estou no **Crescer Level 2** da CWI, na trilha de **Java com Spring Boot**. Como não posso mostrar o projeto oficial que estamos desenvolvendo no programa, resolvi criar um projeto paralelo só para treinar as ideias: uma **API de partituras**.
 
 Além de ser um tema que eu realmente uso no dia a dia (música), esse projeto virou um laboratório bem honesto para praticar **camadas**, **DTOs**, **mappers**, **validators** e a forma como o Spring Boot organiza uma aplicação web moderna.

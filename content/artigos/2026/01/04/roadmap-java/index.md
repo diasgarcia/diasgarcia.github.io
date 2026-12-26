@@ -1,3 +1,9 @@
+---
+title: "Roadmap Java Backend: Minha Jornada"
+excerpt: "Compartilhando minha rotina de estudos, o prompt que utilizo para aprender com IA e a prática de código baseada no roadmap de mercado."
+date: "2026-01-04"
+---
+
 # Java Backend: O Guia Definitivo para a Maestria
 
 Muitos desenvolvedores iniciantes cometem o erro estratégico de pular direto para frameworks complexos como o Spring Boot sem entender os fundamentos que sustentam toda a arquitetura. Minha jornada técnica para 2026 é desenhada na contramão dessa tendência: **foco obsessivo nos fundamentos antes das ferramentas.**

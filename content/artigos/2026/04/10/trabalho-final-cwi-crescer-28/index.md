@@ -1,3 +1,9 @@
+---
+title: "DEFI Finances: automação de testes no trabalho final do CWI Crescer 28"
+excerpt: "Como estruturamos a estratégia de qualidade e a automação de testes da POC DEFI Finances — arquitetura em camadas com Playwright, contract tests, race conditions e 95% de cobertura em duas semanas."
+date: "2026-04-10"
+---
+
 O **CWI Crescer 28** chegou ao fim com um trabalho que chamamos internamente de TCC: cada grupo recebeu um briefing de produto e teve pouco mais de duas semanas para entregar uma aplicação funcional do zero. Meu grupo — eu, Mateus, Fabrício, Júlia e João — ficou com a frente de finanças para PJ. Eu e o Mateus atuamos como QAs; os outros três como devs.
 
 O resultado foi o **DEFI Finances**: uma POC de assistente inteligente de fluxo de caixa. Esse artigo não é sobre a aplicação em si, mas sobre o que eu realmente fiz no projeto — a estratégia de qualidade e a automação de testes.

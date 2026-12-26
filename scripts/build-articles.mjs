@@ -3,7 +3,6 @@ import path from 'node:path';
 
 const rootDir = process.cwd();
 const sourceArticlesDir = path.join(rootDir, 'content', 'artigos');
-const legacyPostsPath = path.join(sourceArticlesDir, 'legacy-posts.json');
 const publicDir = path.join(rootDir, 'public');
 const targetArticlesDir = path.join(publicDir, 'artigos');
 const postsJsonPath = path.join(targetArticlesDir, 'posts.json');
@@ -157,16 +156,6 @@ async function collectMarkdownPosts(directory) {
   return files;
 }
 
-async function readLegacyPosts() {
-  try {
-    const raw = await readFile(legacyPostsPath, 'utf8');
-    const list = JSON.parse(stripBom(raw));
-    return new Map(list.map((post) => [post.id, post]));
-  } catch {
-    return new Map();
-  }
-}
-
 async function syncStaticArticles() {
   await rm(targetArticlesDir, { recursive: true, force: true });
   await mkdir(targetArticlesDir, { recursive: true });
@@ -183,7 +172,6 @@ async function syncStaticArticles() {
 }
 
 async function buildPosts() {
-  const legacyPosts = await readLegacyPosts();
   const markdownFiles = await collectMarkdownPosts(sourceArticlesDir);
   const posts = [];
 
@@ -193,12 +181,11 @@ async function buildPosts() {
     const relativeFile = path.relative(sourceArticlesDir, filePath);
     const [year, month, day, slug] = relativeFile.split(path.sep);
     const fallbackDate = `${year}-${month}-${day}`;
-    const legacyPost = legacyPosts.get(data.id || slug) || legacyPosts.get(slug);
 
-    const id = data.id || legacyPost?.id || slug;
-    const ptTitle = data.title || legacyPost?.title || extractTitle(body, slug);
-    const ptExcerpt = data.excerpt || legacyPost?.excerpt || extractExcerpt(body, ptTitle);
-    const date = data.date || legacyPost?.date || fallbackDate;
+    const id = data.id || slug;
+    const ptTitle = data.title || extractTitle(body, slug);
+    const ptExcerpt = data.excerpt || extractExcerpt(body, ptTitle);
+    const date = data.date || fallbackDate;
     const ptVariant = {
       title: ptTitle,
       excerpt: ptExcerpt,

@@ -1,3 +1,9 @@
+---
+title: "Sistema Financeiro Nacional na prática: o que mudou no meu jeito de olhar software"
+excerpt: "Uma síntese pública e autoral da iniciação em Sistema Financeiro Nacional na CWI, conectando crédito, investimentos, tesouraria, Pix, CNAB, antifraude e arquitetura de sistemas."
+date: "2026-06-05"
+---
+
 Depois do **Crescer Level 2**, participei na CWI de uma iniciação sobre o **Sistema Financeiro Nacional**. Foi um treinamento para nós, Cresceres que tinham passado pelo nível 2, enquanto ainda esperávamos a definição de qual time seguiria com cada pessoa. Meio aquele tempo de transição: já tinha acabado uma etapa, mas a próxima ainda não tinha começado de verdade.
 
 As aulas foram conduzidas por Rafael Johann, Rômulo Thomé Mendes, João Rafael Colombo, Jonas Siqueira Ayres e João Antonio de Oliveira. O mais interessante não foi decorar nomes de órgãos, siglas ou produtos. Foi perceber que, por trás de uma tela simples de banco, existe uma cadeia enorme de regras, controles, integrações e decisões.

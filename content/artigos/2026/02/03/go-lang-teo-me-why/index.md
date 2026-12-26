@@ -1,3 +1,9 @@
+---
+title: "Aprendendo Go com Téo Me Why"
+excerpt: "Primeiras impressões do curso de Go do Téo Me Why. Explorando a sintaxe, performance e o que torna essa linguagem tão especial."
+date: "2026-02-03"
+---
+
 Quando comecei o curso de Go do Téo, tinha uma expectativa clara: entender o que torna essa linguagem tão popular no mundo de sistemas distribuídos e infraestrutura. O que encontrei foi algo surpreendente — uma linguagem que parece fundir o melhor de dois mundos: a simplicidade e legibilidade do Python com a performance e sintaxe familiar do C.
 
 <div class="ratio ratio-16x9 my-5 shadow-lg rounded overflow-hidden">
