@@ -162,6 +162,15 @@
     border: 1px solid var(--border-subtle);
   }
 
+  :root[data-theme='dark'] & img[src$='.svg'] {
+    filter: brightness(0.84) contrast(1.04);
+    transition: filter var(--duration-base) var(--ease-editorial);
+
+    &:hover {
+      filter: brightness(0.93) contrast(1.02);
+    }
+  }
+
   figure {
     margin: 2.25rem 0;
     text-align: center;
