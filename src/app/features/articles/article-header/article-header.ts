@@ -55,7 +55,9 @@ export class ArticleHeader {
   protected readonly markdownUrl = computed(() => `${SITE_URL}/artigos/${this.article().file}`);
 
   protected readonly aiLinks = computed<AiSummaryLink[]>(() => {
-    const prompt = `${this.localeStore.copy().writing.aiSummaryPrompt} ${this.markdownUrl()}`;
+    const prompt = this.localeStore
+      .copy()
+      .writing.aiSummaryPrompt.replace('{url}', this.markdownUrl());
     const query = encodeURIComponent(prompt);
     return [
       { id: 'chatgpt', label: 'ChatGPT', url: `https://chatgpt.com/?q=${query}` },

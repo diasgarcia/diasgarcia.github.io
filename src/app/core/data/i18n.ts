@@ -155,7 +155,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       aiSummaryToggle: 'Preguiça de ler?',
       aiSummaryTooltip: 'TL;DR com IA — resumir este artigo',
       aiSummaryHeading: 'TL;DR com IA',
-      aiSummaryPrompt: 'Resuma os pontos principais deste artigo em português:',
+      aiSummaryPrompt:
+        'Por favor, abra esta URL com busca na web e leia o artigo completo: {url}\n\nDepois de ler o conteúdo real do artigo, faça o seguinte em português:\n1) Resuma os 5 pontos mais importantes e a conclusão.\n2) Depois do resumo, diga ao leitor quais detalhes, dados e decisões técnicas ele está perdendo por não ler o artigo completo. Seja específico o suficiente para deixá-lo curioso.\n3) Lembre que ele pode continuar fazendo perguntas sobre o artigo aqui neste chat.\n4) Sugira uma boa pergunta de follow-up que ele poderia fazer para começar.',
       copyMarkdown: 'Copiar Markdown',
       copiedMarkdown: 'Markdown copiado',
       notFoundTitle: 'Artigo não encontrado',
@@ -251,7 +252,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       aiSummaryToggle: 'Too long?',
       aiSummaryTooltip: 'AI TL;DR — summarize this article',
       aiSummaryHeading: 'AI TL;DR',
-      aiSummaryPrompt: 'Summarize the key points of this article in English:',
+      aiSummaryPrompt:
+        'Please open this URL with web search and read the full article: {url}\n\nAfter reading the actual content of the article, do the following in English:\n1) Summarize the 5 most important points and the conclusion.\n2) After the summary, tell the reader which details, data, and technical decisions they are missing by not reading the full article. Be specific enough to make them curious.\n3) Remind them that they can keep asking questions about the article right here in this chat.\n4) Suggest a good follow-up question they could ask to get started.',
       copyMarkdown: 'Copy Markdown',
       copiedMarkdown: 'Markdown copied',
       notFoundTitle: 'Article not found',

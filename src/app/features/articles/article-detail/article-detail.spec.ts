@@ -268,7 +268,10 @@ describe('ArticleDetailPage', () => {
 
     expect(chatgpt.href).toContain('https://chatgpt.com/?q=');
     expect(chatgpt.href).toContain(
-      encodeURIComponent('Resuma os pontos principais deste artigo em português:')
+      encodeURIComponent('Por favor, abra esta URL com busca na web e leia o artigo completo:')
+    );
+    expect(chatgpt.href).toContain(
+      encodeURIComponent('1) Resuma os 5 pontos mais importantes e a conclusão.')
     );
     expect(chatgpt.href).toContain(expectedMdUrl);
     expect(claude.href).toContain('https://claude.ai/new?q=');
@@ -300,7 +303,10 @@ describe('ArticleDetailPage', () => {
     ) as HTMLAnchorElement;
     expect(toggle.textContent).toContain('Too long?');
     expect(chatgptEn.href).toContain(
-      encodeURIComponent('Summarize the key points of this article in English:')
+      encodeURIComponent('Please open this URL with web search and read the full article:')
+    );
+    expect(chatgptEn.href).toContain(
+      encodeURIComponent('1) Summarize the 5 most important points and the conclusion.')
     );
     expect(chatgptEn.href).toContain(
       encodeURIComponent('https://diasgarcia.com/artigos/2026/12/27/post-ia/index.en.md')
