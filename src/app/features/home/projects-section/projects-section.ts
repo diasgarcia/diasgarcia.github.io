@@ -29,6 +29,7 @@ export class ProjectsSection {
       items: PUBLIC_PROJECTS.filter(
         (item) =>
           item.kind === 'public' &&
+          item.id !== 'partituras-mcp' &&
           item.id !== 'meveum' &&
           item.id !== 'realworld-automation'
       ).map((item) => ({

@@ -27,4 +27,5 @@ export interface ArticleDetail {
   resolvedLocale: Locale;
   hasEnglish: boolean;
   html: string;
+  markdown?: string;
 }

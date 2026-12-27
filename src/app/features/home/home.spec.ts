@@ -37,6 +37,8 @@ describe('Home', () => {
     expect(text).toContain('Logos');
     expect(text).toContain('Rocket');
     expect(text).toContain('Tech Skills Brasil');
+    expect(text).toContain('Beremiz');
+    expect(text).not.toContain('Partituras MCP');
     expect(text).toContain('Galaxy M51');
     expect(text).toContain('2025–2027');
     expect(subtleLinks.map((a) => a.textContent?.trim())).toEqual([

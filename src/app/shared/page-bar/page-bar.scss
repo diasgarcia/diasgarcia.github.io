@@ -8,3 +8,10 @@
   padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--border-subtle);
 }
+
+.page-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}

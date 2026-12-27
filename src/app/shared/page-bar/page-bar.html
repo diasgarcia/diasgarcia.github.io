@@ -9,5 +9,8 @@
     <app-icon name="home" [size]="16" />
   </a>
 
-  <app-locale-theme-controls [enRoute]="enRoute()" [ptRoute]="ptRoute()" />
+  <div class="page-bar-actions">
+    <ng-content />
+    <app-locale-theme-controls [enRoute]="enRoute()" [ptRoute]="ptRoute()" />
+  </div>
 </div>

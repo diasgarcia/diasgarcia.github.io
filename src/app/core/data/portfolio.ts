@@ -171,6 +171,42 @@ export const PUBLIC_PROJECTS: ProjectItem[] = [
         label: { 'pt-BR': 'GitHub', en: 'GitHub' },
         url: 'https://github.com/diasgarcia/thoth',
       },
+      {
+        label: { 'pt-BR': 'npm', en: 'npm' },
+        url: 'https://www.npmjs.com/package/@diasgarcia/thoth',
+      },
+    ],
+  },
+  {
+    id: 'beremiz',
+    name: 'Beremiz',
+    icon: '/images/projects/beremiz.webp',
+    year: '2026',
+    kind: 'public',
+    summary: {
+      'pt-BR':
+        'Plataforma aberta de mentoria de algoritmos guiada por agentes de IA no editor, com motor determinístico em Rust e tree-sitter.',
+      en: 'Open agent-guided algorithm mentoring platform inside your editor, powered by a deterministic Rust and tree-sitter engine.',
+    },
+    detail: {
+      'pt-BR':
+        'Binário Rust com protocolo NDJSON, CCN via 10 gramáticas tree-sitter + fallback heurístico, lint pedagógico AST, 11 módulos por competências, 5 Language Packs Tier 1 + modo universal Tier 2 e distribuição npx com npm OIDC.',
+      en: 'Rust engine with NDJSON event protocol, two-tier CCN across 10 tree-sitter grammars plus heuristic fallback, AST pedagogical lint, 11 competency modules, 5 Tier 1 Language Packs plus universal Tier 2 mode, and npx distribution via npm OIDC.',
+    },
+    stack: ['Rust', 'tree-sitter', 'NDJSON', 'AGENTS.md', 'npm'],
+    links: [
+      {
+        label: { 'pt-BR': 'Documentação', en: 'Docs' },
+        url: 'https://beremiz.diasgarcia.com/',
+      },
+      {
+        label: { 'pt-BR': 'GitHub', en: 'GitHub' },
+        url: 'https://github.com/diasgarcia/beremiz',
+      },
+      {
+        label: { 'pt-BR': 'npm', en: 'npm' },
+        url: 'https://www.npmjs.com/package/@diasgarcia/beremiz',
+      },
     ],
   },
   {

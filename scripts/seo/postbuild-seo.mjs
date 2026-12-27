@@ -242,7 +242,7 @@ async function main() {
       lang: 'en',
       title: 'Projects — Rafael Dias Garcia',
       description:
-        'Public projects in Angular, Rust, and Python (Tech Skills Brasil, Audile, Thoth, Partituras MCP, MeVeUm), CWI engineering work (OpenCode, Logos, MCP), and a Galaxy M51 home server.',
+        'Public projects in Angular, Rust, and Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP, MeVeUm), CWI engineering work (OpenCode, Logos, MCP), and a Galaxy M51 home server.',
       url: `${SITE_URL}/projects`,
       alternates: projectsAlternates,
       structuredData: {
@@ -258,7 +258,7 @@ async function main() {
       lang: 'pt-BR',
       title: 'Projetos — Rafael Dias Garcia',
       description:
-        'Projetos públicos em Angular, Rust e Python (Tech Skills Brasil, Audile, Thoth, Partituras MCP, MeVeUm), atuação na CWI (OpenCode, Logos, MCP) e homelab no Galaxy M51.',
+        'Projetos públicos em Angular, Rust e Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP, MeVeUm), atuação na CWI (OpenCode, Logos, MCP) e homelab no Galaxy M51.',
       url: `${SITE_URL}/pt/projetos`,
       alternates: projectsAlternates,
       structuredData: {

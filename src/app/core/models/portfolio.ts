@@ -17,6 +17,8 @@ export type IconName =
   | 'terminal'
   | 'server'
   | 'file-text'
+  | 'sparkles'
+  | 'copy'
   | 'check'
   | 'mail'
   | 'menu'

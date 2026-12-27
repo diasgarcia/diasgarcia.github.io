@@ -183,4 +183,131 @@ describe('ArticleDetailPage', () => {
     expect(writeText).toHaveBeenCalledWith('SELECT 1;');
     expect(copyButton.textContent?.trim()).toBe('Copied');
   });
+
+  it('deve abrir o menu TL;DR com IA apontando para o Markdown do artigo e copiar o texto', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+    const rawMarkdown = '# Post IA\n\nConteúdo completo em Markdown.';
+    const posts = [
+      {
+        id: 'post-ia',
+        title: 'Post IA',
+        date: '2026-12-27',
+        excerpt: 'Resumo IA',
+        file: '2026/12/27/post-ia/index.md',
+        readingMinutes: 5,
+        translations: {
+          'pt-BR': {
+            title: 'Post IA',
+            excerpt: 'Resumo IA',
+            file: '2026/12/27/post-ia/index.md',
+            readingMinutes: 5,
+          },
+          en: {
+            title: 'AI Post',
+            excerpt: 'AI summary',
+            file: '2026/12/27/post-ia/index.en.md',
+            readingMinutes: 5,
+          },
+        },
+      },
+    ];
+    const fetchMock = vi.fn().mockImplementation((url: string) => {
+      if (url === '/artigos/posts.json') {
+        return Promise.resolve(new Response(JSON.stringify(posts), { status: 200 }));
+      }
+      if (url.endsWith('index.en.md')) {
+        return Promise.resolve(new Response('# AI Post\n\nFull English markdown.', { status: 200 }));
+      }
+      return Promise.resolve(new Response(rawMarkdown, { status: 200 }));
+    });
+    TestBed.configureTestingModule({
+      imports: [ArticleDetailPage],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        { provide: FETCH_TOKEN, useValue: fetchMock },
+        { provide: LOCAL_STORAGE_TOKEN, useValue: null },
+      ],
+    });
+    const fixture = TestBed.createComponent(ArticleDetailPage);
+    const localeStore = TestBed.inject(LocaleStore);
+    localeStore.setLocale('pt-BR');
+    fixture.componentRef.setInput('slug', 'post-ia');
+    fixture.detectChanges();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      if (!fixture.nativeElement.querySelector('[data-testid="article-ai-tldr-toggle"]')) {
+        throw new Error('pending');
+      }
+    });
+
+    const toggle = fixture.nativeElement.querySelector(
+      '[data-testid="article-ai-tldr-toggle"]'
+    ) as HTMLButtonElement;
+    expect(toggle.textContent).toContain('Preguiça de ler?');
+
+    toggle.click();
+    fixture.detectChanges();
+
+    const chatgpt = fixture.nativeElement.querySelector(
+      '[data-testid="article-ai-link-chatgpt"]'
+    ) as HTMLAnchorElement;
+    const claude = fixture.nativeElement.querySelector(
+      '[data-testid="article-ai-link-claude"]'
+    ) as HTMLAnchorElement;
+    const perplexity = fixture.nativeElement.querySelector(
+      '[data-testid="article-ai-link-perplexity"]'
+    ) as HTMLAnchorElement;
+    const expectedMdUrl = encodeURIComponent(
+      'https://diasgarcia.com/artigos/2026/12/27/post-ia/index.md'
+    );
+
+    expect(chatgpt.href).toContain('https://chatgpt.com/?q=');
+    expect(chatgpt.href).toContain(
+      encodeURIComponent('Resuma os pontos principais deste artigo em português:')
+    );
+    expect(chatgpt.href).toContain(expectedMdUrl);
+    expect(claude.href).toContain('https://claude.ai/new?q=');
+    expect(perplexity.href).toContain('https://www.perplexity.ai/search?q=');
+
+    const copyMd = fixture.nativeElement.querySelector(
+      '[data-testid="article-copy-markdown"]'
+    ) as HTMLButtonElement;
+    copyMd.click();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      if (!copyMd.classList.contains('is-copied')) {
+        throw new Error('pending');
+      }
+    });
+    expect(writeText).toHaveBeenCalledWith(rawMarkdown);
+    expect(copyMd.textContent).toContain('Markdown copiado');
+
+    localeStore.setLocale('en');
+    fixture.detectChanges();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      if (!(fixture.nativeElement.textContent as string).includes('Full English markdown.')) {
+        throw new Error('pending');
+      }
+    });
+    const chatgptEn = fixture.nativeElement.querySelector(
+      '[data-testid="article-ai-link-chatgpt"]'
+    ) as HTMLAnchorElement;
+    expect(toggle.textContent).toContain('Too long?');
+    expect(chatgptEn.href).toContain(
+      encodeURIComponent('Summarize the key points of this article in English:')
+    );
+    expect(chatgptEn.href).toContain(
+      encodeURIComponent('https://diasgarcia.com/artigos/2026/12/27/post-ia/index.en.md')
+    );
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-testid="article-ai-tldr-menu"]')).toBeNull();
+  });
 });

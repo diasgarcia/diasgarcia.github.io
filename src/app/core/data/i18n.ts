@@ -54,6 +54,12 @@ export interface UiCopy {
     adjacentArticlesLabel: string;
     copyCode: string;
     copiedCode: string;
+    aiSummaryToggle: string;
+    aiSummaryTooltip: string;
+    aiSummaryHeading: string;
+    aiSummaryPrompt: string;
+    copyMarkdown: string;
+    copiedMarkdown: string;
     notFoundTitle: string;
     notFoundBody: string;
   };
@@ -104,7 +110,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         'Portfólio e artigos técnicos de Rafael Dias Garcia. Desenvolvedor Fullstack na CWI Software, graduando em Engenharia de Software (UNIFIO), pesquisa PIBIC/CNPq e projetos open-source em Angular, Rust e Python.',
       projectsTitle: 'Projetos — Rafael Dias Garcia',
       projectsDescription:
-        'Projetos públicos em Angular, Rust e Python (Tech Skills Brasil, Audile, Thoth, Partituras MCP, MeVeUm), atuação na CWI (OpenCode, Logos, MCP) e homelab no Galaxy M51.',
+        'Projetos públicos em Angular, Rust e Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP, MeVeUm), atuação na CWI (OpenCode, Logos, MCP) e homelab no Galaxy M51.',
       articlesTitle: 'Artigos — Rafael Dias Garcia',
       articlesDescription:
         'Artigos técnicos e notas de estudo sobre engenharia de software, desenvolvimento fullstack, sistemas financeiros, testes automatizados, Java, Go e SQL.',
@@ -146,6 +152,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       adjacentArticlesLabel: 'Artigos adjacentes',
       copyCode: 'Copiar',
       copiedCode: 'Copiado',
+      aiSummaryToggle: 'Preguiça de ler?',
+      aiSummaryTooltip: 'TL;DR com IA — resumir este artigo',
+      aiSummaryHeading: 'TL;DR com IA',
+      aiSummaryPrompt: 'Resuma os pontos principais deste artigo em português:',
+      copyMarkdown: 'Copiar Markdown',
+      copiedMarkdown: 'Markdown copiado',
       notFoundTitle: 'Artigo não encontrado',
       notFoundBody: 'O endereço acessado não corresponde a nenhum texto publicado.',
     },
@@ -194,7 +206,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         'Portfolio and technical writing by Rafael Dias Garcia. Fullstack Developer at CWI Software, Software Engineering undergraduate (UNIFIO), PIBIC/CNPq researcher, and open-source builder in Angular, Rust, and Python.',
       projectsTitle: 'Projects — Rafael Dias Garcia',
       projectsDescription:
-        'Public projects in Angular, Rust, and Python (Tech Skills Brasil, Audile, Thoth, Partituras MCP, MeVeUm), CWI engineering work (OpenCode, Logos, MCP), and a Galaxy M51 home server.',
+        'Public projects in Angular, Rust, and Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP, MeVeUm), CWI engineering work (OpenCode, Logos, MCP), and a Galaxy M51 home server.',
       articlesTitle: 'Articles — Rafael Dias Garcia',
       articlesDescription:
         'Technical notes and articles on software engineering, fullstack development, financial systems, automated testing, Java, Go, and SQL.',
@@ -236,6 +248,12 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       adjacentArticlesLabel: 'Adjacent articles',
       copyCode: 'Copy',
       copiedCode: 'Copied',
+      aiSummaryToggle: 'Too long?',
+      aiSummaryTooltip: 'AI TL;DR — summarize this article',
+      aiSummaryHeading: 'AI TL;DR',
+      aiSummaryPrompt: 'Summarize the key points of this article in English:',
+      copyMarkdown: 'Copy Markdown',
+      copiedMarkdown: 'Markdown copied',
       notFoundTitle: 'Article not found',
       notFoundBody: 'The requested URL does not match any published article.',
     },

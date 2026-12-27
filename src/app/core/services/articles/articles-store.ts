@@ -118,6 +118,7 @@ export class ArticlesStore {
       resolvedLocale: variant.resolvedLocale,
       hasEnglish: Boolean(summary.translations?.en),
       html: renderArticleMarkdown(markdown, variant.file, locale),
+      markdown,
     };
 
     this.detailCache.set(cacheKey, detail);
