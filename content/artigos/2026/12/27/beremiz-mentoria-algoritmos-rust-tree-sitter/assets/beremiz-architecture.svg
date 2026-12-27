@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Beremiz architecture: agents, Rust engine, and isolated language tracks</title>
+  <desc id="desc">Four-layer diagram showing the Beremiz architecture: code editor with AI agent via AGENTS.md and skills, structured curriculum and state under .beremiz, deterministic Rust engine with tree-sitter and NDJSON protocol, and Tier 1 and Tier 2 language packs with isolated student tracks.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#171614"/>
+      <stop offset="100%" stop-color="#11100e"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-10%" width="108%" height="124%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" rx="24" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1278" height="718" rx="23" fill="none" stroke="#2c2924" stroke-width="2"/>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="640" y="54" text-anchor="middle" font-size="28" font-weight="700" fill="#f2ede4">
+      Beremiz Architecture
+    </text>
+    <text x="640" y="84" text-anchor="middle" font-size="15" fill="#9f978b">
+      Separation between pedagogy (agents), deterministic checks (Rust), and student tracks
+    </text>
+
+    <!-- LAYER 1: EDITOR + AGENTS -->
+    <g transform="translate(48 114)" filter="url(#cardShadow)">
+      <rect width="1184" height="124" rx="14" fill="#1e1c19" stroke="#3a352e" stroke-width="1.5"/>
+      <text x="24" y="34" font-size="13" font-weight="700" letter-spacing="1.4" fill="#d4a259">LAYER 1 · STUDENT WORKFLOW (EDITOR + CODING AGENT)</text>
+
+      <rect x="24" y="50" width="560" height="56" rx="10" fill="#26231f" stroke="#474036" stroke-width="1"/>
+      <text x="40" y="75" font-size="16" font-weight="700" fill="#f2ede4">AGENTS.md + .agents/skills/ (14 open skills)</text>
+      <text x="40" y="95" font-size="13" fill="#b4aca0">OpenCode, Antigravity, Claude Code, Codex, and Cursor without duplicate files</text>
+
+      <rect x="604" y="50" width="556" height="56" rx="10" fill="#26231f" stroke="#474036" stroke-width="1"/>
+      <text x="620" y="75" font-size="16" font-weight="700" fill="#f2ede4">5 roles under .beremiz/agentes/ + single ruleset</text>
+      <text x="620" y="95" font-size="13" fill="#b4aca0">beremiz · verifier · reviewer · exercise-creator · git-guardian (hints 1–5)</text>
+    </g>
+
+    <!-- LAYER 2: CURRICULUM + STATE -->
+    <g transform="translate(48 258)" filter="url(#cardShadow)">
+      <rect width="1184" height="124" rx="14" fill="#1e1c19" stroke="#3a352e" stroke-width="1.5"/>
+      <text x="24" y="34" font-size="13" font-weight="700" letter-spacing="1.4" fill="#d4a259">LAYER 2 · CURRICULUM AND STRUCTURED STATE (.beremiz/)</text>
+
+      <rect x="24" y="50" width="372" height="56" rx="10" fill="#25221d" stroke="#3c372f" stroke-width="1"/>
+      <text x="40" y="75" font-size="16" font-weight="700" fill="#f2ede4">11 competency-based modules</text>
+      <text x="40" y="95" font-size="13" fill="#b4aca0">Edge cases + real LeetCode Boss problems</text>
+
+      <rect x="416" y="50" width="364" height="56" rx="10" fill="#25221d" stroke="#3c372f" stroke-width="1"/>
+      <text x="432" y="75" font-size="16" font-weight="700" fill="#f2ede4">estado.json + armadilhas.json</text>
+      <text x="432" y="95" font-size="13" fill="#b4aca0">Adaptive reinforcement + auto PROGRESSO.md</text>
+
+      <rect x="800" y="50" width="360" height="56" rx="10" fill="#25221d" stroke="#3c372f" stroke-width="1"/>
+      <text x="816" y="75" font-size="16" font-weight="700" fill="#f2ede4">Fundamentals vs Real-World mode</text>
+      <text x="816" y="95" font-size="13" fill="#b4aca0">Stdlib lint enforced first · idiomatic post-module</text>
+    </g>
+
+    <!-- LAYER 3: RUST ENGINE -->
+    <g transform="translate(48 402)" filter="url(#cardShadow)">
+      <rect width="1184" height="134" rx="14" fill="#181613" stroke="#d4a259" stroke-opacity="0.55" stroke-width="1.5"/>
+      <text x="24" y="34" font-size="13" font-weight="700" letter-spacing="1.4" fill="#d4a259">LAYER 3 · DETERMINISTIC RUST ENGINE (beremiz-engine)</text>
+
+      <rect x="24" y="50" width="368" height="66" rx="10" fill="#25221d" stroke="#474036" stroke-width="1"/>
+      <text x="40" y="76" font-size="16" font-weight="700" fill="#f2ede4">AST-based CCN + pedagogical lint</text>
+      <text x="40" y="98" font-size="13" fill="#b4aca0">tree-sitter (10 grammars) + lexical fallback</text>
+
+      <rect x="412" y="50" width="368" height="66" rx="10" fill="#25221d" stroke="#474036" stroke-width="1"/>
+      <text x="428" y="76" font-size="16" font-weight="700" fill="#f2ede4">NDJSON protocol (BEREMIZ_EVENT)</text>
+      <text x="428" y="98" font-size="13" fill="#b4aca0">Unified table, --json output, Big-O probe</text>
+
+      <rect x="800" y="50" width="360" height="66" rx="10" fill="#25221d" stroke="#474036" stroke-width="1"/>
+      <text x="816" y="76" font-size="16" font-weight="700" fill="#f2ede4">Embedded scaffold (beremiz new)</text>
+      <text x="816" y="98" font-size="13" fill="#b4aca0">npx @diasgarcia/beremiz · 4 OS targets (OIDC)</text>
+    </g>
+
+    <!-- LAYER 4: LANGUAGE PACKS + TRACKS -->
+    <g transform="translate(48 556)" filter="url(#cardShadow)">
+      <rect width="1184" height="122" rx="14" fill="#1e1c19" stroke="#3a352e" stroke-width="1.5"/>
+      <text x="24" y="34" font-size="13" font-weight="700" letter-spacing="1.4" fill="#d4a259">LAYER 4 · LANGUAGE PACKS AND ISOLATED TRACKS (trilhas/&lt;language&gt;/)</text>
+
+      <rect x="24" y="50" width="560" height="54" rx="10" fill="#25221d" stroke="#3c372f" stroke-width="1"/>
+      <text x="40" y="74" font-size="16" font-weight="700" fill="#f2ede4">Tier 1 (Official Top 5)</text>
+      <text x="40" y="94" font-size="13" fill="#b4aca0">Python · C++20 · Java 17+ · TypeScript (Node 22+) · JavaScript ESM</text>
+
+      <rect x="604" y="50" width="556" height="54" rx="10" fill="#25221d" stroke="#3c372f" stroke-width="1"/>
+      <text x="620" y="74" font-size="16" font-weight="700" fill="#f2ede4">Tier 2 Universal + Polyglot Mode</text>
+      <text x="620" y="94" font-size="13" fill="#b4aca0">Any local runtime (Go, Rust, Lua, Zig, AWK) via pack.json + NDJSON helper</text>
+    </g>
+  </g>
+</svg>
