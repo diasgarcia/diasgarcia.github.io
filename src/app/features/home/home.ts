@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { SITE_URL, SOCIAL_LINKS } from '../../core/data/portfolio';
+import { SITE_URL } from '../../core/data/portfolio';
 import { Locale } from '../../core/models/locale';
 import { ArticlesStore } from '../../core/services/articles/articles-store';
 import { LocaleStore } from '../../core/services/locale/locale-store';
-import { SeoService } from '../../core/services/seo/seo';
+import { buildPersonStructuredData, SeoService } from '../../core/services/seo/seo';
 import { PageFooter } from '../../shared/page-footer/page-footer';
 import { ArticlesSection } from './articles-section/articles-section';
 import { BioSection } from './bio-section/bio-section';
@@ -55,27 +55,7 @@ export class Home {
         structuredData: {
           '@context': 'https://schema.org',
           '@graph': [
-            {
-              '@type': 'Person',
-              '@id': `${SITE_URL}/#person`,
-              name: 'Rafael Dias Garcia',
-              alternateName: '@diasgarcia',
-              url: `${SITE_URL}/`,
-              jobTitle: 'Fullstack Software Developer',
-              worksFor: {
-                '@type': 'Organization',
-                name: 'CWI Software',
-              },
-              affiliation: {
-                '@type': 'CollegeOrUniversity',
-                name: 'UNIFIO — Centro Universitário das Faculdades Integradas de Ourinhos',
-              },
-              alumniOf: {
-                '@type': 'EducationalOrganization',
-                name: 'Conservatório Dramático e Musical Dr. Carlos de Campos (Tatuí)',
-              },
-              sameAs: SOCIAL_LINKS.filter((link) => link.external).map((link) => link.url),
-            },
+            buildPersonStructuredData(),
             {
               '@type': 'WebSite',
               '@id': `${SITE_URL}/#website`,

@@ -30,33 +30,40 @@ function renderAlternates(alternates) {
     .join('\n');
 }
 
+function buildPersonEntity(description) {
+  return {
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#person`,
+    name: 'Rafael Dias Garcia',
+    alternateName: '@diasgarcia',
+    identifier: 'diasgarcia',
+    url: `${SITE_URL}/`,
+    image: SOCIAL_IMAGE,
+    ...(description ? { description } : {}),
+    jobTitle: 'Fullstack Software Developer',
+    worksFor: { '@type': 'Organization', name: 'CWI Software' },
+    affiliation: {
+      '@type': 'CollegeOrUniversity',
+      name: 'UNIFIO — Centro Universitário das Faculdades Integradas de Ourinhos',
+    },
+    alumniOf: {
+      '@type': 'EducationalOrganization',
+      name: 'Conservatório Dramático e Musical Dr. Carlos de Campos (Tatuí)',
+    },
+    sameAs: [
+      'https://github.com/diasgarcia',
+      'https://www.linkedin.com/in/diasgarcia/',
+      'https://huggingface.co/diasgarcia',
+      'https://www.kaggle.com/rafaeldiasgarcia',
+    ],
+  };
+}
+
 function buildPersonAndWebsiteGraph() {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#person`,
-        name: 'Rafael Dias Garcia',
-        alternateName: '@diasgarcia',
-        url: `${SITE_URL}/`,
-        jobTitle: 'Fullstack Software Developer',
-        worksFor: { '@type': 'Organization', name: 'CWI Software' },
-        affiliation: {
-          '@type': 'CollegeOrUniversity',
-          name: 'UNIFIO — Centro Universitário das Faculdades Integradas de Ourinhos',
-        },
-        alumniOf: {
-          '@type': 'EducationalOrganization',
-          name: 'Conservatório Dramático e Musical Dr. Carlos de Campos (Tatuí)',
-        },
-        sameAs: [
-          'https://github.com/diasgarcia',
-          'https://www.linkedin.com/in/diasgarcia/',
-          'https://huggingface.co/diasgarcia',
-          'https://www.kaggle.com/rafaeldiasgarcia',
-        ],
-      },
+      buildPersonEntity(),
       {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
@@ -325,8 +332,13 @@ async function main() {
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
         name: 'Background — Rafael Dias Garcia',
+        description:
+          'Work experience at CWI Software, CNPq research at UNIFIO, Software Engineering studies, Conservatory of Tatuí, and certificates.',
         url: `${SITE_URL}/about`,
         inLanguage: 'en',
+        mainEntity: buildPersonEntity(
+          'Work experience at CWI Software, CNPq research at UNIFIO, Software Engineering studies, Conservatory of Tatuí, and certificates.'
+        ),
       },
     },
     {
@@ -341,8 +353,13 @@ async function main() {
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
         name: 'Trajetória — Rafael Dias Garcia',
+        description:
+          'Experiência na CWI Software, pesquisa PIBIC/CNPq na UNIFIO, graduação em Engenharia de Software, Conservatório de Tatuí e certificados.',
         url: `${SITE_URL}/pt/trajetoria`,
         inLanguage: 'pt-BR',
+        mainEntity: buildPersonEntity(
+          'Experiência na CWI Software, pesquisa PIBIC/CNPq na UNIFIO, graduação em Engenharia de Software, Conservatório de Tatuí e certificados.'
+        ),
       },
     },
   ];

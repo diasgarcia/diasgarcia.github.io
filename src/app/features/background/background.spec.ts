@@ -76,4 +76,27 @@ describe('BackgroundPage', () => {
     expect(bothOpen).toBe(true);
     expect(bothClosed).toBe(true);
   });
+
+  it('deve emitir JSON-LD ProfilePage com mainEntity Person válido', () => {
+    TestBed.configureTestingModule({
+      imports: [BackgroundPage],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        { provide: LOCAL_STORAGE_TOKEN, useValue: null },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(BackgroundPage);
+    fixture.detectChanges();
+
+    const script = document.querySelector('script#structured-data');
+    expect(script?.textContent).toBeTruthy();
+
+    const jsonLd = JSON.parse(script?.textContent ?? '{}');
+    expect(jsonLd['@type']).toBe('ProfilePage');
+    expect(jsonLd.mainEntity?.['@type']).toBe('Person');
+    expect(jsonLd.mainEntity?.name).toBe('Rafael Dias Garcia');
+    expect(jsonLd.mainEntity?.alternateName).toBe('@diasgarcia');
+  });
 });

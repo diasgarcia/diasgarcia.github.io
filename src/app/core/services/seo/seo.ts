@@ -1,8 +1,35 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { SITE_URL } from '../../data/portfolio';
+import { SITE_URL, SOCIAL_LINKS } from '../../data/portfolio';
 import { Locale } from '../../models/locale';
+
+export function buildPersonStructuredData(description?: string): Record<string, unknown> {
+  return {
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#person`,
+    name: 'Rafael Dias Garcia',
+    alternateName: '@diasgarcia',
+    identifier: 'diasgarcia',
+    url: `${SITE_URL}/`,
+    image: `${SITE_URL}/images/og-card.png`,
+    ...(description ? { description } : {}),
+    jobTitle: 'Fullstack Software Developer',
+    worksFor: {
+      '@type': 'Organization',
+      name: 'CWI Software',
+    },
+    affiliation: {
+      '@type': 'CollegeOrUniversity',
+      name: 'UNIFIO — Centro Universitário das Faculdades Integradas de Ourinhos',
+    },
+    alumniOf: {
+      '@type': 'EducationalOrganization',
+      name: 'Conservatório Dramático e Musical Dr. Carlos de Campos (Tatuí)',
+    },
+    sameAs: SOCIAL_LINKS.filter((link) => link.external).map((link) => link.url),
+  };
+}
 
 export interface SeoAlternate {
   hreflang: string;

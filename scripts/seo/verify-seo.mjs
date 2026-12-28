@@ -124,6 +124,12 @@ async function checkHtmlPage(spec, seenByLang) {
         !serialized.includes('"alumniOf":{"@type":"CollegeOrUniversity","name":"UNIFIO'),
         `${spec.file}: UNIFIO não deve estar em alumniOf (graduação em andamento)`
       );
+      if (parsed['@type'] === 'ProfilePage') {
+        assert(
+          Boolean(parsed.mainEntity?.['@type'] === 'Person' && parsed.mainEntity?.name),
+          `${spec.file}: ProfilePage deve conter mainEntity do tipo Person com name`
+        );
+      }
     } catch {
       errors.push(`${spec.file}: JSON-LD inválido`);
     }

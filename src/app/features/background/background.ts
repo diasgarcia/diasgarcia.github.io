@@ -11,7 +11,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CERTIFICATES, EDUCATION, EXPERIENCE, SITE_URL } from '../../core/data/portfolio';
 import { Locale } from '../../core/models/locale';
 import { LocaleStore } from '../../core/services/locale/locale-store';
-import { SeoService } from '../../core/services/seo/seo';
+import { buildPersonStructuredData, SeoService } from '../../core/services/seo/seo';
 import { CollapsibleSection } from '../../shared/collapsible-section/collapsible-section';
 import { PageBar } from '../../shared/page-bar/page-bar';
 import { PageFooter } from '../../shared/page-footer/page-footer';
@@ -84,6 +84,7 @@ export class BackgroundPage {
           description: copy.seo.aboutDescription,
           url: `${SITE_URL}${path}`,
           inLanguage: locale,
+          mainEntity: buildPersonStructuredData(copy.seo.aboutDescription),
         },
       });
     });
