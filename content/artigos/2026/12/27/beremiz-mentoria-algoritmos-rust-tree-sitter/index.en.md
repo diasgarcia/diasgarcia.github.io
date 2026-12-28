@@ -1,6 +1,6 @@
 ---
 title: "Beremiz: agent-guided algorithm mentoring with a Rust and tree-sitter engine"
-excerpt: "From pre-leetcode-java and pre-leetcode-ts to Beremiz: Malba Tahan's calculating traveler, the deterministic Rust engine, NDJSON protocol, 10 tree-sitter grammars, and npx distribution with OIDC."
+excerpt: "From pre-leetcode-java and pre-leetcode-ts to Beremiz v0.4.0: deterministic Rust engine, NDJSON protocol, 10 tree-sitter grammars, separated test harnesses, real dogfooding bugs, and npx distribution with OIDC."
 date: "2026-12-27"
 ---
 
@@ -32,8 +32,8 @@ That mindset captures the goal of the platform. An algorithm problem looks locke
 
 Beremiz did not start from a blank slate. It consolidated lessons from two earlier labs I used in August 2026:
 
-1. **[pre-leetcode-java](https://github.com/diasgarcia/pre-leetcode-java) (August 2026):** the first version, built with Maven, JUnit, `AGENTS.md`, and `PROGRESSO.md`. Its goal was to invert the usual frustration of LeetCode, Codeforces, and HackerRank: teach fundamentals and patterns first, then face combined problems.
-2. **[pre-leetcode-ts](https://github.com/diasgarcia/pre-leetcode-ts) (two weeks later):** the second iteration in TypeScript. It introduced ideas that survived into Beremiz: a colorized test table, a custom cyclomatic complexity (CCN) analyzer under `src/util/` with 100% unit test coverage in `test/util/`, and specialized agents in `.opencode/`.
+1. **`pre-leetcode-java` (August 2026):** the first version, built with Maven, JUnit, `AGENTS.md`, and `PROGRESSO.md`. Its goal was to invert the usual frustration of LeetCode, Codeforces, and HackerRank: teach fundamentals and patterns first, then face combined problems.
+2. **`pre-leetcode-ts` (two weeks later):** the second iteration in TypeScript. It introduced ideas that survived into Beremiz: a colorized test table, a custom cyclomatic complexity (CCN) analyzer under `src/util/` with 100% unit test coverage in `test/util/`, and specialized agents in `.opencode/`.
 
 Keeping one repository per language validated the pedagogy, but broke down in three ways as soon as I wanted Python, C++, or other languages:
 
@@ -64,16 +64,18 @@ I rejected building a web IDE, a native desktop app, or a separate interactive C
 
 On the first interaction, when `trilha_ativa` is empty in `.beremiz/estado.json`, the agent asks which language the student wants, verifies the local compiler, and runs the engine to scaffold `trilhas/<language>/`. The student installs only the one language they chose — never Rust or other track toolchains.
 
-### Open `.agents/skills/` standard and five clear roles
+### Open `.agents/skills/` standard, thin adapters, and five clear roles
 
 To work without duplication across [OpenCode](https://opencode.ai/), Antigravity, [Claude Code](https://docs.anthropic.com/en/docs/claude-code), Codex, and [Cursor](https://www.cursor.com/), I dropped the proprietary `.opencode/` folder and separate command layer. All workflows live in `AGENTS.md` plus `.agents/skills/` (14 open skills: `continuar`, `validar`, `revisar`, `dica`, `proximo`, `analisar`, `progresso`, `commit`, `simular`, `vida-real`, `quiz-do-modulo`, `retrospectiva-do-modulo`, `leetcode`, and `poliglota`).
+
+Testing OpenCode in practice exposed a practical detail: `.agents/` shares **skills** across tools, while **custom agent** discovery still varies per harness. Instead of duplicating prompts, I added `beremiz new --agent <id>` and `beremiz setup-agent <id>`, which generate only a thin adapter (`opencode.json` pointing to `.beremiz/agentes/*.md` with `default_agent: "beremiz"`, `CLAUDE.md` + `.claude/agents/`, `.cursor/rules/`, or `.github/copilot-instructions.md`).
 
 Internal role specifications live in `.beremiz/agentes/` with non-overlapping boundaries:
 
 - **`beremiz`:** leads mentoring, enforces progressive hints, and never reveals the solution to an unfinished exercise.
 - **`verificador`:** runs strictly objective machine checks through the engine (tests, CCN, and AST lint), with no subjective review mixed in.
-- **`revisor`:** evaluates clarity, complexity, language idioms, and recurring pitfalls.
-- **`criador-exercicio`:** generates new exercises and adaptive drills from logged weaknesses.
+- **`revisor`:** evaluates clarity, complexity, language idioms, and recurring pitfalls. In `v0.3.0`, I decoupled `revisar` from `proximo`: after approving, the agent lists optional improvements and asks whether the student wants to refine the current code (re-reviewing without duplicating history) or advance.
+- **`criador-exercicio`:** generates exactly one new exercise and adaptive drills from logged weaknesses.
 - **`guardiao-git`:** enforces per-track branches (`trilha/<language>/modulo-<NN>-<slug>`) and isolated commits, blocking commits on `main` and `git add .`.
 
 ### Unified 1–5 progressive hint ladder
@@ -97,14 +99,16 @@ The execution core (`beremiz-engine`) lives under `engine/` in [Rust](https://ww
 - **C:** maintaining cross-platform builds, subprocess timeouts, Windows UTF-8/ANSI output, and ten linked [tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammars would be brittle.
 - **[Go](https://go.dev/):** `tree-sitter` bindings require CGO, breaking clean cross-compilation across Windows, Linux, and macOS.
 
-With Rust, a single native binary owns eight deterministic subcommands:
+With Rust, a single native binary owns ten deterministic subcommands:
 
 | Command | Responsibility |
 | --- | --- |
-| `new [folder]` | Creates a clean student workspace from the embedded scaffold |
+| `new [folder] [--agent <id>]` | Creates a clean student workspace from the embedded scaffold and configures the agent adapter |
+| `setup-agent <id>` | Adds or switches the thin adapter (`opencode`, `claude`, `cursor`, `copilot`, `padrao`, `todos`) |
+| `update [--dry-run]` | Updates platform files and official track SDKs while preserving exercises, tests, and state |
 | `doctor --lang <id>` | Verifies that the pack's compiler or runtime is installed |
 | `init --lang <id>` | Scaffolds `trilhas/<id>/` and initializes `.beremiz/estado.json` + `PROGRESSO.md` |
-| `run` | Compiles, runs tests, computes CCN, runs AST lint, and probes Big-O scale |
+| `run [file]` | Compiles, pairs and runs tests, computes CCN, runs AST lint, and probes Big-O scale (accepts any past exercise) |
 | `ccn` | Measures cyclomatic complexity standalone on any source file |
 | `status` | Checks consistency across `estado.json`, files on disk, and active Git branch |
 | `sync-progresso` | Regenerates `PROGRESSO.md` from `.beremiz/estado.json` |
@@ -147,11 +151,22 @@ Language support splits into two tiers:
 - **Tier 1 (5 official packs):** Python, C++20, Java 17+ (invoking `javac`/`java` directly, removing Maven from `pre-leetcode-java`), native TypeScript on Node 22+ (no `tsx` required), and JavaScript ESM.
 - **Tier 2 (universal mode):** for any language outside the Top 5 (Go, Rust, Lua, Zig, AWK, Elixir, Haskell), the agent checks the local runtime and generates a pack in `.beremiz/linguagens-locais/` with `pack.json`, `revisor.md`, and a minimal NDJSON helper.
 
-All student work lives isolated under `trilhas/<language>/` (`teoria/`, `exercicios/`, and `vida_real/`). I chose this layout (Model A) over placing code directly in a root `src/` folder (Model B) for three reasons:
+All student work lives isolated under `trilhas/<language>/` (`teoria/`, `exercicios/`, `testes/`, and `vida_real/`; in Java, `src/main/java/` and `src/test/java/`). I chose this layout (Model A) over placing code directly in a root `src/` folder (Model B) for three reasons:
 
 1. Keeps the Rust `engine/` separate from `node_modules`, `target/`, or `.class` files.
 2. Enables **polyglot mode**: studying or revisiting the same Boss problems across multiple languages inside one clone.
-3. Reduces merge conflicts when pulling platform updates.
+3. Reduces merge conflicts when updating the platform with `beremiz update`.
+
+### Separating solution files from parallel test harnesses
+
+In early releases (`v0.1.0` through `v0.3.0`), test cases lived at the bottom of the same file the student edited. Real study sessions exposed two immediate issues: visual clutter inside the exercise file and false positives when AST pedagogical lint inspected helper calls inside test code.
+
+In `v0.4.0`, I split both concerns into parallel directories:
+
+- **Solution file (`exercicios/` or `vida_real/`):** holds only the plain-text prompt, function signature, and student code.
+- **Test file (`testes/` or `src/test/java/`):** imports the solution and emits `BEREMIZ_EVENT` lines. In the Python SDK, I added `carregar_solucao()` via `importlib` because numbered folders like `01_arrays_e_loops` start with digits and cannot use standard import syntax.
+
+When running `beremiz run` (or `beremiz run <solution_path>`), the engine pairs both files automatically, compiles and runs the test file, and applies **CCN** and **AST lint strictly to the solution file**. Legacy single-file exercises remain 100% compatible without manual migration.
 
 ---
 
@@ -177,20 +192,34 @@ A module generates 5 or 30+ exercises until 100% of its competencies are verifie
 
 Two design choices keep practice practical:
 
-- **Non-blocking Big-O scale probe:** the engine compares runtimes across smaller and larger inputs (`O(1)/O(n)`, `O(n log n)`, or `possible O(n²)+`), but never fails tests due to CPU noise, JIT warm-up, or garbage collection. The reviewer flags the trend and lets the student choose whether to optimize or move on.
+- **Non-blocking Big-O scale probe:** all five official SDKs run 1 warm-up pass followed by the median of 3 timed runs (skipping repeats if warm-up already exceeds 250 ms). The engine displays real median durations (`us`, `ms`, or `s`) and classifies growth into `O(1) / O(log n)`, `O(n)`, `O(n log n)`, or `possible O(n²)+`, without ever failing tests due to CPU spikes or garbage collection. The reviewer flags the trend and lets the student choose whether to optimize or move on.
 - **Optional post-module "Real-World" stage:** after closing a fundamentals module without shortcuts, the student can solve engineering-style tasks in `trilhas/<lang>/vida_real/<module>/`. Under `modo: "vida_real"`, pedagogical lint turns off standard-library restrictions to encourage idiomatic code.
+
+---
+
+## What dogfooding exposed through `v0.4.0`
+
+To test the platform beyond synthetic unit tests, I created a fresh workspace with `npx @diasgarcia/beremiz@latest new leetcode-py --agent opencode` and solved the first 12 exercises of Module 1 in Python (173 test cases and 3 real LeetCode Bosses: `#485`, `#1480`, and `#724`). That real study workspace is published as a live reference on the [`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py) branch.
+
+Using Beremiz as a student surfaced five real engine bugs that synthetic tests missed — all fixed with regression tests by `v0.4.0` (the engine now runs 38 passing tests):
+
+1. **Mid-suite exceptions producing a false `PASS`:** in Exercise 07, test 1 (`empty list`) passed and test 2 raised `IndexError`. Because `1` test had passed with `0` recorded failures, the engine ignored the non-zero exit code and hid the traceback. I fixed it to require both a clean exit status **and** a `finalizar()` event; otherwise it reports `RESUMO FAIL`, marks `CCN SKIP`, and prints the traceback without leaking `BEREMIZ_EVENT` lines.
+2. **OS pipe deadlock on heavy `print()`:** while the child ran, `runner.rs` polled `try_wait()` without draining `stdout` and `stderr`. Printing inside a 20,000-item scale loop filled the OS pipe buffer (~64 KB) and froze until timeout. Dedicated reader threads capped at 4 MB removed the deadlock.
+3. **`print(..., end="")` dropping events:** printing without a trailing newline before a test caused `strip_prefix("BEREMIZ_EVENT ")` to skip the event. Switching to `find()` separates leading debug text into `Debug (stdout)` while preserving the JSON payload.
+4. **Long arrays breaking table width:** a test returning 100 elements stretched `Obtido` and `Esperado` past 300 columns. I capped display widths (keeping head and tail like `[9, 8, 7, 6, 5, 4 ... 1, 0]`) and added a full-diff section below the table whenever a truncated test fails.
+5. **Single-run scale jitter:** a linear `O(n)` solution spiked to `22.7x` (`~1.36`) from a brief OS pause. With warm-up plus median of 3, two back-to-back runs of the same exercise stabilized at `151.9us -> 1.64ms` (`10.8x`) and `154.2us -> 1.70ms` (`11.0x`).
 
 ---
 
 ## Distribution via `npx`, Trusted Publishing (OIDC), and CI gotchas
 
-I wanted anyone with [Node.js](https://nodejs.org/) to start with a single command (`npx @diasgarcia/beremiz new my-studies`), without downloading `engine/` or the main repository's Git history. I rejected having `npx` run `git clone` because it pulls Rust internals into the student's workspace and requires Git plus GitHub access.
+I wanted anyone with [Node.js](https://nodejs.org/) to start with a single command (`npx @diasgarcia/beremiz@latest new my-studies`), without downloading `engine/` or the main repository's Git history. I rejected having `npx` run `git clone` because it pulls Rust internals into the student's workspace and requires Git plus GitHub access.
 
 Instead, `engine/build.rs` embeds an explicit whitelist of 64 clean study files directly inside the Rust binary (`AGENTS.md`, `README.md`, `PROGRESSO.md`, `.gitignore`, `.agents/skills/`, `.beremiz/`, and `scripts/`). Folders like `engine/`, `docs/`, `assets/`, `trilhas/`, and `.git/` stay excluded. For students who prefer Fork/Clone on GitHub, native launchers (`scripts/beremiz.ps1` and `scripts/beremiz.sh`) resolve a local binary or download the official release with `SHA-256` verification.
 
 Packaging follows the same cross-OS pattern I built for [Thoth](https://thoth.diasgarcia.com/): [`@diasgarcia/beremiz`](https://www.npmjs.com/package/@diasgarcia/beremiz) delegates to four platform packages via `optionalDependencies` (`win32-x64`, `linux-x64`, `darwin-arm64`, and `darwin-x64`), published from [GitHub Actions](https://github.com/features/actions) with **npm Trusted Publishing (OIDC)** and `--provenance` — zero `NPM_TOKEN` secrets stored in CI.
 
-Shipping `v0.1.0` (27 engine tests covering all 5 Tier 1 packs, heuristic Tier 2, and `beremiz new`) surfaced three real release gotchas:
+Shipping from `v0.1.0` to `v0.4.0` (38 engine tests covering all 5 Tier 1 packs in separated and legacy modes, heuristic Tier 2, `new`, and `update`) surfaced three real release gotchas:
 
 - **`macos-13` retired on GitHub Actions:** jobs targeting `macos-13` stayed stuck in `queued`. I switched to cross-compiling `x86_64-apple-darwin` directly on `macos-latest` (~56 seconds).
 - **Staged Packages for npm OIDC:** for brand-new package names, I created *Staged Packages* (`0.0.0-stage`) for all five packages, wired Trusted Publishers on each, and enabled `Allow npm publish`.
@@ -207,13 +236,14 @@ Shipping `v0.1.0` (27 engine tests covering all 5 Tier 1 packs, heuristic Tier 2
          class="img-fluid rounded shadow-sm">
 </figure>
 
-The full Portuguese documentation runs on mdBook deployed to [Cloudflare Pages](https://pages.cloudflare.com/) at [beremiz.diasgarcia.com](https://beremiz.diasgarcia.com/), validated by an automated SEO check (`verify-seo.mjs`) in CI.
+The full Portuguese documentation runs on mdBook deployed to [Cloudflare Pages](https://pages.cloudflare.com/) at `beremiz.diasgarcia.com`, validated by an automated SEO check (`verify-seo.mjs`) in CI.
 
 ---
 
 ## Key takeaways
 
 - **Proving the workflow in smaller repos prevents overengineering:** `pre-leetcode-java` and `pre-leetcode-ts` exposed exact pain points (duplicated CCN analyzers, drifting rules, heavy toolchains) before I wrote a single line of Rust.
+- **Dogfooding catches bugs synthetic tests miss:** using Beremiz myself across 12 real exercises surfaced the mid-suite false `PASS`, single-run benchmark jitter, test clutter in solution files, and the rigid `revisar`-to-`proximo` transition.
 - **Separating conversation from deterministic checks preserves rigor:** agents focus on teaching and review while the Rust binary enforces tests, CCN, and AST rules consistently.
 - **A thin stdout protocol unlocks any language:** printing `BEREMIZ_EVENT` lines covered five official languages and universal Tier 2 packs without multiplying runner code.
 - **Clean packaging is part of the learning experience:** embedding the scaffold in the binary and shipping via `npx` + OIDC removed setup friction for students who just want to open their editor and practice algorithms.
