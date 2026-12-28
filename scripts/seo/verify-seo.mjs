@@ -65,6 +65,17 @@ async function checkStaticFiles() {
   } catch {
     errors.push('manifest.webmanifest não é JSON válido');
   }
+
+  const sitemapRaw = await readFile(path.join(distDir, 'sitemap.xml'), 'utf8');
+  const locs = [...sitemapRaw.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert(locs.length > 0, 'sitemap.xml sem entradas <loc>');
+  for (const loc of locs) {
+    assert(loc.endsWith('/'), `sitemap.xml: URL sem barra final "${loc}" (evitar 308 no Cloudflare Pages)`);
+  }
+  const altHrefs = [...sitemapRaw.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  for (const href of altHrefs) {
+    assert(href.endsWith('/'), `sitemap.xml: xhtml:link sem barra final "${href}"`);
+  }
 }
 
 async function checkHtmlPage(spec, seenByLang) {
@@ -116,6 +127,18 @@ async function checkHtmlPage(spec, seenByLang) {
   }
 
   assert(Boolean(jsonLdRaw), `${spec.file}: script JSON-LD ausente`);
+  assert(
+    /<noscript>[\s\S]*?<main>[\s\S]*?<h1>[\s\S]*?<\/h1>[\s\S]*?<\/main>[\s\S]*?<\/noscript>/.test(
+      html
+    ),
+    `${spec.file}: conteúdo semântico em <noscript><main><h1> ausente`
+  );
+  if (spec.isArticle) {
+    assert(
+      /<noscript>[\s\S]*?<article>[\s\S]*?<\/article>[\s\S]*?<\/noscript>/.test(html),
+      `${spec.file}: artigo estático em <noscript><article> ausente`
+    );
+  }
   if (jsonLdRaw) {
     try {
       const parsed = JSON.parse(jsonLdRaw);
@@ -157,19 +180,19 @@ async function main() {
   const pairs = [
     {
       en: { file: 'index.html', url: `${SITE_URL}/` },
-      pt: { file: 'pt/index.html', url: `${SITE_URL}/pt` },
+      pt: { file: 'pt/index.html', url: `${SITE_URL}/pt/` },
     },
     {
-      en: { file: 'projects/index.html', url: `${SITE_URL}/projects` },
-      pt: { file: 'pt/projetos/index.html', url: `${SITE_URL}/pt/projetos` },
+      en: { file: 'projects/index.html', url: `${SITE_URL}/projects/` },
+      pt: { file: 'pt/projetos/index.html', url: `${SITE_URL}/pt/projetos/` },
     },
     {
-      en: { file: 'articles/index.html', url: `${SITE_URL}/articles` },
-      pt: { file: 'pt/artigos/index.html', url: `${SITE_URL}/pt/artigos` },
+      en: { file: 'articles/index.html', url: `${SITE_URL}/articles/` },
+      pt: { file: 'pt/artigos/index.html', url: `${SITE_URL}/pt/artigos/` },
     },
     {
-      en: { file: 'about/index.html', url: `${SITE_URL}/about` },
-      pt: { file: 'pt/trajetoria/index.html', url: `${SITE_URL}/pt/trajetoria` },
+      en: { file: 'about/index.html', url: `${SITE_URL}/about/` },
+      pt: { file: 'pt/trajetoria/index.html', url: `${SITE_URL}/pt/trajetoria/` },
     },
   ];
 
@@ -197,9 +220,9 @@ async function main() {
     const hasEn = Boolean(post.translations?.en);
     const alternates = hasEn
       ? {
-          en: `${SITE_URL}/articles/${slug}`,
-          'pt-BR': `${SITE_URL}/pt/artigos/${slug}`,
-          'x-default': `${SITE_URL}/articles/${slug}`,
+          en: `${SITE_URL}/articles/${slug}/`,
+          'pt-BR': `${SITE_URL}/pt/artigos/${slug}/`,
+          'x-default': `${SITE_URL}/articles/${slug}/`,
         }
       : undefined;
 
@@ -207,9 +230,10 @@ async function main() {
       {
         file: path.join('pt', 'artigos', post.id, 'index.html'),
         lang: 'pt-BR',
-        canonical: `${SITE_URL}/pt/artigos/${slug}`,
+        canonical: `${SITE_URL}/pt/artigos/${slug}/`,
         alternates,
         checkUnique: true,
+        isArticle: true,
       },
       seenByLang
     );
@@ -224,9 +248,10 @@ async function main() {
         {
           file: path.join('articles', post.id, 'index.html'),
           lang: 'en',
-          canonical: `${SITE_URL}/articles/${slug}`,
+          canonical: `${SITE_URL}/articles/${slug}/`,
           alternates,
           checkUnique: true,
+          isArticle: true,
         },
         seenByLang
       );

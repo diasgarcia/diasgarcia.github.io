@@ -39,7 +39,7 @@ export class Home {
     effect(() => {
       const locale = this.localeStore.locale();
       const copy = this.localeStore.copy();
-      const path = locale === 'en' ? '/' : '/pt';
+      const path = locale === 'en' ? '/' : '/pt/';
 
       this.seo.update({
         title: copy.seo.homeTitle,
@@ -49,7 +49,7 @@ export class Home {
         locale,
         alternates: [
           { hreflang: 'en', href: `${SITE_URL}/` },
-          { hreflang: 'pt-BR', href: `${SITE_URL}/pt` },
+          { hreflang: 'pt-BR', href: `${SITE_URL}/pt/` },
           { hreflang: 'x-default', href: `${SITE_URL}/` },
         ],
         structuredData: {

@@ -1,5 +1,6 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { marked } from 'marked';
 
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, 'dist', 'portfolio', 'browser');
@@ -19,6 +20,278 @@ function escapeHtml(value) {
 
 function replaceTag(html, pattern, replacement) {
   return html.replace(pattern, replacement);
+}
+
+function stripFrontmatter(raw) {
+  const normalized = raw.replace(/^\uFEFF/, '');
+  const match = normalized.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
+  return match ? normalized.slice(match[0].length) : normalized;
+}
+
+function stripLeadingH1(markdown) {
+  return markdown.replace(/^\s*#\s+.+(?:\r?\n){1,2}/, '');
+}
+
+function resolveArticleAssetUrl(url, articleFile) {
+  if (!url) return url;
+  if (/^(https?:|mailto:|tel:|#|\/|data:)/i.test(url)) {
+    return url;
+  }
+
+  const normalized = url.replace(/^\.\//, '');
+  if (/^\d{4}\/\d{2}\/\d{2}\//.test(normalized)) {
+    return `/artigos/${normalized}`;
+  }
+
+  const lastSlash = articleFile.lastIndexOf('/');
+  const baseDir = lastSlash === -1 ? '' : articleFile.slice(0, lastSlash + 1);
+  return `/artigos/${baseDir}${normalized}`;
+}
+
+function rewriteAssetUrlsInHtml(html, articleFile) {
+  return html.replace(/(<(?:img|source)\b[^>]*?\bsrc=["'])([^"']+)(["'])/gi, (_m, p, src, s) => {
+    return `${p}${resolveArticleAssetUrl(src, articleFile)}${s}`;
+  });
+}
+
+function renderNav(lang, alternatePath) {
+  const isEn = lang === 'en';
+  const links = isEn
+    ? [
+        { href: '/', label: 'Home' },
+        { href: '/projects/', label: 'Projects' },
+        { href: '/articles/', label: 'Articles' },
+        { href: '/about/', label: 'Background' },
+        ...(alternatePath ? [{ href: alternatePath, label: 'Versão em português' }] : []),
+      ]
+    : [
+        { href: '/pt/', label: 'Início' },
+        { href: '/pt/projetos/', label: 'Projetos' },
+        { href: '/pt/artigos/', label: 'Artigos' },
+        { href: '/pt/trajetoria/', label: 'Trajetória' },
+        ...(alternatePath ? [{ href: alternatePath, label: 'English version' }] : []),
+      ];
+
+  return `<nav aria-label="${isEn ? 'Primary navigation' : 'Navegação principal'}"><ul>${links
+    .map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a></li>`)
+    .join('')}</ul></nav>`;
+}
+
+function renderHomeNoscript(lang, posts) {
+  const isEn = lang === 'en';
+  const recentPosts = posts.slice(0, 6);
+  const postItems = recentPosts
+    .map((post) => {
+      const slug = encodeURIComponent(post.id);
+      const variant = isEn ? (post.translations?.en ?? post.translations['pt-BR']) : post.translations['pt-BR'];
+      const href = isEn && post.translations?.en ? `/articles/${slug}/` : `/pt/artigos/${slug}/`;
+      return `<li><a href="${href}">${escapeHtml(variant.title)}</a> (<time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time>) — ${escapeHtml(variant.excerpt)}</li>`;
+    })
+    .join('\n      ');
+
+  if (isEn) {
+    return `${renderNav('en', '/pt/')}
+    <h1>Rafael Dias Garcia (@diasgarcia)</h1>
+    <p>Fullstack Software Developer at CWI Software, Software Engineering undergraduate at UNIFIO, PIBIC/CNPq research fellow, and open-source builder in Angular, Rust, TypeScript, and Python.</p>
+    <section>
+      <h2>Selected Projects</h2>
+      <ul>
+        <li><a href="https://techskillsbr.diasgarcia.com/">Tech Skills Brasil</a> — Open observatory analyzing Brazilian tech job postings (PIBIC/CNPq research).</li>
+        <li><a href="https://audile.diasgarcia.com/">Audile</a> — 100% client-side Angular 22 PWA for TTS, local OCR, and offline translation.</li>
+        <li><a href="https://thoth.diasgarcia.com/">Thoth</a> — Local-first Rust CLI + TUI for dual-track meeting recording, GPU transcription, and Obsidian notes.</li>
+        <li><a href="https://beremiz.diasgarcia.com/">Beremiz</a> — Agent-guided algorithm mentoring with a deterministic Rust and tree-sitter engine.</li>
+        <li>OpenCode · CWI — Maintainer of CWI’s internal OpenCode distribution.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Recent Articles</h2>
+      <ul>
+      ${postItems}
+      </ul>
+      <p><a href="/articles/">View all ${posts.length} articles</a></p>
+    </section>`;
+  }
+
+  return `${renderNav('pt-BR', '/')}
+    <h1>Rafael Dias Garcia (@diasgarcia)</h1>
+    <p>Desenvolvedor Fullstack na CWI Software, graduando em Engenharia de Software na UNIFIO, pesquisador bolsista PIBIC/CNPq e criador de projetos open-source em Angular, Rust, TypeScript e Python.</p>
+    <section>
+      <h2>Projetos em destaque</h2>
+      <ul>
+        <li><a href="https://techskillsbr.diasgarcia.com/">Tech Skills Brasil</a> — Observatório aberto de competências técnicas em vagas de tecnologia no Brasil (pesquisa PIBIC/CNPq).</li>
+        <li><a href="https://audile.diasgarcia.com/">Audile</a> — PWA Angular 22 100% client-side para TTS, OCR local e tradução offline.</li>
+        <li><a href="https://thoth.diasgarcia.com/">Thoth</a> — CLI + TUI local-first em Rust para gravação em duas faixas, transcrição em GPU e notas no Obsidian.</li>
+        <li><a href="https://beremiz.diasgarcia.com/">Beremiz</a> — Mentoria de algoritmos guiada por agentes com motor determinístico em Rust e tree-sitter.</li>
+        <li>OpenCode · CWI — Mantenedor da distribuição corporativa do OpenCode na CWI.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Artigos recentes</h2>
+      <ul>
+      ${postItems}
+      </ul>
+      <p><a href="/pt/artigos/">Ver todos os ${posts.length} artigos</a></p>
+    </section>`;
+}
+
+function renderProjectsNoscript(lang) {
+  if (lang === 'en') {
+    return `${renderNav('en', '/pt/projetos/')}
+    <h1>Projects — Rafael Dias Garcia</h1>
+    <p>Public open-source software, enterprise engineering at CWI Software, and a 24/7 ARM64 home server.</p>
+    <section>
+      <h2>Public Projects</h2>
+      <ul>
+        <li><a href="https://techskillsbr.diasgarcia.com/">Tech Skills Brasil</a> — Open observatory of Brazilian tech job market skills (Angular, Python, SQLite, PIBIC/CNPq).</li>
+        <li><a href="https://audile.diasgarcia.com/">Audile</a> — 100% client-side Angular 22 PWA for neural TTS, local OCR, and offline translation.</li>
+        <li><a href="https://thoth.diasgarcia.com/">Thoth</a> — Local-first Rust CLI + TUI for meeting recording, Whisper/GPU transcription, and Obsidian notes.</li>
+        <li><a href="https://beremiz.diasgarcia.com/">Beremiz</a> — Agent-guided algorithm mentoring with a Rust and tree-sitter engine (npm: @diasgarcia/beremiz).</li>
+        <li><a href="https://github.com/diasgarcia/partituras-mcp">Partituras MCP</a> — Sheet music repertoire manager connected to AI agents via Model Context Protocol.</li>
+        <li><a href="https://meveum.com.br">MeVeUm</a> — Restaurant operating platform (Spring Boot, PostgreSQL, Playwright).</li>
+      </ul>
+    </section>
+    <section>
+      <h2>CWI Software</h2>
+      <ul>
+        <li>OpenCode · CWI — Maintainer of CWI’s internal OpenCode distribution (TypeScript, Bun, MSAL).</li>
+        <li>Rocket — Fullstack, Quality &amp; AppSec (TypeScript, React/Next.js, Node.js, FastAPI, PostgreSQL, Playwright, k6).</li>
+        <li>Logos — Internal platform for curating and distributing agent skills and docs over MCP.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Homelab</h2>
+      <ul>
+        <li>Galaxy M51 Home Server — 24/7 Debian ARM64 server hosting personal ai-memory and daily Tech Skills Brasil jobs.</li>
+      </ul>
+    </section>`;
+  }
+
+  return `${renderNav('pt-BR', '/projects/')}
+    <h1>Projetos — Rafael Dias Garcia</h1>
+    <p>Projetos públicos open-source, atuação em engenharia na CWI Software e servidor residencial ARM64 24/7.</p>
+    <section>
+      <h2>Projetos públicos</h2>
+      <ul>
+        <li><a href="https://techskillsbr.diasgarcia.com/">Tech Skills Brasil</a> — Observatório aberto de competências técnicas do mercado brasileiro de tecnologia (Angular, Python, SQLite, PIBIC/CNPq).</li>
+        <li><a href="https://audile.diasgarcia.com/">Audile</a> — PWA Angular 22 100% client-side para TTS neural, OCR local e tradução offline.</li>
+        <li><a href="https://thoth.diasgarcia.com/">Thoth</a> — CLI + TUI local-first em Rust para gravação de reuniões, transcrição em GPU e notas no Obsidian.</li>
+        <li><a href="https://beremiz.diasgarcia.com/">Beremiz</a> — Mentoria de algoritmos guiada por agentes com motor em Rust e tree-sitter (npm: @diasgarcia/beremiz).</li>
+        <li><a href="https://github.com/diasgarcia/partituras-mcp">Partituras MCP</a> — Gestor de repertório de partituras conectado a agentes de IA via MCP.</li>
+        <li><a href="https://meveum.com.br">MeVeUm</a> — Plataforma operacional para restaurantes (Spring Boot, PostgreSQL, Playwright).</li>
+      </ul>
+    </section>
+    <section>
+      <h2>CWI Software</h2>
+      <ul>
+        <li>OpenCode · CWI — Mantenedor da distribuição corporativa do OpenCode na CWI (TypeScript, Bun, MSAL).</li>
+        <li>Rocket — Fullstack, Qualidade &amp; AppSec (TypeScript, React/Next.js, Node.js, FastAPI, PostgreSQL, Playwright, k6).</li>
+        <li>Logos — Plataforma interna de curadoria e distribuição de skills e documentação para agentes via MCP.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Homelab</h2>
+      <ul>
+        <li>Servidor residencial Galaxy M51 — Debian ARM64 rodando 24/7 com ai-memory pessoal e jobs diários do Tech Skills Brasil.</li>
+      </ul>
+    </section>`;
+}
+
+function renderArticlesListNoscript(lang, posts) {
+  const isEn = lang === 'en';
+  const items = posts
+    .map((post) => {
+      const slug = encodeURIComponent(post.id);
+      const variant = isEn ? (post.translations?.en ?? post.translations['pt-BR']) : post.translations['pt-BR'];
+      const href = isEn && post.translations?.en ? `/articles/${slug}/` : `/pt/artigos/${slug}/`;
+      return `<li><article><h2><a href="${href}">${escapeHtml(variant.title)}</a></h2><p><time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time> · ${variant.readingMinutes} min</p><p>${escapeHtml(variant.excerpt)}</p></article></li>`;
+    })
+    .join('\n      ');
+
+  return `${renderNav(lang, isEn ? '/pt/artigos/' : '/articles/')}
+    <h1>${isEn ? 'Articles — Rafael Dias Garcia' : 'Artigos — Rafael Dias Garcia'}</h1>
+    <p>${
+      isEn
+        ? 'Technical notes and articles on software engineering, fullstack development, automated testing, Rust, Angular, Java, Go, and SQL.'
+        : 'Artigos técnicos e notas de estudo sobre engenharia de software, desenvolvimento fullstack, testes automatizados, Rust, Angular, Java, Go e SQL.'
+    }</p>
+    <ol>
+      ${items}
+    </ol>`;
+}
+
+function renderAboutNoscript(lang) {
+  if (lang === 'en') {
+    return `${renderNav('en', '/pt/trajetoria/')}
+    <h1>Background — Rafael Dias Garcia</h1>
+    <p>Fullstack Software Developer at CWI Software, Software Engineering undergraduate at UNIFIO, PIBIC/CNPq researcher, and classical music graduate from Conservatório de Tatuí.</p>
+    <section>
+      <h2>Experience</h2>
+      <ul>
+        <li><strong>CWI Software</strong> — Fullstack Software Developer &amp; QA (TypeScript, React/Next.js, Node.js, FastAPI, PostgreSQL, Playwright, k6, AppSec, internal OpenCode maintainer).</li>
+        <li><strong>UNIFIO / CNPq (PIBIC)</strong> — Undergraduate researcher building Tech Skills Brasil, an open observatory of Brazilian tech job postings.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <ul>
+        <li><strong>UNIFIO — Centro Universitário das Faculdades Integradas de Ourinhos</strong> — B.Sc. in Software Engineering (in progress).</li>
+        <li><strong>Conservatório Dramático e Musical Dr. Carlos de Campos (Tatuí)</strong> — Classical music training.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Profiles</h2>
+      <ul>
+        <li><a href="https://github.com/diasgarcia">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/diasgarcia/">LinkedIn</a></li>
+        <li><a href="https://huggingface.co/diasgarcia">Hugging Face</a></li>
+        <li><a href="https://www.kaggle.com/rafaeldiasgarcia">Kaggle</a></li>
+      </ul>
+    </section>`;
+  }
+
+  return `${renderNav('pt-BR', '/about/')}
+    <h1>Trajetória — Rafael Dias Garcia</h1>
+    <p>Desenvolvedor Fullstack na CWI Software, graduando em Engenharia de Software na UNIFIO, pesquisador PIBIC/CNPq e formado pelo Conservatório de Tatuí.</p>
+    <section>
+      <h2>Experiência</h2>
+      <ul>
+        <li><strong>CWI Software</strong> — Desenvolvedor Fullstack &amp; QA (TypeScript, React/Next.js, Node.js, FastAPI, PostgreSQL, Playwright, k6, AppSec e mantenedor do OpenCode corporativo).</li>
+        <li><strong>UNIFIO / CNPq (PIBIC)</strong> — Pesquisador de iniciação científica responsável pelo Tech Skills Brasil, observatório aberto do mercado brasileiro de tecnologia.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Formação</h2>
+      <ul>
+        <li><strong>UNIFIO — Centro Universitário das Faculdades Integradas de Ourinhos</strong> — Bacharelado em Engenharia de Software (em andamento).</li>
+        <li><strong>Conservatório Dramático e Musical Dr. Carlos de Campos (Tatuí)</strong> — Formação musical erudita.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Perfis</h2>
+      <ul>
+        <li><a href="https://github.com/diasgarcia">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/diasgarcia/">LinkedIn</a></li>
+        <li><a href="https://huggingface.co/diasgarcia">Hugging Face</a></li>
+        <li><a href="https://www.kaggle.com/rafaeldiasgarcia">Kaggle</a></li>
+      </ul>
+    </section>`;
+}
+
+async function renderArticleNoscript(lang, post, variant, alternatePath) {
+  const mdPath = path.join(distDir, 'artigos', ...variant.file.split('/'));
+  const rawMd = await readFile(mdPath, 'utf8');
+  const cleanMd = stripLeadingH1(stripFrontmatter(rawMd));
+  const rendered = await marked.parse(cleanMd, { gfm: true, breaks: false });
+  const bodyHtml = rewriteAssetUrlsInHtml(typeof rendered === 'string' ? rendered : '', variant.file);
+
+  return `${renderNav(lang, alternatePath)}
+    <article>
+      <header>
+        <h1>${escapeHtml(variant.title)}</h1>
+        <p><time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time> · ${variant.readingMinutes} min</p>
+      </header>
+      ${bodyHtml}
+    </article>`;
 }
 
 function renderAlternates(alternates) {
@@ -180,6 +453,13 @@ function stampHtml(baseHtml, meta) {
     );
   }
 
+  if (meta.noscriptHtml) {
+    html = html.replace(
+      /<app-root><\/app-root>/,
+      `<app-root></app-root>\n  <noscript>\n  <main>\n    ${meta.noscriptHtml}\n  </main>\n  </noscript>`
+    );
+  }
+
   return html;
 }
 
@@ -194,7 +474,7 @@ async function writeLegacyPostRedirect() {
     (function () {
       var params = new URLSearchParams(window.location.search);
       var id = params.get('id');
-      window.location.replace(id ? '/pt/artigos/' + encodeURIComponent(id) : '/pt/artigos');
+      window.location.replace(id ? '/pt/artigos/' + encodeURIComponent(id) + '/' : '/pt/artigos/');
     })();
   </script>
 </head>
@@ -212,26 +492,39 @@ async function main() {
 
   const homeAlternates = [
     { hreflang: 'en', href: `${SITE_URL}/` },
-    { hreflang: 'pt-BR', href: `${SITE_URL}/pt` },
+    { hreflang: 'pt-BR', href: `${SITE_URL}/pt/` },
     { hreflang: 'x-default', href: `${SITE_URL}/` },
   ];
   const projectsAlternates = [
-    { hreflang: 'en', href: `${SITE_URL}/projects` },
-    { hreflang: 'pt-BR', href: `${SITE_URL}/pt/projetos` },
-    { hreflang: 'x-default', href: `${SITE_URL}/projects` },
+    { hreflang: 'en', href: `${SITE_URL}/projects/` },
+    { hreflang: 'pt-BR', href: `${SITE_URL}/pt/projetos/` },
+    { hreflang: 'x-default', href: `${SITE_URL}/projects/` },
   ];
   const articlesAlternates = [
-    { hreflang: 'en', href: `${SITE_URL}/articles` },
-    { hreflang: 'pt-BR', href: `${SITE_URL}/pt/artigos` },
-    { hreflang: 'x-default', href: `${SITE_URL}/articles` },
+    { hreflang: 'en', href: `${SITE_URL}/articles/` },
+    { hreflang: 'pt-BR', href: `${SITE_URL}/pt/artigos/` },
+    { hreflang: 'x-default', href: `${SITE_URL}/articles/` },
   ];
   const aboutAlternates = [
-    { hreflang: 'en', href: `${SITE_URL}/about` },
-    { hreflang: 'pt-BR', href: `${SITE_URL}/pt/trajetoria` },
-    { hreflang: 'x-default', href: `${SITE_URL}/about` },
+    { hreflang: 'en', href: `${SITE_URL}/about/` },
+    { hreflang: 'pt-BR', href: `${SITE_URL}/pt/trajetoria/` },
+    { hreflang: 'x-default', href: `${SITE_URL}/about/` },
   ];
 
   await copyFile(indexHtmlPath, path.join(distDir, '404.html'));
+
+  const homeEnHtml = stampHtml(baseHtml, {
+    lang: 'en',
+    title: 'Rafael Dias Garcia',
+    description:
+      'Portfolio and technical writing by Rafael Dias Garcia. Fullstack Developer at CWI Software, Software Engineering undergraduate (UNIFIO), PIBIC/CNPq researcher, and open-source builder in Angular, Rust, and Python.',
+    url: `${SITE_URL}/`,
+    type: 'website',
+    alternates: homeAlternates,
+    structuredData: buildPersonAndWebsiteGraph(),
+    noscriptHtml: renderHomeNoscript('en', posts),
+  });
+  await writeFile(indexHtmlPath, homeEnHtml, 'utf8');
 
   const staticPages = [
     {
@@ -240,9 +533,10 @@ async function main() {
       title: 'Rafael Dias Garcia',
       description:
         'Portfólio e artigos técnicos de Rafael Dias Garcia. Desenvolvedor Fullstack na CWI Software, graduando em Engenharia de Software (UNIFIO), pesquisa PIBIC/CNPq e projetos open-source em Angular, Rust e Python.',
-      url: `${SITE_URL}/pt`,
+      url: `${SITE_URL}/pt/`,
       alternates: homeAlternates,
       structuredData: buildPersonAndWebsiteGraph(),
+      noscriptHtml: renderHomeNoscript('pt-BR', posts),
     },
     {
       dir: ['projects'],
@@ -250,15 +544,16 @@ async function main() {
       title: 'Projects — Rafael Dias Garcia',
       description:
         'Public projects in Angular, Rust, and Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP, MeVeUm), CWI engineering work (OpenCode, Logos, MCP), and a Galaxy M51 home server.',
-      url: `${SITE_URL}/projects`,
+      url: `${SITE_URL}/projects/`,
       alternates: projectsAlternates,
       structuredData: {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: 'Projects — Rafael Dias Garcia',
-        url: `${SITE_URL}/projects`,
+        url: `${SITE_URL}/projects/`,
         inLanguage: 'en',
       },
+      noscriptHtml: renderProjectsNoscript('en'),
     },
     {
       dir: ['pt', 'projetos'],
@@ -266,15 +561,16 @@ async function main() {
       title: 'Projetos — Rafael Dias Garcia',
       description:
         'Projetos públicos em Angular, Rust e Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP, MeVeUm), atuação na CWI (OpenCode, Logos, MCP) e homelab no Galaxy M51.',
-      url: `${SITE_URL}/pt/projetos`,
+      url: `${SITE_URL}/pt/projetos/`,
       alternates: projectsAlternates,
       structuredData: {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: 'Projetos — Rafael Dias Garcia',
-        url: `${SITE_URL}/pt/projetos`,
+        url: `${SITE_URL}/pt/projetos/`,
         inLanguage: 'pt-BR',
       },
+      noscriptHtml: renderProjectsNoscript('pt-BR'),
     },
     {
       dir: ['articles'],
@@ -282,13 +578,13 @@ async function main() {
       title: 'Articles — Rafael Dias Garcia',
       description:
         'Technical notes and articles by Rafael Dias Garcia on software engineering, fullstack development, financial systems, automated testing, Java, Go, and SQL.',
-      url: `${SITE_URL}/articles`,
+      url: `${SITE_URL}/articles/`,
       alternates: articlesAlternates,
       structuredData: {
         '@context': 'https://schema.org',
         '@type': 'Blog',
         name: 'Articles — Rafael Dias Garcia',
-        url: `${SITE_URL}/articles`,
+        url: `${SITE_URL}/articles/`,
         inLanguage: 'en',
         author: {
           '@type': 'Person',
@@ -297,6 +593,7 @@ async function main() {
           url: `${SITE_URL}/`,
         },
       },
+      noscriptHtml: renderArticlesListNoscript('en', posts),
     },
     {
       dir: ['pt', 'artigos'],
@@ -304,13 +601,13 @@ async function main() {
       title: 'Artigos — Rafael Dias Garcia',
       description:
         'Artigos técnicos e notas de estudo de Rafael Dias Garcia sobre engenharia de software, desenvolvimento fullstack, sistemas financeiros, testes automatizados, Java, Go e SQL.',
-      url: `${SITE_URL}/pt/artigos`,
+      url: `${SITE_URL}/pt/artigos/`,
       alternates: articlesAlternates,
       structuredData: {
         '@context': 'https://schema.org',
         '@type': 'Blog',
         name: 'Artigos — Rafael Dias Garcia',
-        url: `${SITE_URL}/pt/artigos`,
+        url: `${SITE_URL}/pt/artigos/`,
         inLanguage: 'pt-BR',
         author: {
           '@type': 'Person',
@@ -319,6 +616,7 @@ async function main() {
           url: `${SITE_URL}/`,
         },
       },
+      noscriptHtml: renderArticlesListNoscript('pt-BR', posts),
     },
     {
       dir: ['about'],
@@ -326,7 +624,7 @@ async function main() {
       title: 'Background — Rafael Dias Garcia',
       description:
         'Work experience at CWI Software, CNPq research at UNIFIO, Software Engineering studies, Conservatory of Tatuí, and certificates.',
-      url: `${SITE_URL}/about`,
+      url: `${SITE_URL}/about/`,
       alternates: aboutAlternates,
       structuredData: {
         '@context': 'https://schema.org',
@@ -334,12 +632,13 @@ async function main() {
         name: 'Background — Rafael Dias Garcia',
         description:
           'Work experience at CWI Software, CNPq research at UNIFIO, Software Engineering studies, Conservatory of Tatuí, and certificates.',
-        url: `${SITE_URL}/about`,
+        url: `${SITE_URL}/about/`,
         inLanguage: 'en',
         mainEntity: buildPersonEntity(
           'Work experience at CWI Software, CNPq research at UNIFIO, Software Engineering studies, Conservatory of Tatuí, and certificates.'
         ),
       },
+      noscriptHtml: renderAboutNoscript('en'),
     },
     {
       dir: ['pt', 'trajetoria'],
@@ -347,7 +646,7 @@ async function main() {
       title: 'Trajetória — Rafael Dias Garcia',
       description:
         'Experiência na CWI Software, pesquisa PIBIC/CNPq na UNIFIO, graduação em Engenharia de Software, Conservatório de Tatuí e certificados.',
-      url: `${SITE_URL}/pt/trajetoria`,
+      url: `${SITE_URL}/pt/trajetoria/`,
       alternates: aboutAlternates,
       structuredData: {
         '@context': 'https://schema.org',
@@ -355,12 +654,13 @@ async function main() {
         name: 'Trajetória — Rafael Dias Garcia',
         description:
           'Experiência na CWI Software, pesquisa PIBIC/CNPq na UNIFIO, graduação em Engenharia de Software, Conservatório de Tatuí e certificados.',
-        url: `${SITE_URL}/pt/trajetoria`,
+        url: `${SITE_URL}/pt/trajetoria/`,
         inLanguage: 'pt-BR',
         mainEntity: buildPersonEntity(
           'Experiência na CWI Software, pesquisa PIBIC/CNPq na UNIFIO, graduação em Engenharia de Software, Conservatório de Tatuí e certificados.'
         ),
       },
+      noscriptHtml: renderAboutNoscript('pt-BR'),
     },
   ];
 
@@ -377,13 +677,19 @@ async function main() {
     const enVariant = post.translations?.en;
     const postAlternates = enVariant
       ? [
-          { hreflang: 'en', href: `${SITE_URL}/articles/${slug}` },
-          { hreflang: 'pt-BR', href: `${SITE_URL}/pt/artigos/${slug}` },
-          { hreflang: 'x-default', href: `${SITE_URL}/articles/${slug}` },
+          { hreflang: 'en', href: `${SITE_URL}/articles/${slug}/` },
+          { hreflang: 'pt-BR', href: `${SITE_URL}/pt/artigos/${slug}/` },
+          { hreflang: 'x-default', href: `${SITE_URL}/articles/${slug}/` },
         ]
       : [];
 
-    const ptUrl = `${SITE_URL}/pt/artigos/${slug}`;
+    const ptUrl = `${SITE_URL}/pt/artigos/${slug}/`;
+    const ptNoscript = await renderArticleNoscript(
+      'pt-BR',
+      post,
+      ptVariant,
+      enVariant ? `/articles/${slug}/` : null
+    );
     const ptHtml = stampHtml(baseHtml, {
       lang: 'pt-BR',
       title: `${ptVariant.title} — Rafael Dias Garcia`,
@@ -406,6 +712,7 @@ async function main() {
           url: `${SITE_URL}/`,
         },
       },
+      noscriptHtml: ptNoscript,
     });
 
     const ptSlugDir = path.join(distDir, 'pt', 'artigos', post.id);
@@ -421,8 +728,8 @@ async function main() {
   <title>Redirecionando — Rafael Dias Garcia</title>
   <meta name="robots" content="noindex">
   <link rel="canonical" href="${escapeHtml(ptUrl)}">
-  <meta http-equiv="refresh" content="0; url=/pt/artigos/${slug}">
-  <script>window.location.replace('/pt/artigos/${slug}');</script>
+  <meta http-equiv="refresh" content="0; url=/pt/artigos/${slug}/">
+  <script>window.location.replace('/pt/artigos/${slug}/');</script>
 </head>
 <body></body>
 </html>
@@ -430,7 +737,8 @@ async function main() {
     await writeFile(path.join(legacySlugDir, 'index.html'), legacyRedirectHtml, 'utf8');
 
     if (enVariant) {
-      const enUrl = `${SITE_URL}/articles/${slug}`;
+      const enUrl = `${SITE_URL}/articles/${slug}/`;
+      const enNoscript = await renderArticleNoscript('en', post, enVariant, `/pt/artigos/${slug}/`);
       const enHtml = stampHtml(baseHtml, {
         lang: 'en',
         title: `${enVariant.title} — Rafael Dias Garcia`,
@@ -453,6 +761,7 @@ async function main() {
             url: `${SITE_URL}/`,
           },
         },
+        noscriptHtml: enNoscript,
       });
 
       const enSlugDir = path.join(distDir, 'articles', post.id);
@@ -464,7 +773,7 @@ async function main() {
   await writeLegacyPostRedirect();
 
   console.log(
-    `SEO estático bilíngue gerado: / (EN), /pt (PT-BR), abas internas, 404.html e ${posts.length} artigos.`
+    `SEO estático bilíngue gerado: / (EN), /pt/ (PT-BR), abas internas, 404.html e ${posts.length} artigos com HTML semântico.`
   );
 }
 

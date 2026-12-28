@@ -49,6 +49,19 @@ export interface SeoPayload {
   structuredData?: Record<string, unknown>;
 }
 
+export function normalizeCanonicalPath(path: string): string {
+  const clean = path.split(/[?#]/)[0] || '/';
+  const withLeading = clean.startsWith('/') ? clean : `/${clean}`;
+  if (withLeading === '/' || withLeading.endsWith('/')) {
+    return withLeading;
+  }
+  const lastSegment = withLeading.slice(withLeading.lastIndexOf('/') + 1);
+  if (lastSegment.includes('.')) {
+    return withLeading;
+  }
+  return `${withLeading}/`;
+}
+
 @Injectable({ providedIn: 'root' })
 export class SeoService {
   private readonly title = inject(Title);
@@ -56,7 +69,7 @@ export class SeoService {
   private readonly document = inject(DOCUMENT);
 
   update(payload: SeoPayload): void {
-    const normalizedPath = payload.path.startsWith('/') ? payload.path : `/${payload.path}`;
+    const normalizedPath = normalizeCanonicalPath(payload.path);
     const canonicalUrl = `${SITE_URL}${normalizedPath}`;
     const imageUrl = payload.image ?? `${SITE_URL}/images/og-card.png`;
     const ogLocale = payload.locale === 'en' ? 'en_US' : 'pt_BR';

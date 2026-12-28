@@ -64,7 +64,7 @@ export class BackgroundPage {
     effect(() => {
       const locale = this.localeStore.locale();
       const copy = this.localeStore.copy();
-      const path = locale === 'en' ? '/about' : '/pt/trajetoria';
+      const path = locale === 'en' ? '/about/' : '/pt/trajetoria/';
 
       this.seo.update({
         title: copy.seo.aboutTitle,
@@ -73,9 +73,9 @@ export class BackgroundPage {
         type: 'website',
         locale,
         alternates: [
-          { hreflang: 'en', href: `${SITE_URL}/about` },
-          { hreflang: 'pt-BR', href: `${SITE_URL}/pt/trajetoria` },
-          { hreflang: 'x-default', href: `${SITE_URL}/about` },
+          { hreflang: 'en', href: `${SITE_URL}/about/` },
+          { hreflang: 'pt-BR', href: `${SITE_URL}/pt/trajetoria/` },
+          { hreflang: 'x-default', href: `${SITE_URL}/about/` },
         ],
         structuredData: {
           '@context': 'https://schema.org',

@@ -109,7 +109,7 @@ export class ProjectsPage {
     effect(() => {
       const locale = this.localeStore.locale();
       const copy = this.localeStore.copy();
-      const path = locale === 'en' ? '/projects' : '/pt/projetos';
+      const path = locale === 'en' ? '/projects/' : '/pt/projetos/';
 
       this.seo.update({
         title: copy.seo.projectsTitle,
@@ -118,9 +118,9 @@ export class ProjectsPage {
         type: 'website',
         locale,
         alternates: [
-          { hreflang: 'en', href: `${SITE_URL}/projects` },
-          { hreflang: 'pt-BR', href: `${SITE_URL}/pt/projetos` },
-          { hreflang: 'x-default', href: `${SITE_URL}/projects` },
+          { hreflang: 'en', href: `${SITE_URL}/projects/` },
+          { hreflang: 'pt-BR', href: `${SITE_URL}/pt/projetos/` },
+          { hreflang: 'x-default', href: `${SITE_URL}/projects/` },
         ],
         structuredData: {
           '@context': 'https://schema.org',

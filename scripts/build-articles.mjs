@@ -231,8 +231,8 @@ async function buildRssFeeds(posts) {
     .map((post) => {
       const variant = post.translations?.en ?? post.translations['pt-BR'];
       const postUrl = post.translations?.en
-        ? `${SITE_URL}/articles/${encodeURIComponent(post.id)}`
-        : `${SITE_URL}/pt/artigos/${encodeURIComponent(post.id)}`;
+        ? `${SITE_URL}/articles/${encodeURIComponent(post.id)}/`
+        : `${SITE_URL}/pt/artigos/${encodeURIComponent(post.id)}/`;
       return `    <item>
       <title>${escapeXml(variant.title)}</title>
       <link>${escapeXml(postUrl)}</link>
@@ -259,7 +259,7 @@ ${enItems}
   const ptItems = posts
     .map((post) => {
       const variant = post.translations['pt-BR'];
-      const postUrl = `${SITE_URL}/pt/artigos/${encodeURIComponent(post.id)}`;
+      const postUrl = `${SITE_URL}/pt/artigos/${encodeURIComponent(post.id)}/`;
       return `    <item>
       <title>${escapeXml(variant.title)}</title>
       <link>${escapeXml(postUrl)}</link>
@@ -274,7 +274,7 @@ ${enItems}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Rafael Dias Garcia</title>
-    <link>${SITE_URL}/pt</link>
+    <link>${SITE_URL}/pt/</link>
     <description>Artigos técnicos sobre engenharia de software, testes automatizados, sistemas e aprendizados.</description>
     <language>pt-BR</language>
     <atom:link href="${SITE_URL}/pt/rss.xml" rel="self" type="application/rss+xml" />
@@ -291,10 +291,10 @@ ${ptItems}
 async function buildSitemap(posts) {
   const latestDate = posts[0]?.date ?? new Date().toISOString().slice(0, 10);
   const pairs = [
-    { en: '/', pt: '/pt', priority: '1.0' },
-    { en: '/projects', pt: '/pt/projetos', priority: '0.9' },
-    { en: '/articles', pt: '/pt/artigos', priority: '0.9' },
-    { en: '/about', pt: '/pt/trajetoria', priority: '0.8' },
+    { en: '/', pt: '/pt/', priority: '1.0' },
+    { en: '/projects/', pt: '/pt/projetos/', priority: '0.9' },
+    { en: '/articles/', pt: '/pt/artigos/', priority: '0.9' },
+    { en: '/about/', pt: '/pt/trajetoria/', priority: '0.8' },
   ];
 
   const localizedUrls = pairs.flatMap((pair) => {
@@ -313,17 +313,17 @@ async function buildSitemap(posts) {
     const slug = encodeURIComponent(post.id);
     if (post.translations?.en) {
       const alternates = [
-        { hreflang: 'en', href: `${SITE_URL}/articles/${slug}` },
-        { hreflang: 'pt-BR', href: `${SITE_URL}/pt/artigos/${slug}` },
-        { hreflang: 'x-default', href: `${SITE_URL}/articles/${slug}` },
+        { hreflang: 'en', href: `${SITE_URL}/articles/${slug}/` },
+        { hreflang: 'pt-BR', href: `${SITE_URL}/pt/artigos/${slug}/` },
+        { hreflang: 'x-default', href: `${SITE_URL}/articles/${slug}/` },
       ];
       return [
-        { loc: `${SITE_URL}/articles/${slug}`, lastmod: post.date, priority: '0.8', alternates },
-        { loc: `${SITE_URL}/pt/artigos/${slug}`, lastmod: post.date, priority: '0.8', alternates },
+        { loc: `${SITE_URL}/articles/${slug}/`, lastmod: post.date, priority: '0.8', alternates },
+        { loc: `${SITE_URL}/pt/artigos/${slug}/`, lastmod: post.date, priority: '0.8', alternates },
       ];
     }
     return [
-      { loc: `${SITE_URL}/pt/artigos/${slug}`, lastmod: post.date, priority: '0.8', alternates: [] },
+      { loc: `${SITE_URL}/pt/artigos/${slug}/`, lastmod: post.date, priority: '0.8', alternates: [] },
     ];
   });
 
@@ -360,9 +360,9 @@ async function buildLlmsTxt(posts) {
       const slug = encodeURIComponent(post.id);
       const en = post.translations?.en;
       if (en) {
-        return `- [${en.title}](${SITE_URL}/articles/${slug}) ([PT-BR](${SITE_URL}/pt/artigos/${slug})) (${post.date}): ${en.excerpt}`;
+        return `- [${en.title}](${SITE_URL}/articles/${slug}/) ([PT-BR](${SITE_URL}/pt/artigos/${slug}/)) (${post.date}): ${en.excerpt}`;
       }
-      return `- [${post.title}](${SITE_URL}/pt/artigos/${slug}) (${post.date}): ${post.excerpt}`;
+      return `- [${post.title}](${SITE_URL}/pt/artigos/${slug}/) (${post.date}): ${post.excerpt}`;
     })
     .join('\n');
 
@@ -373,13 +373,13 @@ async function buildLlmsTxt(posts) {
 ## Pages
 
 - [Home (EN)](${SITE_URL}/): Overview, bio, selected projects, recent articles, and contact links.
-- [Home (PT-BR)](${SITE_URL}/pt): Versão em português da página inicial.
-- [Projects (EN)](${SITE_URL}/projects): Public projects, CWI engineering work summary, and Galaxy M51 home server.
-- [Projetos (PT-BR)](${SITE_URL}/pt/projetos): Lista completa de projetos em português.
-- [Background (EN)](${SITE_URL}/about): Work experience, Software Engineering degree (in progress), Conservatory of Tatuí, and certificates.
-- [Trajetória (PT-BR)](${SITE_URL}/pt/trajetoria): Experiência profissional, formação e certificados.
-- [Articles (EN)](${SITE_URL}/articles): Technical articles index in English.
-- [Artigos (PT-BR)](${SITE_URL}/pt/artigos): Índice completo de artigos técnicos em português.
+- [Home (PT-BR)](${SITE_URL}/pt/): Versão em português da página inicial.
+- [Projects (EN)](${SITE_URL}/projects/): Public projects, CWI engineering work summary, and Galaxy M51 home server.
+- [Projetos (PT-BR)](${SITE_URL}/pt/projetos/): Lista completa de projetos em português.
+- [Background (EN)](${SITE_URL}/about/): Work experience, Software Engineering degree (in progress), Conservatory of Tatuí, and certificates.
+- [Trajetória (PT-BR)](${SITE_URL}/pt/trajetoria/): Experiência profissional, formação e certificados.
+- [Articles (EN)](${SITE_URL}/articles/): Technical articles index in English.
+- [Artigos (PT-BR)](${SITE_URL}/pt/artigos/): Índice completo de artigos técnicos em português.
 - [RSS Feed (EN)](${SITE_URL}/rss.xml): English XML feed of published articles.
 - [RSS Feed (PT-BR)](${SITE_URL}/pt/rss.xml): Portuguese XML feed of published articles.
 
@@ -388,6 +388,7 @@ async function buildLlmsTxt(posts) {
 - [Tech Skills Brasil](https://techskillsbr.diasgarcia.com/): Open observatory analyzing Brazilian tech job postings (PIBIC/CNPq research).
 - [Audile](https://audile.diasgarcia.com/): 100% client-side Angular 22 PWA for TTS, local OCR, and offline translation.
 - [Thoth](https://thoth.diasgarcia.com/): Local-first Rust CLI + TUI for dual-track meeting recording, GPU transcription, and Obsidian notes.
+- [Beremiz](https://beremiz.diasgarcia.com/): Agent-guided algorithm mentoring with a deterministic Rust and tree-sitter engine.
 - [Partituras MCP](https://github.com/diasgarcia/partituras-mcp): Sheet music repertoire manager connected to AI agents via MCP.
 - [MeVeUm](https://meveum.com.br): Restaurant operating platform (Spring Boot + PostgreSQL backend & Playwright automation).
 - OpenCode · CWI: Maintainer of CWI's internal OpenCode distribution.

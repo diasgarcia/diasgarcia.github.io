@@ -94,12 +94,12 @@ export class ArticleDetailPage {
 
       const encodedId = encodeURIComponent(current.id);
       const isEnglish = locale === 'en' && current.hasEnglish;
-      const canonicalPath = isEnglish ? `/articles/${encodedId}` : `/pt/artigos/${encodedId}`;
+      const canonicalPath = isEnglish ? `/articles/${encodedId}/` : `/pt/artigos/${encodedId}/`;
       const alternates = current.hasEnglish
         ? [
-            { hreflang: 'en', href: `${SITE_URL}/articles/${encodedId}` },
-            { hreflang: 'pt-BR', href: `${SITE_URL}/pt/artigos/${encodedId}` },
-            { hreflang: 'x-default', href: `${SITE_URL}/articles/${encodedId}` },
+            { hreflang: 'en', href: `${SITE_URL}/articles/${encodedId}/` },
+            { hreflang: 'pt-BR', href: `${SITE_URL}/pt/artigos/${encodedId}/` },
+            { hreflang: 'x-default', href: `${SITE_URL}/articles/${encodedId}/` },
           ]
         : [];
 
