@@ -199,7 +199,7 @@ Two design choices keep practice practical:
 
 ## What dogfooding exposed through `v0.4.0`
 
-To test the platform beyond synthetic unit tests, I created a fresh workspace with `npx @diasgarcia/beremiz@latest new leetcode-py --agent opencode` and solved the first 12 exercises of Module 1 in Python (173 test cases and 3 real LeetCode Bosses: `#485`, `#1480`, and `#724`). That real study workspace is published as a live reference on the [`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py) branch.
+To test the platform beyond synthetic unit tests, I created a fresh workspace with `npx @diasgarcia/beremiz@latest new leetcode-py --agent opencode` and solved the first exercises of Module 1 in Python (173 test cases and 3 real LeetCode Bosses: `#485`, `#1480`, and `#724`). I then expanded that workspace into a complete showcase on the [`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py) branch, covering all 11 curriculum modules (115 fundamentals exercises, 33 Real-World tasks, 46 LeetCode Bosses, 22 theory guides, and 1,874 passing tests).
 
 Using Beremiz as a student surfaced five real engine bugs that synthetic tests missed — all fixed with regression tests by `v0.4.0` (the engine now runs 38 passing tests):
 

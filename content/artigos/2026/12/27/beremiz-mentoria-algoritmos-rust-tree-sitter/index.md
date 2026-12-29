@@ -199,7 +199,7 @@ Duas decisões mantiveram o fluxo pragmático:
 
 ## O que o uso real revelou até a `v0.4.0`
 
-Para validar a plataforma fora dos testes sintéticos, criei um workspace limpo com `npx @diasgarcia/beremiz@latest new leetcode-py --agent opencode` e resolvi os 12 primeiros exercícios do Módulo 1 em Python (173 casos de teste e 3 Bosses reais do LeetCode: `#485`, `#1480` e `#724`). Esse workspace real ficou publicado como referência na branch [`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py).
+Para validar a plataforma fora dos testes sintéticos, criei um workspace limpo com `npx @diasgarcia/beremiz@latest new leetcode-py --agent opencode` e resolvi os primeiros exercícios do Módulo 1 em Python (173 casos de teste e 3 Bosses reais do LeetCode: `#485`, `#1480` e `#724`). Depois, expandi esse workspace para vitrine completa na branch [`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py), cobrindo todos os 11 módulos do currículo (115 exercícios de fundamentos, 33 práticas de Vida Real, 46 Bosses LeetCode, 22 guias de teoria e 1.874 testes passando).
 
 Usar o Beremiz como aluno expôs cinco falhas reais no motor que passaram despercebidas nos testes iniciais — todas corrigidas com testes de regressão até a `v0.4.0` (hoje são 38 testes passando no `engine/`):
 
