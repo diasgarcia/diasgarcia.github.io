@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Time (ms) vs technical-term accuracy</title>
+  <desc id="desc">Uncluttered XY bubble chart comparing TinyASR (14,970 ms, 73.3%, 32.6 MB) and Whisper large-v3 (102,650 ms, 96.7%, 4.2 GB).</desc>
+
+  <rect width="960" height="540" rx="16" fill="#181715"/>
+  <rect x="1" y="1" width="958" height="538" rx="15" fill="none" stroke="#2c2924" stroke-width="1.5"/>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Horizontal gridlines -->
+    <g stroke="#2a2620" stroke-width="1" stroke-dasharray="3 4">
+      <line x1="104" y1="84" x2="896" y2="84"/>
+      <line x1="104" y1="148" x2="896" y2="148"/>
+      <line x1="104" y1="212" x2="896" y2="212"/>
+      <line x1="104" y1="276" x2="896" y2="276"/>
+      <line x1="104" y1="340" x2="896" y2="340"/>
+    </g>
+
+    <!-- Vertical gridlines -->
+    <g stroke="#2a2620" stroke-width="1" stroke-dasharray="3 4">
+      <line x1="302" y1="48" x2="302" y2="404"/>
+      <line x1="500" y1="48" x2="500" y2="404"/>
+      <line x1="698" y1="48" x2="698" y2="404"/>
+      <line x1="896" y1="48" x2="896" y2="404"/>
+    </g>
+
+    <!-- Axes -->
+    <line x1="104" y1="48" x2="104" y2="404" stroke="#453f36" stroke-width="1.5"/>
+    <line x1="104" y1="404" x2="896" y2="404" stroke="#453f36" stroke-width="1.5"/>
+
+    <!-- Y labels -->
+    <g font-size="13" fill="#9f978b" text-anchor="end">
+      <text x="90" y="89">100%</text>
+      <text x="90" y="153">90%</text>
+      <text x="90" y="217">80%</text>
+      <text x="90" y="281">70%</text>
+      <text x="90" y="345">60%</text>
+      <text x="90" y="409">50%</text>
+    </g>
+    <text x="34" y="230" transform="rotate(-90 34 230)" text-anchor="middle" font-size="13" font-weight="600" fill="#c7bfb3">
+      Hit rate (%)
+    </text>
+
+    <!-- X labels (ms) -->
+    <g font-size="13" fill="#9f978b" text-anchor="middle">
+      <text x="104" y="430">0 ms</text>
+      <text x="302" y="430">30,000 ms</text>
+      <text x="500" y="430">60,000 ms</text>
+      <text x="698" y="430">90,000 ms</text>
+      <text x="896" y="430">120,000 ms</text>
+    </g>
+
+    <!-- TinyASR bubble: X = 14,970 ms -> 203, Y = 73.3% -> 255, r = 14 -->
+    <circle cx="203" cy="255" r="14" fill="#d4a259" fill-opacity="0.35" stroke="#d4a259" stroke-width="2"/>
+    <circle cx="203" cy="255" r="3.5" fill="#f2ede4"/>
+
+    <!-- Whisper large-v3 bubble: X = 102,650 ms -> 782, Y = 96.7% -> 105, r = 46 -->
+    <circle cx="782" cy="105" r="46" fill="#7c98ad" fill-opacity="0.22" stroke="#9cb7cc" stroke-width="2"/>
+    <circle cx="782" cy="105" r="4" fill="#d9e4ec"/>
+
+    <!-- Divider above legend -->
+    <line x1="64" y1="454" x2="896" y2="454" stroke="#2a2620" stroke-width="1"/>
+
+    <!-- Legend Row 1 -->
+    <g transform="translate(88 482)" font-size="13.5" fill="#f2ede4">
+      <circle cx="8" cy="-4" r="6" fill="#d4a259" fill-opacity="0.45" stroke="#d4a259" stroke-width="1.5"/>
+      <text x="22" y="0" font-weight="600">TinyASR (CPU)</text>
+      <text x="128" y="0" fill="#9f978b">14,970 ms · 73.3% · 32.6 MB</text>
+
+      <circle cx="386" cy="-4" r="10" fill="#7c98ad" fill-opacity="0.3" stroke="#9cb7cc" stroke-width="1.5"/>
+      <text x="404" y="0" font-weight="600">Whisper large-v3 (CUDA)</text>
+      <text x="580" y="0" fill="#9f978b">102,650 ms · 96.7% · 4.2 GB</text>
+    </g>
+
+    <!-- Legend Row 2 -->
+    <text x="480" y="514" text-anchor="middle" font-size="12.5" fill="#9f978b">
+      X axis: total time in ms (lower is faster)  ·  Y axis: hit rate across 30 technical terms  ·  Bubble size: disk footprint
+    </text>
+  </g>
+</svg>
