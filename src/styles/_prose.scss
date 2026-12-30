@@ -205,6 +205,11 @@
     margin: 1.75rem auto;
     border-radius: var(--radius-md);
     border: 1px solid var(--border-subtle);
+    cursor: zoom-in;
+  }
+
+  a img {
+    cursor: pointer;
   }
 
   :root[data-theme='dark'] & img[src$='.svg'] {

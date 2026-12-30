@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -38,6 +39,9 @@ import { ArticlePagination } from '../article-pagination/article-pagination';
   templateUrl: './article-detail.html',
   styleUrl: './article-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:keydown.escape)': 'closeLightbox()',
+  },
 })
 export class ArticleDetailPage {
   readonly slug = input.required<string>();
@@ -48,11 +52,15 @@ export class ArticleDetailPage {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly seo = inject(SeoService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly document = inject(DOCUMENT);
 
   protected readonly article = signal<ArticleDetail | null>(null);
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);
   protected readonly loadError = signal(false);
+  protected readonly lightboxImage = signal<{ src: string; alt: string; caption: string } | null>(
+    null
+  );
 
   protected readonly safeHtml = computed<SafeHtml>(() => {
     const html = this.article()?.html ?? '';
@@ -71,6 +79,7 @@ export class ArticleDetailPage {
     this.destroyRef.onDestroy(() => {
       this.copyResetTimers.forEach((timer) => clearTimeout(timer));
       this.copyResetTimers.clear();
+      this.closeLightbox();
     });
     this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
       const routeLocale = data['locale'] as Locale | undefined;
@@ -137,16 +146,36 @@ export class ArticleDetailPage {
   protected onProseClick(event: MouseEvent): void {
     const target = event.target as HTMLElement | null;
     const button = target?.closest<HTMLButtonElement>('button.code-copy-btn');
-    if (!button) {
+    if (button) {
+      const codeText = button.closest('.code-block')?.querySelector('code')?.textContent ?? '';
+      if (codeText) {
+        void this.copyToClipboard(codeText, button);
+      }
       return;
     }
 
-    const codeText = button.closest('.code-block')?.querySelector('code')?.textContent ?? '';
-    if (!codeText) {
+    const img = target?.closest<HTMLImageElement>('img');
+    if (!img || img.closest('a')) {
       return;
     }
 
-    void this.copyToClipboard(codeText, button);
+    const src = img.currentSrc || img.getAttribute('src') || '';
+    if (!src) {
+      return;
+    }
+
+    const alt = img.alt?.trim() ?? '';
+    const caption = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || alt;
+    this.lightboxImage.set({ src, alt, caption });
+    this.document.body.style.overflow = 'hidden';
+  }
+
+  protected closeLightbox(): void {
+    if (!this.lightboxImage()) {
+      return;
+    }
+    this.lightboxImage.set(null);
+    this.document.body.style.overflow = '';
   }
 
   private async copyToClipboard(text: string, button: HTMLButtonElement): Promise<void> {

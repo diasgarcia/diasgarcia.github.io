@@ -60,6 +60,8 @@ export interface UiCopy {
     aiSummaryPrompt: string;
     copyMarkdown: string;
     copiedMarkdown: string;
+    imagePreview: string;
+    closeImage: string;
     notFoundTitle: string;
     notFoundBody: string;
   };
@@ -159,6 +161,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         'Por favor, abra esta URL com busca na web e leia o artigo completo: {url}\n\nDepois de ler o conteúdo real do artigo, faça o seguinte em português:\n1) Resuma os 5 pontos mais importantes e a conclusão.\n2) Depois do resumo, diga ao leitor quais detalhes, dados e decisões técnicas ele está perdendo por não ler o artigo completo. Seja específico o suficiente para deixá-lo curioso.\n3) Lembre que ele pode continuar fazendo perguntas sobre o artigo aqui neste chat.\n4) Sugira uma boa pergunta de follow-up que ele poderia fazer para começar.',
       copyMarkdown: 'Copiar Markdown',
       copiedMarkdown: 'Markdown copiado',
+      imagePreview: 'Visualização da imagem',
+      closeImage: 'Fechar imagem',
       notFoundTitle: 'Artigo não encontrado',
       notFoundBody: 'O endereço acessado não corresponde a nenhum texto publicado.',
     },
@@ -256,6 +260,8 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         'Please open this URL with web search and read the full article: {url}\n\nAfter reading the actual content of the article, do the following in English:\n1) Summarize the 5 most important points and the conclusion.\n2) After the summary, tell the reader which details, data, and technical decisions they are missing by not reading the full article. Be specific enough to make them curious.\n3) Remind them that they can keep asking questions about the article right here in this chat.\n4) Suggest a good follow-up question they could ask to get started.',
       copyMarkdown: 'Copy Markdown',
       copiedMarkdown: 'Markdown copied',
+      imagePreview: 'Image preview',
+      closeImage: 'Close image',
       notFoundTitle: 'Article not found',
       notFoundBody: 'The requested URL does not match any published article.',
     },

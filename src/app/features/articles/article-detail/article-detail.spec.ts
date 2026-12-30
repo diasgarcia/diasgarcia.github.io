@@ -316,4 +316,89 @@ describe('ArticleDetailPage', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('[data-testid="article-ai-tldr-menu"]')).toBeNull();
   });
+
+  it('deve abrir lightbox ao clicar em imagem do artigo, fechar com Escape e ignorar imagem dentro de link', async () => {
+    const fetchMock = vi.fn().mockImplementation((url: string) => {
+      if (url === '/artigos/posts.json') {
+        return Promise.resolve(
+          new Response(
+            JSON.stringify([
+              {
+                id: 'post-img',
+                title: 'Post com imagem',
+                date: '2026-12-30',
+                excerpt: 'Resumo',
+                file: '2026/12/30/post-img/index.md',
+                readingMinutes: 1,
+                translations: {
+                  'pt-BR': {
+                    title: 'Post com imagem',
+                    excerpt: 'Resumo',
+                    file: '2026/12/30/post-img/index.md',
+                    readingMinutes: 1,
+                  },
+                },
+              },
+            ]),
+            { status: 200 }
+          )
+        );
+      }
+      return Promise.resolve(
+        new Response(
+          '# Post com imagem\n\n<figure><figcaption>Legenda do diagrama</figcaption><img src="assets/diag.svg" alt="Diagrama"></figure>\n\n<a href="#badge"><img src="assets/link.png" alt="Badge"></a>',
+          { status: 200 }
+        )
+      );
+    });
+
+    TestBed.configureTestingModule({
+      imports: [ArticleDetailPage],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        { provide: FETCH_TOKEN, useValue: fetchMock },
+        { provide: LOCAL_STORAGE_TOKEN, useValue: null },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(ArticleDetailPage);
+    fixture.componentRef.setInput('slug', 'post-img');
+    fixture.detectChanges();
+
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      if (!fixture.nativeElement.querySelector('.article-prose img[alt="Diagrama"]')) {
+        throw new Error('loading');
+      }
+    });
+
+    const linkedImg = fixture.nativeElement.querySelector(
+      '.article-prose a img[alt="Badge"]'
+    ) as HTMLImageElement;
+    linkedImg.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-testid="article-lightbox"]')).toBeNull();
+
+    const diagramImg = fixture.nativeElement.querySelector(
+      '.article-prose img[alt="Diagrama"]'
+    ) as HTMLImageElement;
+    diagramImg.click();
+    fixture.detectChanges();
+
+    const lightboxImg = fixture.nativeElement.querySelector(
+      '[data-testid="article-lightbox-img"]'
+    ) as HTMLImageElement;
+    const caption = fixture.nativeElement.querySelector(
+      '[data-testid="article-lightbox-caption"]'
+    ) as HTMLElement;
+    expect(lightboxImg.getAttribute('src')).toContain('/artigos/2026/12/30/post-img/assets/diag.svg');
+    expect(caption.textContent?.trim()).toBe('Legenda do diagrama');
+    expect(document.body.style.overflow).toBe('hidden');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-testid="article-lightbox"]')).toBeNull();
+    expect(document.body.style.overflow).toBe('');
+  });
 });
