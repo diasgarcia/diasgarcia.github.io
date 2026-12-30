@@ -1,6 +1,6 @@
 ---
 title: "Transformando um Galaxy M51 antigo em servidor Linux ARM64 24/7"
-excerpt: "Como compilei um kernel Linux customizado, subi Debian 12 ARM64 com pivot_root e Docker em um celular parado e coloquei quatro serviços privados rodando 24/7 na Tailscale."
+excerpt: "Como compilei um kernel Linux customizado, subi Debian 12 ARM64 com Docker em um celular parado e transformei o aparelho em um homelab privado com painel, monitoramento e utilitários 24/7."
 date: "2026-12-17"
 ---
 
@@ -10,10 +10,10 @@ Alugar uma VPS traria custo mensal recorrente. Comprar um mini PC ou um Raspberr
 
 <figure class="text-center my-4">
     <figcaption class="mb-2 text-muted small fw-bold">
-        Arquitetura em quatro camadas do servidor Galaxy M51
+        Arquitetura base em quatro camadas do servidor Galaxy M51
     </figcaption>
     <img src="2026/12/17/servidor-debian-galaxy-m51/assets/arquitetura-m51.svg"
-         alt="Diagrama em quatro camadas mostrando hardware do Galaxy M51, kernel customizado sobre LineageOS, Debian 12 ARM64 com Docker e Tailscale, e os quatro serviços ativos"
+         alt="Diagrama em quatro camadas mostrando hardware do Galaxy M51, kernel customizado sobre LineageOS, Debian 12 ARM64 com Docker e Tailscale, e os serviços ativos na rede privada"
          width="1280"
          height="720"
          class="img-fluid rounded shadow-sm">
@@ -61,19 +61,72 @@ Mesmo assim, rodar Linux ao lado do Android impõe duas limitações claras que 
 
 ---
 
-## Quatro serviços 24/7 com zero portas na internet
+## Os serviços base na rede privada
 
 Nenhum serviço do M51 fica exposto à internet pública nem altera o roteador da casa. Todo acesso passa por uma malha privada [**Tailscale**](https://tailscale.com/) ([WireGuard](https://www.wireguard.com/)):
 
-1. **`ai-memory` (Docker):** servidor central de memória para meus agentes de IA, exposto apenas dentro da rede privada via `tailscale serve`. Roda busca completa (`fts`, `entity`, `vector`, `graph`, `observation`) com embeddings locais `all-MiniLM-L6-v2`. Um cron faz backup automático em três slots rotativos (meio-dia, meia-noite e semanal) para uma release privada no GitHub, validando o arquivo `.tar.gz` antes do envio.
+1. **`ai-memory` (Docker):** servidor central de memória para meus agentes de IA, acessível apenas dentro da rede privada. Roda busca completa (`fts`, `entity`, `vector`, `graph`, `observation`) com embeddings locais `all-MiniLM-L6-v2` e faz backup automático em três slots rotativos (meio-dia, meia-noite e semanal) para uma release privada no GitHub.
 2. **[AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) (Docker):** servidor DNS privado com DNS-over-HTTPS paralelo (Cloudflare + Quad9) e listas de bloqueio, escutando apenas na interface da Tailscale. Um DNS público de fallback garante que meus dispositivos continuem navegando se o celular reiniciar.
 3. **Cron diário do Tech Skills Brasil:** um clone enxuto (*sparse-clone* de cerca de 73 MB) com ambiente virtual Python mínimo executa a rotina diária de sincronização de dados de vagas e envia alerta no Discord apenas em caso de erro.
-4. **[Samba](https://www.samba.org/) (SMB3) e [OpenSSH](https://www.openssh.com/):** acesso SSH somente por chave pública (senha desabilitada) e disco de rede SMB3 restrito à sub-rede da Tailscale, permitindo montar os arquivos diretamente no PC Windows.
+4. **[Samba](https://www.samba.org/) (SMB3) e [OpenSSH](https://www.openssh.com/):** acesso SSH somente por chave pública (senha desabilitada) e disco de rede SMB3 restrito à malha da Tailscale, permitindo montar os arquivos diretamente no PC Windows sem abrir porta na rede Wi-Fi local.
+
+---
+
+## De servidor mínimo a homelab completo
+
+Depois de quase duas semanas ligado direto, percebi que o M51 trabalhava com muita folga: sobravam mais de 3 GB de RAM e o processador ficava quase ocioso. Aproveitei essa margem para organizar o uso diário do servidor sem depender de terminal o tempo todo.
+
+### Painel central com Homepage
+
+Em vez de decorar portas diferentes para cada serviço, subi o [**Homepage**](https://gethomepage.dev/) como página inicial do homelab. Em uma única tela, ele reúne:
+
+- Uso ao vivo de CPU, memória, disco e tempo ligado do M51, junto com clima e barra de busca.
+- Status de cada container e métricas em tempo real de DNS, monitoramento do aparelho e disponibilidade.
+- Meus sites publicados, cotações rápidas e atalhos para os repositórios e painéis que uso no dia a dia.
+
+<figure class="text-center my-4">
+    <figcaption class="mb-2 text-muted small fw-bold">
+        Painel Homepage centralizando serviços do M51, métricas ao vivo, sites publicados e atalhos
+    </figcaption>
+    <img src="2026/12/17/servidor-debian-galaxy-m51/assets/m51-homepage.webp"
+         alt="Dashboard escuro do Homepage exibindo recursos do Galaxy M51 no topo, cards com métricas ao vivo de AdGuard Home, Beszel e Uptime Kuma, utilitários dev, status dos sites diasgarcia.com, câmbio e links de repositórios"
+         width="1903"
+         height="951"
+         class="img-fluid rounded shadow-sm">
+</figure>
+
+### Monitoramento e temperatura com Beszel
+
+Para acompanhar a saúde real do celular sem pesar na memória, instalei o [**Beszel**](https://beszel.dev/). Ele coleta histórico de CPU, memória, disco, carga e sensores de temperatura do aparelho, além de disparar avisos no Discord se algo passar do limite.
+
+Mesmo em tardes acima de 35 °C, o M51 fica estável entre 30 °C e 35 °C, com uso médio de CPU perto de 2% a 4% e mais de 3 GB de memória livres.
+
+<figure class="text-center my-4">
+    <figcaption class="mb-2 text-muted small fw-bold">
+        Histórico de 12 horas no Beszel mostrando CPU baixa, memória estável e temperatura controlada
+    </figcaption>
+    <img src="2026/12/17/servidor-debian-galaxy-m51/assets/m51-beszel.webp"
+         alt="Painel do Beszel exibindo gráficos de 12 horas do Galaxy M51 com uso de CPU entre 2% e 4%, uso de memória constante perto de 2,1 GiB de 5,4 GiB, carga média abaixo de 0,6 e temperatura entre 30 °C e 35 °C"
+         width="1903"
+         height="951"
+         class="img-fluid rounded shadow-sm">
+</figure>
+
+### Outros utilitários no mesmo celular
+
+Além do painel e do monitoramento, quatro serviços leves fecharam o pacote:
+
+- [**Uptime Kuma**](https://github.com/louislam/uptime-kuma): vigia meus sites públicos e os serviços internos do M51 e manda aviso no Discord se qualquer um sair do ar.
+- [**Dockge**](https://github.com/louislam/dockge): mostra o status das stacks Docker, exibe logs ao vivo e permite reiniciar ou atualizar containers pelo navegador.
+- [**IT-Tools**](https://github.com/CorentinTh/it-tools): caixa de utilitários dev offline (JWT, Base64, hashes, cron, JSON) sem precisar colar dados em sites aleatórios.
+- [**FileBrowser**](https://filebrowser.org/): acesso web simples aos arquivos do servidor, prático para subir ou baixar algo direto do celular.
+
+Para manter a manutenção simples e segura, criei regras de acesso na Tailscale separando dispositivos pessoais de máquinas com permissão restrita, configurei uma checagem semanal no cron que avisa no Discord quando existem atualizações de segurança do Debian e versionei todas as configurações limpas (sem senhas ou credenciais) em um repositório privado para facilitar qualquer reinstalação futura.
 
 ---
 
 ## O que aprendi com o servidor no celular
 
-- **Hardware antigo ainda tem muita margem:** com todos os quatro serviços ativos, o M51 trabalha com folga de CPU, RAM e armazenamento consumindo poucos watts.
+- **Hardware antigo ainda tem muita margem:** mesmo com nove containers rodando juntos, painel central e monitoramento 24/7, o M51 continua frio, silencioso e com mais de metade da memória livre consumindo poucos watts.
 - **Kernel e namespaces explicam como containers funcionam:** depurar `__range_close()`, `pivot_root` e cgroups do Android ensina mais sobre Linux do que qualquer tutorial teórico de Docker.
-- **Isolar na Tailscale simplifica segurança:** sem portas abertas no roteador, sem IP fixo e sem expor painéis administrativos à internet, a manutenção diária vira apenas um comando SSH.
+- **Isolar na Tailscale simplifica segurança:** sem portas abertas no roteador, sem IP fixo e sem expor painéis administrativos à internet, tudo fica acessível só para os dispositivos autorizados.
