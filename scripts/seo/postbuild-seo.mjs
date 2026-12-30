@@ -243,8 +243,11 @@ function renderAboutNoscript(lang) {
       <ul>
         <li><a href="https://github.com/diasgarcia">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/diasgarcia/">LinkedIn</a></li>
+        <li><a href="https://x.com/odiasgarcia">X</a></li>
         <li><a href="https://huggingface.co/diasgarcia">Hugging Face</a></li>
         <li><a href="https://www.kaggle.com/rafaeldiasgarcia">Kaggle</a></li>
+        <li><a href="https://orcid.org/0009-0002-1248-0585">ORCID</a></li>
+        <li><a href="https://busca-cv-lattes.cnpq.br/curriculo/4518266904151848">Lattes</a></li>
       </ul>
     </section>`;
   }
@@ -271,8 +274,11 @@ function renderAboutNoscript(lang) {
       <ul>
         <li><a href="https://github.com/diasgarcia">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/diasgarcia/">LinkedIn</a></li>
+        <li><a href="https://x.com/odiasgarcia">X</a></li>
         <li><a href="https://huggingface.co/diasgarcia">Hugging Face</a></li>
         <li><a href="https://www.kaggle.com/rafaeldiasgarcia">Kaggle</a></li>
+        <li><a href="https://orcid.org/0009-0002-1248-0585">ORCID</a></li>
+        <li><a href="https://busca-cv-lattes.cnpq.br/curriculo/4518266904151848">Lattes</a></li>
       </ul>
     </section>`;
 }
@@ -326,8 +332,11 @@ function buildPersonEntity(description) {
     sameAs: [
       'https://github.com/diasgarcia',
       'https://www.linkedin.com/in/diasgarcia/',
+      'https://x.com/odiasgarcia',
       'https://huggingface.co/diasgarcia',
       'https://www.kaggle.com/rafaeldiasgarcia',
+      'https://orcid.org/0009-0002-1248-0585',
+      'https://busca-cv-lattes.cnpq.br/curriculo/4518266904151848',
     ],
   };
 }

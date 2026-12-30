@@ -1,11 +1,12 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
+import { LocaleStore } from '../../core/services/locale/locale-store';
 import { LOCAL_STORAGE_TOKEN } from '../../core/tokens/browser.tokens';
 import { PageFooter } from './page-footer';
 
 describe('PageFooter', () => {
-  it('deve exibir copyright 2025–2027 e link do código-fonte', () => {
+  it('deve exibir copyright 2025–2027, RSS no idioma ativo e link do código-fonte', () => {
     TestBed.configureTestingModule({
       imports: [PageFooter],
       providers: [
@@ -13,13 +14,24 @@ describe('PageFooter', () => {
         { provide: LOCAL_STORAGE_TOKEN, useValue: null },
       ],
     });
+    const localeStore = TestBed.inject(LocaleStore);
     const fixture = TestBed.createComponent(PageFooter);
     fixture.detectChanges();
 
     const text = fixture.nativeElement.textContent as string;
-    const link = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
+    const rssLink = fixture.nativeElement.querySelector(
+      '[data-testid="page-footer-rss"]'
+    ) as HTMLAnchorElement;
+    const sourceLink = fixture.nativeElement.querySelector(
+      '[data-testid="page-footer-source"]'
+    ) as HTMLAnchorElement;
 
     expect(text).toContain('2025–2027 Rafael Dias Garcia');
-    expect(link.getAttribute('href')).toBe('https://github.com/diasgarcia/diasgarcia.github.io');
+    expect(rssLink.getAttribute('href')).toBe('/rss.xml');
+    expect(sourceLink.getAttribute('href')).toBe('https://github.com/diasgarcia/diasgarcia.github.io');
+
+    localeStore.setLocale('pt-BR');
+    fixture.detectChanges();
+    expect(rssLink.getAttribute('href')).toBe('/pt/rss.xml');
   });
 });

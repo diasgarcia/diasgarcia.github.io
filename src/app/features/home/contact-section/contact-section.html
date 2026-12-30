@@ -8,7 +8,7 @@
       <a
         class="contact-icon"
         [attr.data-testid]="'contact-social-' + link.id"
-        [href]="link.id === 'rss' && localeStore.locale() === 'pt-BR' ? '/pt/rss.xml' : link.url"
+        [href]="link.url"
         [attr.aria-label]="link.label"
         [attr.title]="link.label"
         [attr.target]="link.external ? '_blank' : null"

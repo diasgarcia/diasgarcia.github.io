@@ -41,7 +41,17 @@ describe('ContactSection', () => {
     const githubLink = fixture.nativeElement.querySelector(
       'a[href="https://github.com/diasgarcia"]'
     );
+    const xLink = fixture.nativeElement.querySelector('a[href="https://x.com/odiasgarcia"]');
+    const orcidLink = fixture.nativeElement.querySelector(
+      'a[href="https://orcid.org/0009-0002-1248-0585"]'
+    );
+    const lattesLink = fixture.nativeElement.querySelector(
+      'a[href="https://busca-cv-lattes.cnpq.br/curriculo/4518266904151848"]'
+    );
     expect(githubLink?.getAttribute('rel')).toContain('me');
+    expect(xLink?.getAttribute('rel')).toContain('me');
+    expect(orcidLink?.getAttribute('rel')).toContain('me');
+    expect(lattesLink?.getAttribute('rel')).toContain('me');
     expect(fetchMock).toHaveBeenCalledWith(
       'https://formspree.io/f/xrbqbvyy',
       expect.objectContaining({ method: 'POST' })

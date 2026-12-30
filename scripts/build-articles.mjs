@@ -402,8 +402,11 @@ ${articleLines}
 
 - GitHub: https://github.com/diasgarcia
 - LinkedIn: https://www.linkedin.com/in/diasgarcia/
+- X: https://x.com/odiasgarcia
 - Hugging Face: https://huggingface.co/diasgarcia
 - Kaggle: https://www.kaggle.com/rafaeldiasgarcia
+- ORCID: https://orcid.org/0009-0002-1248-0585
+- Lattes: https://busca-cv-lattes.cnpq.br/curriculo/4518266904151848
 `;
 
   await writeFile(llmsTxtPath, llms, 'utf8');
