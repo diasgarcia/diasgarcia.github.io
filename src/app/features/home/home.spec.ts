@@ -6,7 +6,7 @@ import { FETCH_TOKEN, LOCAL_STORAGE_TOKEN } from '../../core/tokens/browser.toke
 import { Home } from './home';
 
 describe('Home', () => {
-  it('deve exibir bio com links sutis, projetos, copyright 2027 e alternar bio completa', async () => {
+  it('deve exibir bio com links sutis, projetos, copyright dinâmico e alternar bio completa', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('[]', { status: 200 }));
     TestBed.configureTestingModule({
       imports: [Home],
@@ -40,7 +40,7 @@ describe('Home', () => {
     expect(text).toContain('Beremiz');
     expect(text).not.toContain('Partituras MCP');
     expect(text).toContain('Galaxy M51');
-    expect(text).toContain('2025–2027');
+    expect(text).toContain(`2025–${new Date().getFullYear()}`);
     expect(subtleLinks.map((a) => a.textContent?.trim())).toEqual([
       'UNIFIO',
       'CWI Software',
