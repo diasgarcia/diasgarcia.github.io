@@ -401,4 +401,66 @@ describe('ArticleDetailPage', () => {
     expect(fixture.nativeElement.querySelector('[data-testid="article-lightbox"]')).toBeNull();
     expect(document.body.style.overflow).toBe('');
   });
+
+  it('deve aplicar ogImage do artigo nas meta tags sociais e JSON-LD', async () => {
+    const posts = [
+      {
+        id: 'post-og',
+        title: 'Post OG',
+        date: '2026-12-30',
+        excerpt: 'Resumo OG',
+        file: '2026/12/30/post-og/index.md',
+        readingMinutes: 2,
+        ogImage: '/images/og/post-og-pt.png',
+        translations: {
+          'pt-BR': {
+            title: 'Post OG',
+            excerpt: 'Resumo OG',
+            file: '2026/12/30/post-og/index.md',
+            readingMinutes: 2,
+            ogImage: '/images/og/post-og-pt.png',
+          },
+          en: {
+            title: 'OG Post',
+            excerpt: 'OG Summary',
+            file: '2026/12/30/post-og/index.en.md',
+            readingMinutes: 2,
+            ogImage: '/images/og/post-og-en.png',
+          },
+        },
+      },
+    ];
+    const fetchMock = vi.fn().mockImplementation((url: string) => {
+      if (url === '/artigos/posts.json') {
+        return Promise.resolve(new Response(JSON.stringify(posts), { status: 200 }));
+      }
+      return Promise.resolve(new Response('# Post OG\n\nConteúdo.', { status: 200 }));
+    });
+
+    TestBed.configureTestingModule({
+      imports: [ArticleDetailPage],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([]),
+        { provide: FETCH_TOKEN, useValue: fetchMock },
+        { provide: LOCAL_STORAGE_TOKEN, useValue: null },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(ArticleDetailPage);
+    fixture.componentRef.setInput('slug', 'post-og');
+    fixture.detectChanges();
+
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      const ogImg = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
+      if (ogImg !== 'https://diasgarcia.com/images/og/post-og-en.png') {
+        throw new Error('waiting og:image');
+      }
+    });
+
+    expect(document.querySelector('meta[name="twitter:image"]')?.getAttribute('content')).toBe(
+      'https://diasgarcia.com/images/og/post-og-en.png'
+    );
+  });
 });

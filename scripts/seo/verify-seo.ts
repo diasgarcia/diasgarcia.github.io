@@ -1,19 +1,51 @@
 import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+interface ArticleVariant {
+  title: string;
+  excerpt: string;
+  file: string;
+  readingMinutes: number;
+  ogImage?: string;
+}
+
+interface ArticlePost {
+  id: string;
+  ogImage?: string;
+  translations?: {
+    'pt-BR': ArticleVariant;
+    en?: ArticleVariant;
+  };
+}
+
+interface PageCheckSpec {
+  file: string;
+  lang: 'en' | 'pt-BR';
+  canonical: string;
+  expectedImage?: string;
+  alternates?: Record<string, string>;
+  checkUnique?: boolean;
+  isArticle?: boolean;
+}
+
+interface SeenBucket {
+  titles: Set<string>;
+  descriptions: Set<string>;
+}
+
 const rootDir = process.cwd();
 const distDir = path.join(rootDir, 'dist', 'portfolio', 'browser');
 const SITE_URL = 'https://diasgarcia.com';
 
-const errors = [];
+const errors: string[] = [];
 
-function assert(condition, message) {
+function assert(condition: boolean, message: string): void {
   if (!condition) {
     errors.push(message);
   }
 }
 
-async function fileExists(filePath) {
+async function fileExists(filePath: string): Promise<boolean> {
   try {
     await access(filePath);
     return true;
@@ -22,19 +54,19 @@ async function fileExists(filePath) {
   }
 }
 
-function extractMatch(html, pattern) {
+function extractMatch(html: string, pattern: RegExp): string | null {
   const match = html.match(pattern);
   return match ? match[1].trim() : null;
 }
 
-function extractAlternates(html) {
+function extractAlternates(html: string): Map<string, string> {
   const matches = [
     ...html.matchAll(/<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"\s*>/g),
   ];
   return new Map(matches.map((m) => [m[1], m[2]]));
 }
 
-async function checkStaticFiles() {
+async function checkStaticFiles(): Promise<void> {
   const requiredFiles = [
     'index.html',
     '404.html',
@@ -60,7 +92,7 @@ async function checkStaticFiles() {
 
   const manifestRaw = await readFile(path.join(distDir, 'manifest.webmanifest'), 'utf8');
   try {
-    const manifest = JSON.parse(manifestRaw);
+    const manifest = JSON.parse(manifestRaw) as { name?: string; start_url?: string };
     assert(Boolean(manifest.name && manifest.start_url), 'manifest.webmanifest incompleto');
   } catch {
     errors.push('manifest.webmanifest não é JSON válido');
@@ -78,7 +110,7 @@ async function checkStaticFiles() {
   }
 }
 
-async function checkHtmlPage(spec, seenByLang) {
+async function checkHtmlPage(spec: PageCheckSpec, seenByLang: Map<string, SeenBucket>): Promise<void> {
   const filePath = path.join(distDir, spec.file);
   if (!(await fileExists(filePath))) {
     errors.push(`HTML ausente: ${spec.file}`);
@@ -109,8 +141,37 @@ async function checkHtmlPage(spec, seenByLang) {
     canonical === spec.canonical,
     `${spec.file}: canonical esperado "${spec.canonical}", encontrado "${canonical}"`
   );
-  assert(ogImage === `${SITE_URL}/images/og-card.png`, `${spec.file}: og:image inválido`);
-  assert(twitterImage === `${SITE_URL}/images/og-card.png`, `${spec.file}: twitter:image inválido`);
+
+  const expectedImage = spec.expectedImage ?? `${SITE_URL}/images/og-card.png`;
+  assert(
+    ogImage === expectedImage,
+    `${spec.file}: og:image esperado "${expectedImage}", encontrado "${ogImage}"`
+  );
+  assert(
+    twitterImage === expectedImage,
+    `${spec.file}: twitter:image esperado "${expectedImage}", encontrado "${twitterImage}"`
+  );
+  if (expectedImage.startsWith(`${SITE_URL}/`)) {
+    const imgRel = expectedImage.slice(`${SITE_URL}/`.length);
+    const imgAbs = path.join(distDir, ...imgRel.split('/'));
+    if (await fileExists(imgAbs)) {
+      const buf = await readFile(imgAbs);
+      const isPng =
+        buf.length >= 24 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+      assert(isPng, `${spec.file}: imagem OG "${imgRel}" não é PNG válido`);
+      if (isPng) {
+        const width = buf.readUInt32BE(16);
+        const height = buf.readUInt32BE(20);
+        assert(
+          width === 1200 && height === 630,
+          `${spec.file}: imagem OG "${imgRel}" deve ser 1200x630, encontrada ${width}x${height}`
+        );
+      }
+    } else {
+      errors.push(`${spec.file}: arquivo de imagem OG ausente no build: ${imgRel}`);
+    }
+  }
+
   assert(
     rssHref === expectedRss,
     `${spec.file}: RSS esperado "${expectedRss}", encontrado "${rssHref}"`
@@ -141,7 +202,10 @@ async function checkHtmlPage(spec, seenByLang) {
   }
   if (jsonLdRaw) {
     try {
-      const parsed = JSON.parse(jsonLdRaw);
+      const parsed = JSON.parse(jsonLdRaw) as {
+        '@type'?: string;
+        mainEntity?: { '@type'?: string; name?: string };
+      };
       const serialized = JSON.stringify(parsed);
       assert(
         !serialized.includes('"alumniOf":{"@type":"CollegeOrUniversity","name":"UNIFIO'),
@@ -158,7 +222,7 @@ async function checkHtmlPage(spec, seenByLang) {
     }
   }
 
-  if (spec.checkUnique) {
+  if (spec.checkUnique && title && description) {
     const bucket = seenByLang.get(spec.lang) ?? { titles: new Set(), descriptions: new Set() };
     assert(!bucket.titles.has(title), `${spec.file}: título duplicado em ${spec.lang} ("${title}")`);
     assert(
@@ -171,11 +235,11 @@ async function checkHtmlPage(spec, seenByLang) {
   }
 }
 
-async function main() {
+async function main(): Promise<void> {
   await checkStaticFiles();
 
   const postsRaw = await readFile(path.join(distDir, 'artigos', 'posts.json'), 'utf8');
-  const posts = JSON.parse(postsRaw);
+  const posts = JSON.parse(postsRaw) as ArticlePost[];
 
   const pairs = [
     {
@@ -196,7 +260,7 @@ async function main() {
     },
   ];
 
-  const seenByLang = new Map();
+  const seenByLang = new Map<string, SeenBucket>();
 
   for (const pair of pairs) {
     const alternates = {
@@ -226,11 +290,18 @@ async function main() {
         }
       : undefined;
 
+    const ptVariant = post.translations?.['pt-BR'] ?? post;
+    const enVariant = post.translations?.en;
+    const ptExpectedImage = ptVariant.ogImage
+      ? `${SITE_URL}${ptVariant.ogImage}`
+      : `${SITE_URL}/images/og-card.png`;
+
     await checkHtmlPage(
       {
         file: path.join('pt', 'artigos', post.id, 'index.html'),
         lang: 'pt-BR',
         canonical: `${SITE_URL}/pt/artigos/${slug}/`,
+        expectedImage: ptExpectedImage,
         alternates,
         checkUnique: true,
         isArticle: true,
@@ -243,12 +314,16 @@ async function main() {
       `Redirect legado ausente: artigos/${post.id}/index.html`
     );
 
-    if (hasEn) {
+    if (hasEn && enVariant) {
+      const enExpectedImage = enVariant.ogImage
+        ? `${SITE_URL}${enVariant.ogImage}`
+        : `${SITE_URL}/images/og-card.png`;
       await checkHtmlPage(
         {
           file: path.join('articles', post.id, 'index.html'),
           lang: 'en',
           canonical: `${SITE_URL}/articles/${slug}/`,
+          expectedImage: enExpectedImage,
           alternates,
           checkUnique: true,
           isArticle: true,
@@ -272,7 +347,7 @@ async function main() {
   );
 }
 
-main().catch((error) => {
+main().catch((error: unknown) => {
   console.error(error);
   process.exitCode = 1;
 });

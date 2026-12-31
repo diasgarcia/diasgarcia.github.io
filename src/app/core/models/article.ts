@@ -5,6 +5,7 @@ export interface ArticleVariant {
   excerpt: string;
   file: string;
   readingMinutes: number;
+  ogImage?: string;
 }
 
 export interface ArticleSummary {
@@ -14,6 +15,7 @@ export interface ArticleSummary {
   excerpt: string;
   file: string;
   readingMinutes: number;
+  ogImage?: string;
   translations?: Partial<Record<Locale, ArticleVariant>>;
 }
 
@@ -24,6 +26,7 @@ export interface ArticleDetail {
   excerpt: string;
   file: string;
   readingMinutes: number;
+  ogImage?: string;
   resolvedLocale: Locale;
   hasEnglish: boolean;
   html: string;

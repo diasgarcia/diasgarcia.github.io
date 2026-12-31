@@ -112,12 +112,17 @@ export class ArticleDetailPage {
           ]
         : [];
 
+      const imageUrl = current.ogImage
+        ? `${SITE_URL}${current.ogImage}`
+        : `${SITE_URL}/images/og-card.png`;
+
       this.seo.update({
         title: `${current.title} — Rafael Dias Garcia`,
         description: current.excerpt,
         path: canonicalPath,
         type: 'article',
         locale: current.resolvedLocale,
+        image: imageUrl,
         publishedTime: current.date,
         alternates,
         structuredData: {
@@ -127,6 +132,7 @@ export class ArticleDetailPage {
           description: current.excerpt,
           datePublished: current.date,
           url: `${SITE_URL}${canonicalPath}`,
+          image: imageUrl,
           inLanguage: current.resolvedLocale,
           author: {
             '@type': 'Person',

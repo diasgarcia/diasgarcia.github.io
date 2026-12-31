@@ -7,7 +7,7 @@ const distDir = path.resolve(process.cwd(), 'dist', 'portfolio', 'browser');
 const host = '127.0.0.1';
 const port = Number(process.env['E2E_PORT'] || 4173);
 
-const mimeTypes = {
+const mimeTypes: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -22,7 +22,7 @@ const mimeTypes = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
-async function resolveFile(urlPath) {
+async function resolveFile(urlPath: string): Promise<{ filePath: string; status: number }> {
   const decoded = decodeURIComponent(urlPath.split('?')[0] || '/');
   const relative = decoded.replace(/^\/+/, '');
   const candidate = path.resolve(distDir, relative);

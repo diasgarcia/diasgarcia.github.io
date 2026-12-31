@@ -1,8 +1,67 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { marked } from 'marked';
+import {
+  extractArticleOgSource,
+  generateArticleOgPng,
+  type FrontmatterData,
+} from './article-og.ts';
+
+type LangCode = 'en' | 'pt-BR';
+
+interface AlternateLink {
+  hreflang: string;
+  href: string;
+}
+
+interface ArticleVariant {
+  title: string;
+  excerpt: string;
+  file: string;
+  readingMinutes: number;
+  ogImage?: string;
+}
+
+interface ArticlePost {
+  id: string;
+  title: string;
+  date: string;
+  excerpt: string;
+  file: string;
+  readingMinutes: number;
+  ogImage?: string;
+  translations?: {
+    'pt-BR': ArticleVariant;
+    en?: ArticleVariant;
+  };
+}
+
+interface StampMeta {
+  lang?: LangCode;
+  title: string;
+  description: string;
+  url: string;
+  type: 'website' | 'article';
+  image?: string;
+  imageAlt?: string;
+  alternates?: AlternateLink[];
+  structuredData?: Record<string, unknown>;
+  noscriptHtml?: string;
+}
+
+interface StaticPageSpec {
+  dir: string[];
+  lang: LangCode;
+  title: string;
+  description: string;
+  url: string;
+  alternates: AlternateLink[];
+  structuredData: Record<string, unknown>;
+  noscriptHtml: string;
+}
 
 const rootDir = process.cwd();
+const sourceArticlesDir = path.join(rootDir, 'content', 'artigos');
 const distDir = path.join(rootDir, 'dist', 'portfolio', 'browser');
 const indexHtmlPath = path.join(distDir, 'index.html');
 const postsJsonPath = path.join(distDir, 'artigos', 'posts.json');
@@ -10,7 +69,7 @@ const postsJsonPath = path.join(distDir, 'artigos', 'posts.json');
 const SITE_URL = 'https://diasgarcia.com';
 const SOCIAL_IMAGE = `${SITE_URL}/images/og-card.png`;
 
-function escapeHtml(value) {
+function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -18,21 +77,36 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
-function replaceTag(html, pattern, replacement) {
+function replaceTag(html: string, pattern: RegExp, replacement: string): string {
   return html.replace(pattern, replacement);
 }
 
-function stripFrontmatter(raw) {
+function parseFrontmatterData(raw: string): { data: FrontmatterData; body: string } {
+  const normalized = raw.replace(/^\uFEFF/, '');
+  const match = normalized.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (!match) return { data: {}, body: normalized };
+  const data: FrontmatterData = {};
+  for (const line of match[1].split(/\r?\n/)) {
+    const idx = line.indexOf(':');
+    if (idx === -1) continue;
+    const key = line.slice(0, idx).trim();
+    const value = line.slice(idx + 1).trim();
+    if (key) data[key] = value.replace(/^['"]|['"]$/g, '');
+  }
+  return { data, body: normalized.slice(match[0].length) };
+}
+
+function stripFrontmatter(raw: string): string {
   const normalized = raw.replace(/^\uFEFF/, '');
   const match = normalized.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
   return match ? normalized.slice(match[0].length) : normalized;
 }
 
-function stripLeadingH1(markdown) {
+function stripLeadingH1(markdown: string): string {
   return markdown.replace(/^\s*#\s+.+(?:\r?\n){1,2}/, '');
 }
 
-function resolveArticleAssetUrl(url, articleFile) {
+function resolveArticleAssetUrl(url: string, articleFile: string): string {
   if (!url) return url;
   if (/^(https?:|mailto:|tel:|#|\/|data:)/i.test(url)) {
     return url;
@@ -48,13 +122,16 @@ function resolveArticleAssetUrl(url, articleFile) {
   return `/artigos/${baseDir}${normalized}`;
 }
 
-function rewriteAssetUrlsInHtml(html, articleFile) {
-  return html.replace(/(<(?:img|source)\b[^>]*?\bsrc=["'])([^"']+)(["'])/gi, (_m, p, src, s) => {
-    return `${p}${resolveArticleAssetUrl(src, articleFile)}${s}`;
-  });
+function rewriteAssetUrlsInHtml(html: string, articleFile: string): string {
+  return html.replace(
+    /(<(?:img|source)\b[^>]*?\bsrc=["'])([^"']+)(["'])/gi,
+    (_m: string, p: string, src: string, s: string) => {
+      return `${p}${resolveArticleAssetUrl(src, articleFile)}${s}`;
+    }
+  );
 }
 
-function renderNav(lang, alternatePath) {
+function renderNav(lang: LangCode, alternatePath: string | null): string {
   const isEn = lang === 'en';
   const links = isEn
     ? [
@@ -77,13 +154,14 @@ function renderNav(lang, alternatePath) {
     .join('')}</ul></nav>`;
 }
 
-function renderHomeNoscript(lang, posts) {
+function renderHomeNoscript(lang: LangCode, posts: ArticlePost[]): string {
   const isEn = lang === 'en';
   const recentPosts = posts.slice(0, 6);
   const postItems = recentPosts
     .map((post) => {
       const slug = encodeURIComponent(post.id);
-      const variant = isEn ? (post.translations?.en ?? post.translations['pt-BR']) : post.translations['pt-BR'];
+      const pt = post.translations?.['pt-BR'] ?? post;
+      const variant = isEn ? (post.translations?.en ?? pt) : pt;
       const href = isEn && post.translations?.en ? `/articles/${slug}/` : `/pt/artigos/${slug}/`;
       return `<li><a href="${href}">${escapeHtml(variant.title)}</a> (<time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time>) — ${escapeHtml(variant.excerpt)}</li>`;
     })
@@ -134,7 +212,7 @@ function renderHomeNoscript(lang, posts) {
     </section>`;
 }
 
-function renderProjectsNoscript(lang) {
+function renderProjectsNoscript(lang: LangCode): string {
   if (lang === 'en') {
     return `${renderNav('en', '/pt/projetos/')}
     <h1>Projects — Rafael Dias Garcia</h1>
@@ -196,12 +274,13 @@ function renderProjectsNoscript(lang) {
     </section>`;
 }
 
-function renderArticlesListNoscript(lang, posts) {
+function renderArticlesListNoscript(lang: LangCode, posts: ArticlePost[]): string {
   const isEn = lang === 'en';
   const items = posts
     .map((post) => {
       const slug = encodeURIComponent(post.id);
-      const variant = isEn ? (post.translations?.en ?? post.translations['pt-BR']) : post.translations['pt-BR'];
+      const pt = post.translations?.['pt-BR'] ?? post;
+      const variant = isEn ? (post.translations?.en ?? pt) : pt;
       const href = isEn && post.translations?.en ? `/articles/${slug}/` : `/pt/artigos/${slug}/`;
       return `<li><article><h2><a href="${href}">${escapeHtml(variant.title)}</a></h2><p><time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time> · ${variant.readingMinutes} min</p><p>${escapeHtml(variant.excerpt)}</p></article></li>`;
     })
@@ -219,7 +298,7 @@ function renderArticlesListNoscript(lang, posts) {
     </ol>`;
 }
 
-function renderAboutNoscript(lang) {
+function renderAboutNoscript(lang: LangCode): string {
   if (lang === 'en') {
     return `${renderNav('en', '/pt/trajetoria/')}
     <h1>Background — Rafael Dias Garcia</h1>
@@ -283,7 +362,12 @@ function renderAboutNoscript(lang) {
     </section>`;
 }
 
-async function renderArticleNoscript(lang, post, variant, alternatePath) {
+async function renderArticleNoscript(
+  lang: LangCode,
+  post: ArticlePost,
+  variant: ArticleVariant,
+  alternatePath: string | null
+): Promise<string> {
   const mdPath = path.join(distDir, 'artigos', ...variant.file.split('/'));
   const rawMd = await readFile(mdPath, 'utf8');
   const cleanMd = stripLeadingH1(stripFrontmatter(rawMd));
@@ -300,7 +384,7 @@ async function renderArticleNoscript(lang, post, variant, alternatePath) {
     </article>`;
 }
 
-function renderAlternates(alternates) {
+function renderAlternates(alternates: AlternateLink[]): string {
   return alternates
     .map(
       (alt) =>
@@ -309,7 +393,7 @@ function renderAlternates(alternates) {
     .join('\n');
 }
 
-function buildPersonEntity(description) {
+function buildPersonEntity(description?: string): Record<string, unknown> {
   return {
     '@type': 'Person',
     '@id': `${SITE_URL}/#person`,
@@ -341,7 +425,7 @@ function buildPersonEntity(description) {
   };
 }
 
-function buildPersonAndWebsiteGraph() {
+function buildPersonAndWebsiteGraph(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -358,7 +442,7 @@ function buildPersonAndWebsiteGraph() {
   };
 }
 
-function stampHtml(baseHtml, meta) {
+function stampHtml(baseHtml: string, meta: StampMeta): string {
   let html = baseHtml;
   const safeTitle = escapeHtml(meta.title);
   const safeDesc = escapeHtml(meta.description);
@@ -437,6 +521,13 @@ function stampHtml(baseHtml, meta) {
     /<meta\s+property="og:image"\s+content="[\s\S]*?"\s*>/,
     `<meta property="og:image" content="${safeImage}">`
   );
+  if (meta.imageAlt) {
+    html = replaceTag(
+      html,
+      /<meta\s+property="og:image:alt"\s+content="[\s\S]*?"\s*>/,
+      `<meta property="og:image:alt" content="${escapeHtml(meta.imageAlt)}">`
+    );
+  }
   html = replaceTag(
     html,
     /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*>/,
@@ -472,7 +563,7 @@ function stampHtml(baseHtml, meta) {
   return html;
 }
 
-async function writeLegacyPostRedirect() {
+async function writeLegacyPostRedirect(): Promise<void> {
   const redirectHtml = `<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -494,27 +585,27 @@ async function writeLegacyPostRedirect() {
   await writeFile(path.join(distDir, 'artigos', 'post.html'), redirectHtml, 'utf8');
 }
 
-async function main() {
+async function main(): Promise<void> {
   const baseHtml = await readFile(indexHtmlPath, 'utf8');
   const postsRaw = await readFile(postsJsonPath, 'utf8');
-  const posts = JSON.parse(postsRaw);
+  const posts = JSON.parse(postsRaw) as ArticlePost[];
 
-  const homeAlternates = [
+  const homeAlternates: AlternateLink[] = [
     { hreflang: 'en', href: `${SITE_URL}/` },
     { hreflang: 'pt-BR', href: `${SITE_URL}/pt/` },
     { hreflang: 'x-default', href: `${SITE_URL}/` },
   ];
-  const projectsAlternates = [
+  const projectsAlternates: AlternateLink[] = [
     { hreflang: 'en', href: `${SITE_URL}/projects/` },
     { hreflang: 'pt-BR', href: `${SITE_URL}/pt/projetos/` },
     { hreflang: 'x-default', href: `${SITE_URL}/projects/` },
   ];
-  const articlesAlternates = [
+  const articlesAlternates: AlternateLink[] = [
     { hreflang: 'en', href: `${SITE_URL}/articles/` },
     { hreflang: 'pt-BR', href: `${SITE_URL}/pt/artigos/` },
     { hreflang: 'x-default', href: `${SITE_URL}/articles/` },
   ];
-  const aboutAlternates = [
+  const aboutAlternates: AlternateLink[] = [
     { hreflang: 'en', href: `${SITE_URL}/about/` },
     { hreflang: 'pt-BR', href: `${SITE_URL}/pt/trajetoria/` },
     { hreflang: 'x-default', href: `${SITE_URL}/about/` },
@@ -535,7 +626,7 @@ async function main() {
   });
   await writeFile(indexHtmlPath, homeEnHtml, 'utf8');
 
-  const staticPages = [
+  const staticPages: StaticPageSpec[] = [
     {
       dir: ['pt'],
       lang: 'pt-BR',
@@ -680,11 +771,30 @@ async function main() {
     await writeFile(path.join(targetDir, 'index.html'), html, 'utf8');
   }
 
+  const generatedOgPaths = new Set<string>();
+
+  async function ensureVariantOgImage(variant: ArticleVariant | undefined): Promise<string> {
+    if (!variant?.ogImage) return SOCIAL_IMAGE;
+    const outRel = variant.ogImage.replace(/^\//, '');
+    const outAbs = path.join(distDir, ...outRel.split('/'));
+    if (!generatedOgPaths.has(outAbs)) {
+      const mdPath = path.join(sourceArticlesDir, ...variant.file.split('/'));
+      const raw = await readFile(mdPath, 'utf8');
+      const { data, body } = parseFrontmatterData(raw);
+      const sourceRel = await extractArticleOgSource(sourceArticlesDir, variant.file, data, body);
+      if (!sourceRel) return SOCIAL_IMAGE;
+      const sourceAbs = path.join(sourceArticlesDir, ...sourceRel.split('/'));
+      await generateArticleOgPng(sourceAbs, outAbs);
+      generatedOgPaths.add(outAbs);
+    }
+    return `${SITE_URL}${variant.ogImage}`;
+  }
+
   for (const post of posts) {
     const slug = encodeURIComponent(post.id);
     const ptVariant = post.translations?.['pt-BR'] ?? post;
     const enVariant = post.translations?.en;
-    const postAlternates = enVariant
+    const postAlternates: AlternateLink[] = enVariant
       ? [
           { hreflang: 'en', href: `${SITE_URL}/articles/${slug}/` },
           { hreflang: 'pt-BR', href: `${SITE_URL}/pt/artigos/${slug}/` },
@@ -693,6 +803,7 @@ async function main() {
       : [];
 
     const ptUrl = `${SITE_URL}/pt/artigos/${slug}/`;
+    const ptImage = await ensureVariantOgImage(ptVariant);
     const ptNoscript = await renderArticleNoscript(
       'pt-BR',
       post,
@@ -705,6 +816,8 @@ async function main() {
       description: ptVariant.excerpt,
       url: ptUrl,
       type: 'article',
+      image: ptImage,
+      imageAlt: ptVariant.title,
       alternates: postAlternates,
       structuredData: {
         '@context': 'https://schema.org',
@@ -713,6 +826,7 @@ async function main() {
         description: ptVariant.excerpt,
         datePublished: post.date,
         url: ptUrl,
+        image: ptImage,
         inLanguage: 'pt-BR',
         author: {
           '@type': 'Person',
@@ -747,6 +861,7 @@ async function main() {
 
     if (enVariant) {
       const enUrl = `${SITE_URL}/articles/${slug}/`;
+      const enImage = await ensureVariantOgImage(enVariant);
       const enNoscript = await renderArticleNoscript('en', post, enVariant, `/pt/artigos/${slug}/`);
       const enHtml = stampHtml(baseHtml, {
         lang: 'en',
@@ -754,6 +869,8 @@ async function main() {
         description: enVariant.excerpt,
         url: enUrl,
         type: 'article',
+        image: enImage,
+        imageAlt: enVariant.title,
         alternates: postAlternates,
         structuredData: {
           '@context': 'https://schema.org',
@@ -762,6 +879,7 @@ async function main() {
           description: enVariant.excerpt,
           datePublished: post.date,
           url: enUrl,
+          image: enImage,
           inLanguage: 'en',
           author: {
             '@type': 'Person',
@@ -782,11 +900,11 @@ async function main() {
   await writeLegacyPostRedirect();
 
   console.log(
-    `SEO estático bilíngue gerado: / (EN), /pt/ (PT-BR), abas internas, 404.html e ${posts.length} artigos com HTML semântico.`
+    `SEO estático bilíngue gerado: / (EN), /pt/ (PT-BR), abas internas, 404.html, ${posts.length} artigos com HTML semântico e ${generatedOgPaths.size} cards OG.`
   );
 }
 
-main().catch((error) => {
+main().catch((error: unknown) => {
   console.error(error);
   process.exitCode = 1;
 });

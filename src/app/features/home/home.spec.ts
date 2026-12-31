@@ -32,7 +32,7 @@ describe('Home', () => {
       fixture.nativeElement.querySelectorAll('a.bio-subtle-link')
     ) as HTMLAnchorElement[];
 
-    expect(text).toContain('@diasgarcia');
+    expect(text).toContain('diasgarcia.com');
     expect(text).toContain('OpenCode · CWI');
     expect(text).toContain('Logos');
     expect(text).toContain('Rocket');

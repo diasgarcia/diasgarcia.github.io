@@ -4,15 +4,16 @@
   "private": true,
   "scripts": {
     "ng": "ng",
-    "prepare:content": "node scripts/build-articles.mjs",
+    "prepare:content": "node scripts/build-articles.ts",
     "prestart": "npm run prepare:content",
     "start": "ng serve",
     "prebuild": "npm run prepare:content",
-    "build": "ng build --base-href / && node scripts/seo/postbuild-seo.mjs && node scripts/seo/verify-seo.mjs",
-    "verify:seo": "node scripts/seo/verify-seo.mjs",
+    "build": "ng build --base-href / && node scripts/seo/postbuild-seo.ts && node scripts/seo/verify-seo.ts",
+    "verify:seo": "node scripts/seo/verify-seo.ts",
     "pretest": "npm run prepare:content",
     "test": "ng test",
     "test:ci": "ng test --watch=false --coverage",
+    "typecheck:scripts": "tsc -p tsconfig.scripts.json",
     "typecheck:e2e": "tsc -p tsconfig.e2e.json",
     "test:e2e": "playwright test",
     "test:e2e:desktop": "playwright test --project=desktop",
@@ -38,6 +39,7 @@
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^26.0.0",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.0",
     "vitest": "^5.1.2"
   }

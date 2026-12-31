@@ -34,7 +34,7 @@ export class HomePage {
 
   async expectLoaded(): Promise<void> {
     await expect(this.root).toBeVisible();
-    await expect(this.title).toHaveText('@diasgarcia');
+    await expect(this.title).toHaveText('diasgarcia.com');
     await expect(this.footerCopyright).toContainText('2025–2027');
     await expect(this.footerSource).toBeVisible();
   }

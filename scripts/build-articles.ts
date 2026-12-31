@@ -1,5 +1,39 @@
 import { access, cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import {
+  extractArticleOgSource,
+  resolveArticleOgImages,
+  type FrontmatterData,
+} from './seo/article-og.ts';
+
+interface ArticleVariant {
+  title: string;
+  excerpt: string;
+  file: string;
+  readingMinutes: number;
+  ogImage?: string;
+}
+
+interface ArticleTranslations {
+  'pt-BR': ArticleVariant;
+  en?: ArticleVariant;
+}
+
+interface ArticlePost {
+  id: string;
+  title: string;
+  date: string;
+  excerpt: string;
+  file: string;
+  readingMinutes: number;
+  ogImage?: string;
+  translations: ArticleTranslations;
+}
+
+interface ParsedMarkdown {
+  data: FrontmatterData;
+  body: string;
+}
 
 const rootDir = process.cwd();
 const sourceArticlesDir = path.join(rootDir, 'content', 'artigos');
@@ -13,15 +47,15 @@ const llmsTxtPath = path.join(publicDir, 'llms.txt');
 
 const SITE_URL = 'https://diasgarcia.com';
 
-function toPosix(filePath) {
+function toPosix(filePath: string): string {
   return filePath.split(path.sep).join('/');
 }
 
-function stripBom(text) {
+function stripBom(text: string): string {
   return text.replace(/^\uFEFF/, '');
 }
 
-async function fileExists(filePath) {
+async function fileExists(filePath: string): Promise<boolean> {
   try {
     await access(filePath);
     return true;
@@ -30,7 +64,7 @@ async function fileExists(filePath) {
   }
 }
 
-function parseFrontmatter(rawContent) {
+function parseFrontmatter(rawContent: string): ParsedMarkdown {
   const normalized = stripBom(rawContent);
   const match = normalized.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
 
@@ -38,7 +72,7 @@ function parseFrontmatter(rawContent) {
     return { data: {}, body: normalized };
   }
 
-  const data = {};
+  const data: FrontmatterData = {};
   for (const line of match[1].split(/\r?\n/)) {
     const separatorIndex = line.indexOf(':');
     if (separatorIndex === -1) continue;
@@ -53,7 +87,7 @@ function parseFrontmatter(rawContent) {
   return { data, body: normalized.slice(match[0].length) };
 }
 
-function cleanInlineMarkdown(text) {
+function cleanInlineMarkdown(text: string): string {
   return text
     .replace(/!\[[^\]]*]\([^)]+\)/g, ' ')
     .replace(/\[([^\]]+)]\([^)]+\)/g, '$1')
@@ -62,7 +96,7 @@ function cleanInlineMarkdown(text) {
     .trim();
 }
 
-function stripMarkdown(markdown) {
+function stripMarkdown(markdown: string): string {
   return markdown
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/`[^`]*`/g, ' ')
@@ -84,7 +118,7 @@ function stripMarkdown(markdown) {
     .trim();
 }
 
-function extractTitle(markdownBody, slug) {
+function extractTitle(markdownBody: string, slug: string): string {
   const headingMatch = markdownBody.match(/^#\s+(.+)$/m);
   if (headingMatch) {
     return cleanInlineMarkdown(headingMatch[1]);
@@ -96,7 +130,7 @@ function extractTitle(markdownBody, slug) {
     .join(' ');
 }
 
-function extractExcerpt(markdownBody, fallbackTitle) {
+function extractExcerpt(markdownBody: string, fallbackTitle: string): string {
   const plainText = stripMarkdown(markdownBody);
   const paragraphs = plainText
     .split(/\n\s*\n/)
@@ -115,12 +149,12 @@ function extractExcerpt(markdownBody, fallbackTitle) {
   return `${normalized.slice(0, 187).trimEnd()}...`;
 }
 
-function estimateReadingMinutes(markdownBody) {
+function estimateReadingMinutes(markdownBody: string): number {
   const words = stripMarkdown(markdownBody).split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
 }
 
-function escapeXml(value) {
+function escapeXml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -129,14 +163,14 @@ function escapeXml(value) {
     .replace(/'/g, '&apos;');
 }
 
-function toRssDate(dateString) {
+function toRssDate(dateString: string): string {
   const [year, month, day] = dateString.split('-').map(Number);
   return new Date(Date.UTC(year, month - 1, day, 12, 0, 0)).toUTCString();
 }
 
-async function collectMarkdownPosts(directory) {
+async function collectMarkdownPosts(directory: string): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true });
-  const files = [];
+  const files: string[] = [];
 
   for (const entry of entries) {
     const fullPath = path.join(directory, entry.name);
@@ -156,7 +190,7 @@ async function collectMarkdownPosts(directory) {
   return files;
 }
 
-async function syncStaticArticles() {
+async function syncStaticArticles(): Promise<void> {
   await rm(targetArticlesDir, { recursive: true, force: true });
   await mkdir(targetArticlesDir, { recursive: true });
 
@@ -171,9 +205,9 @@ async function syncStaticArticles() {
   }
 }
 
-async function buildPosts() {
+async function buildPosts(): Promise<ArticlePost[]> {
   const markdownFiles = await collectMarkdownPosts(sourceArticlesDir);
-  const posts = [];
+  const posts: ArticlePost[] = [];
 
   for (const filePath of markdownFiles) {
     const rawContent = await readFile(filePath, 'utf8');
@@ -182,30 +216,48 @@ async function buildPosts() {
     const [year, month, day, slug] = relativeFile.split(path.sep);
     const fallbackDate = `${year}-${month}-${day}`;
 
-    const id = data.id || slug;
-    const ptTitle = data.title || extractTitle(body, slug);
-    const ptExcerpt = data.excerpt || extractExcerpt(body, ptTitle);
-    const date = data.date || fallbackDate;
-    const ptVariant = {
-      title: ptTitle,
-      excerpt: ptExcerpt,
-      file: toPosix(relativeFile),
-      readingMinutes: estimateReadingMinutes(body),
-    };
+    const id = data['id'] || slug;
+    const ptTitle = data['title'] || extractTitle(body, slug);
+    const ptExcerpt = data['excerpt'] || extractExcerpt(body, ptTitle);
+    const date = data['date'] || fallbackDate;
+    const ptFilePosix = toPosix(relativeFile);
+    const ptOgSource = await extractArticleOgSource(sourceArticlesDir, ptFilePosix, data, body);
 
-    const translations = { 'pt-BR': ptVariant };
+    let enParsed: ParsedMarkdown | null = null;
+    let enFilePosix: string | null = null;
+    let enOgSource: string | null = null;
     const enFilePath = path.join(path.dirname(filePath), 'index.en.md');
     if (await fileExists(enFilePath)) {
       const enRaw = await readFile(enFilePath, 'utf8');
-      const enParsed = parseFrontmatter(enRaw);
-      const enRel = path.relative(sourceArticlesDir, enFilePath);
-      const enTitle = enParsed.data.title || extractTitle(enParsed.body, slug);
-      const enExcerpt = enParsed.data.excerpt || extractExcerpt(enParsed.body, enTitle);
+      enParsed = parseFrontmatter(enRaw);
+      enFilePosix = toPosix(path.relative(sourceArticlesDir, enFilePath));
+      enOgSource = await extractArticleOgSource(
+        sourceArticlesDir,
+        enFilePosix,
+        enParsed.data,
+        enParsed.body
+      );
+    }
+
+    const { ptOgImage, enOgImage } = resolveArticleOgImages(id, ptOgSource, enOgSource);
+    const ptVariant: ArticleVariant = {
+      title: ptTitle,
+      excerpt: ptExcerpt,
+      file: ptFilePosix,
+      readingMinutes: estimateReadingMinutes(body),
+      ...(ptOgImage ? { ogImage: ptOgImage } : {}),
+    };
+
+    const translations: ArticleTranslations = { 'pt-BR': ptVariant };
+    if (enParsed && enFilePosix) {
+      const enTitle = enParsed.data['title'] || extractTitle(enParsed.body, slug);
+      const enExcerpt = enParsed.data['excerpt'] || extractExcerpt(enParsed.body, enTitle);
       translations.en = {
         title: enTitle,
         excerpt: enExcerpt,
-        file: toPosix(enRel),
+        file: enFilePosix,
         readingMinutes: estimateReadingMinutes(enParsed.body),
+        ...(enOgImage ? { ogImage: enOgImage } : {}),
       };
     }
 
@@ -216,6 +268,7 @@ async function buildPosts() {
       excerpt: ptVariant.excerpt,
       file: ptVariant.file,
       readingMinutes: ptVariant.readingMinutes,
+      ...(ptVariant.ogImage ? { ogImage: ptVariant.ogImage } : {}),
       translations,
     });
   }
@@ -226,11 +279,11 @@ async function buildPosts() {
   return posts;
 }
 
-async function buildRssFeeds(posts) {
+async function buildRssFeeds(posts: ArticlePost[]): Promise<void> {
   const enItems = posts
     .map((post) => {
-      const variant = post.translations?.en ?? post.translations['pt-BR'];
-      const postUrl = post.translations?.en
+      const variant = post.translations.en ?? post.translations['pt-BR'];
+      const postUrl = post.translations.en
         ? `${SITE_URL}/articles/${encodeURIComponent(post.id)}/`
         : `${SITE_URL}/pt/artigos/${encodeURIComponent(post.id)}/`;
       return `    <item>
@@ -288,7 +341,7 @@ ${ptItems}
   await writeFile(rssFeedPtPath, rssPt, 'utf8');
 }
 
-async function buildSitemap(posts) {
+async function buildSitemap(posts: ArticlePost[]): Promise<void> {
   const latestDate = posts[0]?.date ?? new Date().toISOString().slice(0, 10);
   const pairs = [
     { en: '/', pt: '/pt/', priority: '1.0' },
@@ -311,7 +364,7 @@ async function buildSitemap(posts) {
 
   const articleUrls = posts.flatMap((post) => {
     const slug = encodeURIComponent(post.id);
-    if (post.translations?.en) {
+    if (post.translations.en) {
       const alternates = [
         { hreflang: 'en', href: `${SITE_URL}/articles/${slug}/` },
         { hreflang: 'pt-BR', href: `${SITE_URL}/pt/artigos/${slug}/` },
@@ -354,11 +407,11 @@ ${entries}
   await writeFile(sitemapPath, sitemap, 'utf8');
 }
 
-async function buildLlmsTxt(posts) {
+async function buildLlmsTxt(posts: ArticlePost[]): Promise<void> {
   const articleLines = posts
     .map((post) => {
       const slug = encodeURIComponent(post.id);
-      const en = post.translations?.en;
+      const en = post.translations.en;
       if (en) {
         return `- [${en.title}](${SITE_URL}/articles/${slug}/) ([PT-BR](${SITE_URL}/pt/artigos/${slug}/)) (${post.date}): ${en.excerpt}`;
       }
@@ -412,19 +465,19 @@ ${articleLines}
   await writeFile(llmsTxtPath, llms, 'utf8');
 }
 
-async function main() {
+async function main(): Promise<void> {
   await syncStaticArticles();
   const posts = await buildPosts();
   await buildRssFeeds(posts);
   await buildSitemap(posts);
   await buildLlmsTxt(posts);
-  const enCount = posts.filter((p) => Boolean(p.translations?.en)).length;
+  const enCount = posts.filter((p) => Boolean(p.translations.en)).length;
   console.log(
     `Conteúdo preparado: ${posts.length} artigos (${enCount} em inglês), RSS bilíngue, sitemap e llms.txt gerados.`
   );
 }
 
-main().catch((error) => {
+main().catch((error: unknown) => {
   console.error(error);
   process.exitCode = 1;
 });

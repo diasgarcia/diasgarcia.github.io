@@ -29,7 +29,7 @@ export default defineConfig({
   ...(useLocalServer
     ? {
         webServer: {
-          command: 'node scripts/serve-dist.mjs',
+          command: 'node scripts/serve-dist.ts',
           url: baseURL,
           reuseExistingServer: !isCI,
           timeout: 30_000,

@@ -55,6 +55,7 @@ export class ArticlesStore {
       excerpt: summary.excerpt,
       file: summary.file,
       readingMinutes: summary.readingMinutes,
+      ogImage: summary.ogImage,
       resolvedLocale: 'pt-BR',
     };
   }
@@ -115,6 +116,7 @@ export class ArticlesStore {
       excerpt: variant.excerpt,
       file: variant.file,
       readingMinutes: variant.readingMinutes,
+      ogImage: variant.ogImage,
       resolvedLocale: variant.resolvedLocale,
       hasEnglish: Boolean(summary.translations?.en),
       html: renderArticleMarkdown(markdown, variant.file, locale),
