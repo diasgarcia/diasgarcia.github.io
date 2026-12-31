@@ -95,6 +95,6 @@ Full documentation runs on [mdBook](https://rust-lang.github.io/mdBook/) at [tho
 
 ## Key takeaways
 
-- **Solving attribution at capture beats post-processing:** recording mic and system audio on separate tracks fixed task ownership far better than adding a diarization model.
-- **Consumer hardware sets hard boundaries:** capping `num_ctx`, picking quantization by VRAM, and adding Map-Reduce turned a fragile prototype into a reliable daily tool.
-- **Distribution is part of engineering:** prebuilt binaries, one-command setup, and clear docs matter just as much as the audio and LLM pipeline.
+Solving speaker attribution at capture time beats trying to fix it later. Recording mic and system audio on separate tracks handled task ownership far better than adding a diarization model.
+
+Consumer hardware sets hard limits that shape the architecture. Capping `num_ctx`, picking quantization from VRAM, and adding Map-Reduce turned a fragile prototype into a tool I can rely on every day. Shipping prebuilt binaries, one-command setup, and clear documentation mattered just as much as the audio and LLM pipeline itself.

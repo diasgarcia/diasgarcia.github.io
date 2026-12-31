@@ -1,6 +1,6 @@
 ---
 title: "Audile: leitura em voz alta, OCR e tradução local no navegador"
-excerpt: "Por que criei um leitor PWA 100% client-side em Angular 22 com PaddleOCR ONNX, PDF.js e Bergamot WASM — sem backend e sem enviar arquivos para terceiros."
+excerpt: "Por que criei um leitor PWA 100% client-side em Angular 22 com PaddleOCR ONNX, PDF.js e Bergamot WASM, sem backend e sem enviar arquivos para terceiros."
 date: "2026-11-27"
 ---
 
@@ -33,11 +33,7 @@ Como o navegador moderno executa WebAssembly, Web Workers e armazena arquivos na
 
 Copiar texto de um PDF costuma trazer hifens de quebra de linha, ligaduras (`ﬁ`, `ﬂ`), números de página soltos e quebras de coluna. Se o sintetizador lê esse texto bruto, a fala perde o ritmo.
 
-Para corrigir isso, implementei uma camada de limpeza (`tratarTexto`) e normalização de pronúncia:
-
-- **Limpeza estrutural:** remove caracteres de controle, une palavras hifenizadas no fim da linha, corrige ligaduras, elimina números de página isolados e limpa marcações básicas de Markdown.
-- **Pronúncia natural:** expande abreviações comuns, algarismos romanos contextuais e formas como `a.C.` e `d.C.` sem quebrar a frase no ponto.
-- **Mapeamento exato de posição:** cada ajuste preserva os índices do texto original para manter o destaque sincronizado na tela.
+Para corrigir isso, implementei uma camada de limpeza (`tratarTexto`) e normalização de pronúncia. Ela remove caracteres de controle, junta palavras hifenizadas no fim da linha, corrige ligaduras, corta números de página soltos e limpa marcações básicas de Markdown. Na parte de fala, expande abreviações comuns, algarismos romanos contextuais e formas como `a.C.` e `d.C.` sem quebrar a frase no ponto. Cada ajuste preserva os índices do texto original para manter o destaque sincronizado na tela.
 
 O motor de fala (`SpeechService`) usa a [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API). Ele divide o texto em trechos de até 240 caracteres e mantém uma fila antecipada de duas frases. O código também omite o ponto final simples no fim da fala para evitar a pausa dupla que vários navegadores inserem.
 
@@ -98,6 +94,6 @@ O CI executa [Vitest](https://vitest.dev/) com exigência de **100% de cobertura
 
 ## O que aprendi construindo o Audile
 
-- **Carregamento sob demanda define a velocidade real:** manter OCR, PDF e tradução fora do pacote inicial garante abertura imediata mesmo em conexões móveis.
-- **O navegador já executa inferência local útil:** modelos pequenos e bem calibrados (PaddleOCR + Bergamot) entregam privacidade total sem exigir placa de vídeo.
-- **Detalhes pequenos mudam a leitura:** remover pausas duplas no ponto final, respeitar `Ctrl + Z` e isolar a interface do leitor do Edge fizeram mais diferença no uso diário do que qualquer recurso visual complexo.
+Manter OCR, PDF e tradução fora do pacote inicial define a velocidade real do aplicativo e garante abertura imediata mesmo em conexões móveis.
+
+O navegador já aguenta inferência local útil sem exigir placa de vídeo quando os modelos são pequenos e bem calibrados (PaddleOCR + Bergamot). No uso diário, detalhes pequenos como tirar pausas duplas no ponto final, preservar `Ctrl + Z` e isolar a interface do leitor do Edge fizeram mais diferença do que qualquer recurso visual complexo.

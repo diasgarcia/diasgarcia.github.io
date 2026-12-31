@@ -1,6 +1,6 @@
 ---
 title: "Audile: client-side text-to-speech, local OCR, and offline translation in the browser"
-excerpt: "Why I built a 100% client-side Angular 22 PWA with PaddleOCR ONNX, PDF.js, and Bergamot WASM — zero backend and zero file uploads."
+excerpt: "Why I built a 100% client-side Angular 22 PWA with PaddleOCR ONNX, PDF.js, and Bergamot WASM, with no backend and no file uploads."
 date: "2026-11-27"
 ---
 
@@ -33,11 +33,7 @@ Modern browsers run WebAssembly, isolate heavy work in Web Workers, and store mo
 
 Text copied from PDFs often contains line-break hyphens, ligatures (`ﬁ`, `ﬂ`), standalone page numbers, and broken columns. When a speech engine reads raw PDF text, cadence breaks down.
 
-To fix this, I built a cleanup pipeline (`tratarTexto`) and a speech normalization step:
-
-- **Structural cleanup:** removes control characters, rejoins hyphenated words across line breaks, replaces ligatures, drops isolated page numbers, and strips basic Markdown syntax.
-- **Natural pronunciation:** expands common abbreviations, contextual Roman numerals, and era markers (`a.C.`, `d.C.`) without splitting sentences on periods.
-- **Exact offset tracking:** every transformation maps back to original character offsets so word highlighting stays accurate.
+To fix this, I built a cleanup pipeline (`tratarTexto`) and speech normalization layer. It strips control characters, rejoins hyphenated words across line breaks, replaces ligatures, drops isolated page numbers, and clears basic Markdown syntax. For pronunciation, it expands common abbreviations, contextual Roman numerals, and era markers (`a.C.`, `d.C.`) without splitting sentences on periods. Every edit maps back to original character offsets so word highlighting stays in sync on screen.
 
 The speech engine (`SpeechService`) uses the [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API). It splits text into segments up to 240 characters and pre-queues two utterances ahead. It also strips trailing single periods from utterances to avoid double pauses inserted by speech synthesizers.
 
@@ -98,6 +94,6 @@ The CI pipeline enforces **100% per-file [Vitest](https://vitest.dev/) coverage*
 
 ## Key takeaways
 
-- **Lazy loading defines real-world speed:** keeping OCR, PDF, and translation outside the initial bundle keeps startup fast on mobile networks.
-- **Browsers can run practical local AI today:** compact, well-tuned models (PaddleOCR + Bergamot) deliver full privacy without requiring a GPU.
-- **Small reading details matter most:** removing double pauses on periods, preserving `Ctrl + Z`, and isolating toolbar markup from Edge Read Aloud improved daily usability more than any visual effect.
+Keeping OCR, PDF parsing, and translation out of the initial bundle decides real-world speed and keeps startup instant even on mobile connections.
+
+Modern browsers already run practical local inference with compact, well-tuned models (PaddleOCR + Bergamot) and full privacy without needing a GPU. In daily use, small details like dropping double pauses on periods, preserving `Ctrl + Z`, and isolating toolbar markup from Edge Read Aloud mattered far more than any visual feature.

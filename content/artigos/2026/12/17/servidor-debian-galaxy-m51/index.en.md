@@ -127,6 +127,6 @@ To keep maintenance predictable and safe, I added Tailscale access rules separat
 
 ## Key takeaways
 
-- **Older mobile hardware still has plenty of headroom:** even with nine containers, a live dashboard, and 24/7 monitoring, the M51 stays cool, silent, and above 50% free RAM at a few watts.
-- **Debugging kernel constraints teaches container internals:** fixing `__range_close()`, configuring `pivot_root`, and working around Android cgroups taught me more about Linux than any container tutorial.
-- **Tailscale removes exposure overhead:** with zero open router ports, no static IP, and no public admin panels, every service stays reachable only from authorized devices.
+Older mobile hardware still has plenty of headroom. Even with nine containers, a live dashboard, and 24/7 monitoring, the M51 stays cool, silent, and above 50% free RAM while drawing only a few watts.
+
+Fixing `__range_close()`, configuring `pivot_root`, and working around Android cgroups taught me more about Linux container internals than any Docker tutorial. Isolating everything inside Tailscale also kept security simple: with no open router ports, no static IP, and no public admin panels, only authorized devices can reach the server.

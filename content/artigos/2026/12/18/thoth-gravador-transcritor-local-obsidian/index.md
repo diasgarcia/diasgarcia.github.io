@@ -95,6 +95,6 @@ A documentação completa roda em [mdBook](https://rust-lang.github.io/mdBook/) 
 
 ## O que aprendi construindo o Thoth
 
-- **Separar o problema na captura simplifica todo o resto:** gravar microfone e áudio do sistema em duas faixas resolveu a atribuição de tarefas melhor do que qualquer modelo extra de diarização.
-- **Hardware doméstico impõe limites reais:** ajustar `num_ctx`, escolher a quantização pela VRAM e quebrar transcrições longas com Map-Reduce transformou um protótipo instável em ferramenta diária.
-- **Empacotamento faz parte do produto:** distribuir binários pré-compilados com instalador simples e documentação clara vale tanto quanto o pipeline de áudio e transcrição.
+Resolver o problema já na captura simplifica todo o resto. Gravar microfone e áudio do sistema em duas faixas separadas resolveu a atribuição de tarefas melhor do que qualquer modelo extra de diarização.
+
+Hardware doméstico também impõe limites que não dá para ignorar. Ajustar `num_ctx`, escolher a quantização pela VRAM e quebrar transcrições longas com Map-Reduce tirou o projeto da fase de protótipo instável e tornou o uso diário confiável. No fim, empacotar binários pré-compilados com instalador simples e documentação clara pesou tanto na adoção quanto o próprio pipeline de áudio e transcrição.

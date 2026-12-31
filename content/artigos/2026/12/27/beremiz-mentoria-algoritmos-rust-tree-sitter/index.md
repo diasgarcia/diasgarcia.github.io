@@ -10,7 +10,7 @@ O Beremiz nasceu para resolver esse limite de forma definitiva em uma única pla
 
 ---
 
-## Quem é Beremiz — e por que escolhi esse nome
+## Quem é Beremiz e por que escolhi esse nome
 
 O nome vem de **Beremiz Samir**, o protagonista de *O Homem que Calculava* (1938), escrito pelo professor brasileiro Júlio César de Mello e Souza sob o pseudônimo **Malba Tahan**. No livro, Beremiz viaja até Bagdá resolvendo disputas e enigmas usando aritmética simples, observação e clareza lógica.
 
@@ -24,7 +24,7 @@ Beremiz junta o próprio camelo aos 35, formando 36:
 
 A soma `18 + 12 + 4` dá **34**. Todos saem ganhando, Beremiz pega de volta o próprio camelo e ainda recebe o camelo que sobrou pelo raciocínio. O truque funciona porque `1/2 + 1/3 + 1/9` soma `17/18`, não `1`.
 
-Essa lógica resume o objetivo da plataforma. Um problema de algoritmo parece travado até você enxergar a invariante escondida e desmontá-lo em peças simples — o oposto de decorar soluções prontas.
+Essa lógica resume o objetivo da plataforma. Um problema de algoritmo parece travado até você enxergar a invariante escondida e desmontá-lo em peças simples, o oposto de decorar soluções prontas.
 
 ---
 
@@ -35,11 +35,7 @@ O Beremiz não começou do zero. Ele consolidou aprendizados de dois projetos an
 1. **`pre-leetcode-java` (agosto de 2026):** primeiro experimento, montado com Maven, JUnit, `AGENTS.md` e `PROGRESSO.md`. A proposta era inverter o caminho comum de plataformas como LeetCode, Codeforces e HackerRank: primeiro ensinar fundamentos e padrões; só depois enfrentar problemas que combinam várias estruturas.
 2. **`pre-leetcode-ts` (duas semanas depois):** segunda geração, já em TypeScript. Aqui surgiram ideias que ficaram permanentes no Beremiz: tabela colorida de execução, sessão de testes, analisador próprio de complexidade ciclomática (CCN) em `src/util/` com 100% de cobertura em `test/util/` e agentes especializados em `.opencode/`.
 
-O modelo de um repositório por linguagem funcionou para validar a pedagogia, mas quebrou em três pontos quando pensei em expandir para Python, C++ ou outras linguagens:
-
-- **Infraestrutura duplicada:** cada linguagem nova exigia reescrever e manter testes para o runner, a tabela colorida e o analisador de CCN.
-- **Regras divergentes:** manter `.opencode/agents/`, `.opencode/commands/`, `.opencode/skills/` e `AGENTS.md` em paralelo criou conflitos reais — incluindo definições diferentes para dica nível 5 e duplicação de checklist de clean code entre validação e revisão.
-- **Peso de toolchain:** no projeto em Java, o aluno precisava de `pom.xml` e Maven apenas para compilar e testar um exercício isolado de arrays.
+O modelo de um repositório por linguagem funcionou para validar a pedagogia, mas quebrou em três pontos quando pensei em expandir para Python, C++ ou outras linguagens. Cada linguagem nova exigia reescrever e manter testes para o runner, a tabela colorida e o analisador de CCN. Manter `.opencode/agents/`, `.opencode/commands/`, `.opencode/skills/` e `AGENTS.md` em paralelo também gerou conflitos reais, incluindo definições diferentes para dica nível 5 e duplicação de checklist de clean code entre validação e revisão. Além disso, no projeto em Java o aluno precisava de `pom.xml` e Maven só para compilar e testar um exercício isolado de arrays.
 
 ---
 
@@ -62,7 +58,7 @@ No Beremiz, dividi o sistema em quatro camadas claras: fluxo do aluno no editor,
 
 Eu descartei construir um editor web, um aplicativo nativo ou um *wizard* CLI interativo. Quem estuda algoritmos ganha mais praticando no próprio editor (VS Code ou qualquer outro) e com o fluxo real de Git.
 
-Na primeira interação, quando `trilha_ativa` está vazio em `.beremiz/estado.json`, o próprio agente pergunta qual linguagem o aluno escolheu, valida o compilador local e chama o motor para materializar `trilhas/<linguagem>/`. O aluno só instala a linguagem que quer estudar — não precisa instalar Rust nem ferramentas das outras trilhas.
+Na primeira interação, quando `trilha_ativa` está vazio em `.beremiz/estado.json`, o próprio agente pergunta qual linguagem o aluno escolheu, valida o compilador local e chama o motor para materializar `trilhas/<linguagem>/`. O aluno só instala a linguagem que quer estudar e não precisa instalar Rust nem ferramentas das outras trilhas.
 
 ### Padrão aberto `.agents/skills/`, adaptadores finos e cinco papéis claros
 
@@ -72,11 +68,13 @@ Testando na prática no OpenCode, notei uma nuance importante: a pasta `.agents/
 
 As especificações internas ficam em `.beremiz/agentes/` com responsabilidades que não se misturam:
 
-- **`beremiz`:** conduz a mentoria, aplica as dicas progressivas e nunca entrega a solução de um exercício pendente.
-- **`verificador`:** executa apenas checagens objetivas via motor (testes, CCN e lint AST), sem misturar opinião subjetiva.
-- **`revisor`:** analisa clareza, complexidade, idioma da linguagem e armadilhas recorrentes. Na `v0.3.0`, desacoplei `revisar` de `proximo`: após aprovar, o agente mostra sugestões de melhoria e pergunta se o aluno quer refinar o código atual (podendo re-revisar sem duplicar o histórico) ou avançar.
-- **`criador-exercicio`:** cria exatamente um exercício novo e reforços adaptativos com base nos erros anteriores.
-- **`guardiao-git`:** mantém branches `trilha/<linguagem>/modulo-<NN>-<slug>` e commits isolados, bloqueando commits em `main` e `git add .`.
+| Papel | Responsabilidade |
+| --- | --- |
+| `beremiz` | Conduz a mentoria, aplica as dicas progressivas e nunca entrega a solução de um exercício pendente |
+| `verificador` | Executa apenas checagens objetivas via motor (testes, CCN e lint AST), sem misturar opinião subjetiva |
+| `revisor` | Analisa clareza, complexidade, idioma da linguagem e armadilhas recorrentes; na `v0.3.0`, foi desacoplado de `proximo` para permitir refinar e re-revisar sem duplicar o histórico |
+| `criador-exercicio` | Cria exatamente um exercício novo e reforços adaptativos com base nos erros anteriores |
+| `guardiao-git` | Mantém branches `trilha/<linguagem>/modulo-<NN>-<slug>` e commits isolados, bloqueando commits em `main` e `git add .` |
 
 ### Escala unificada de dicas (níveis 1 a 5)
 
@@ -201,7 +199,7 @@ Duas decisões mantiveram o fluxo pragmático:
 
 Para validar a plataforma fora dos testes sintéticos, criei um workspace limpo com `npx @diasgarcia/beremiz@latest new leetcode-py --agent opencode` e resolvi os primeiros exercícios do Módulo 1 em Python (173 casos de teste e 3 Bosses reais do LeetCode: `#485`, `#1480` e `#724`). Depois, expandi esse workspace para vitrine completa na branch [`exemplo-py`](https://github.com/diasgarcia/beremiz/tree/exemplo-py), cobrindo todos os 11 módulos do currículo (115 exercícios de fundamentos, 33 práticas de Vida Real, 46 Bosses LeetCode, 22 guias de teoria e 1.874 testes passando).
 
-Usar o Beremiz como aluno expôs cinco falhas reais no motor que passaram despercebidas nos testes iniciais — todas corrigidas com testes de regressão até a `v0.4.0` (hoje são 38 testes passando no `engine/`):
+Usar o Beremiz como aluno expôs cinco falhas reais no motor que passaram despercebidas nos testes iniciais. Todas foram corrigidas com testes de regressão até a `v0.4.0` (hoje são 38 testes passando no `engine/`):
 
 1. **Exceção no meio da suíte gerando falso `PASS`:** no Exercício 07, o primeiro teste (`lista vazia`) passou e o segundo disparou `IndexError`. Como já havia `1` teste aprovado e `0` falhas registradas, o motor ignorava o código de erro do processo e escondia o *traceback*. Corrigi exigindo processo com sucesso **e** evento `finalizar()` recebido; caso contrário, o motor marca `RESUMO FAIL`, aplica `CCN SKIP` e imprime o *traceback* sem vazar linhas `BEREMIZ_EVENT`.
 2. **Deadlock de pipe com muito `print`:** enquanto o processo filho rodava, `runner.rs` consultava `try_wait()` sem drenar `stdout` e `stderr`. Imprimir dentro de um laço de 20 mil elementos enchia o buffer do sistema operacional (~64 KB) e travava até o timeout. Passei a drenar ambos os fluxos em threads dedicadas com teto de 4 MB.
@@ -217,13 +215,9 @@ Eu queria que qualquer pessoa com [Node.js](https://nodejs.org/) começasse em u
 
 A solução foi embutir o scaffold dentro do próprio binário Rust via `engine/build.rs`, usando uma *whitelist* explícita de 64 arquivos limpos (`AGENTS.md`, `README.md`, `PROGRESSO.md`, `.gitignore`, `.agents/skills/`, `.beremiz/` e `scripts/`). Pastas como `engine/`, `docs/`, `assets/`, `trilhas/` e `.git/` ficam fora do pacote gerado. Para quem prefere Fork/Clone no GitHub, os launchers nativos `scripts/beremiz.ps1` e `scripts/beremiz.sh` resolvem o binário local ou baixam a release oficial validando `SHA-256`.
 
-O empacotamento segue o mesmo modelo multiplataforma do [Thoth](https://thoth.diasgarcia.com/): o pacote [`@diasgarcia/beremiz`](https://www.npmjs.com/package/@diasgarcia/beremiz) referencia quatro subpacotes por SO via `optionalDependencies` (`win32-x64`, `linux-x64`, `darwin-arm64` e `darwin-x64`), publicados pelo [GitHub Actions](https://github.com/features/actions) com **npm Trusted Publishing (OIDC)** e `--provenance` — zero `NPM_TOKEN` guardado nos secrets.
+O empacotamento segue o mesmo modelo multiplataforma do [Thoth](https://thoth.diasgarcia.com/): o pacote [`@diasgarcia/beremiz`](https://www.npmjs.com/package/@diasgarcia/beremiz) referencia quatro subpacotes por SO via `optionalDependencies` (`win32-x64`, `linux-x64`, `darwin-arm64` e `darwin-x64`), publicados pelo [GitHub Actions](https://github.com/features/actions) com **npm Trusted Publishing (OIDC)** e `--provenance`, sem guardar `NPM_TOKEN` nos secrets.
 
-No fechamento da `v0.1.0` até a `v0.4.0` (38 testes passando no motor, cobrindo os 5 packs Tier 1 em modo separado e legado, Tier 2 heurístico, `new` e `update`), apareceram três armadilhas reais de publicação:
-
-- **`macos-13` aposentado no GitHub Actions:** jobs apontando para `macos-13` ficavam presos em `queued`. Resolvi compilando o alvo `x86_64-apple-darwin` por cross-compile direto em `macos-latest` (~56 segundos).
-- **Staged Packages no npm OIDC:** em pacotes inéditos, criei primeiro *Staged Packages* (`0.0.0-stage`) para os 5 nomes, configurei o Trusted Publisher em cada um e ativei explicitamente `Allow npm publish`.
-- **`toc.html` no mdBook:** além de `404.html` e `print.html`, o [mdBook](https://rust-lang.github.io/mdBook/) gera `toc.html` para a barra lateral; o pós-build SEO marca os três como `noindex, follow` e os remove do `sitemap.xml` e do `llms.txt`.
+No fechamento da `v0.1.0` até a `v0.4.0` (38 testes passando no motor, cobrindo os 5 packs Tier 1 em modo separado e legado, Tier 2 heurístico, `new` e `update`), apareceram três armadilhas reais de publicação. Jobs apontando para `macos-13` ficavam presos em `queued` porque o runner foi aposentado no GitHub Actions, então passei a fazer cross-compile de `x86_64-apple-darwin` direto em `macos-latest` (~56 segundos). Para publicar pacotes inéditos com npm OIDC, precisei criar *Staged Packages* (`0.0.0-stage`) para os 5 nomes, configurar o Trusted Publisher em cada um e ativar `Allow npm publish`. Por fim, além de `404.html` e `print.html`, o [mdBook](https://rust-lang.github.io/mdBook/) gera `toc.html` para a barra lateral; o pós-build SEO agora marca os três como `noindex, follow` e tira todos do `sitemap.xml` e do `llms.txt`.
 
 <figure class="text-center my-4">
     <figcaption class="mb-2 text-muted small fw-bold">
@@ -242,8 +236,6 @@ A documentação completa em português roda em mdBook publicada no [Cloudflare 
 
 ## O que aprendi construindo o Beremiz
 
-- **Validar antes em repositórios menores evita superengenharia:** `pre-leetcode-java` e `pre-leetcode-ts` mostraram exatamente o que doía na prática (duplicação de CCN, conflito de regras e peso de toolchain) antes de eu escrever uma linha em Rust.
-- **Dogfooding revela falhas que testes sintéticos escondem:** usar o próprio Beremiz em 12 exercícios reais expôs o falso `PASS` em exceções, o ruído de medição única, a poluição de testes no mesmo arquivo e o fluxo rígido entre `revisar` e `proximo`.
-- **Separar conversa de checagem determinística mantém o rigor:** o agente foca em didática e revisão, enquanto o binário Rust garante testes, CCN e regras AST com o mesmo resultado sempre.
-- **Um protocolo simples no `stdout` destrava qualquer linguagem:** emitir linhas `BEREMIZ_EVENT` permitiu cobrir cinco linguagens oficiais e abrir suporte universal sem multiplicar o código de infraestrutura.
-- **Empacotamento limpo faz parte da experiência de estudo:** embutir o scaffold no binário e publicar via `npx` + OIDC eliminou a barreira de instalação para quem só quer abrir o editor e estudar algoritmos.
+Validar a ideia em repositórios menores evitou superengenharia. `pre-leetcode-java` e `pre-leetcode-ts` mostraram exatamente o que doía na prática (duplicação de CCN, conflito de regras e peso de toolchain) antes de eu escrever uma linha em Rust. Depois, usar o próprio Beremiz em exercícios reais revelou falhas que testes sintéticos escondem, como o falso `PASS` em exceções, o ruído de medição única, a poluição de testes no mesmo arquivo e o fluxo rígido entre `revisar` e `proximo`.
+
+Separar conversa de checagem determinística manteve o rigor do estudo. O agente foca em didática e revisão, enquanto o binário Rust garante testes, CCN e regras AST com o mesmo resultado sempre. Um protocolo simples no `stdout` (`BEREMIZ_EVENT`) destravou cinco linguagens oficiais e o suporte universal sem multiplicar código de infraestrutura, e embutir o scaffold no binário via `npx` + OIDC tirou a barreira de instalação para quem só quer abrir o editor e praticar algoritmos.

@@ -127,6 +127,6 @@ Para manter a manutenção simples e segura, criei regras de acesso na Tailscale
 
 ## O que aprendi com o servidor no celular
 
-- **Hardware antigo ainda tem muita margem:** mesmo com nove containers rodando juntos, painel central e monitoramento 24/7, o M51 continua frio, silencioso e com mais de metade da memória livre consumindo poucos watts.
-- **Kernel e namespaces explicam como containers funcionam:** depurar `__range_close()`, `pivot_root` e cgroups do Android ensina mais sobre Linux do que qualquer tutorial teórico de Docker.
-- **Isolar na Tailscale simplifica segurança:** sem portas abertas no roteador, sem IP fixo e sem expor painéis administrativos à internet, tudo fica acessível só para os dispositivos autorizados.
+Hardware antigo ainda tem muita margem. Mesmo com nove containers rodando juntos, painel central e monitoramento 24/7, o M51 continua frio, silencioso e com mais de metade da memória livre consumindo poucos watts.
+
+Depurar `__range_close()`, `pivot_root` e cgroups do Android ensinou mais sobre como containers funcionam no Linux do que qualquer tutorial teórico de Docker. E isolar tudo na Tailscale tirou o peso da segurança de cima da manutenção diária: sem portas abertas no roteador, sem IP fixo e sem painéis administrativos expostos na internet, só os dispositivos autorizados enxergam o servidor.
