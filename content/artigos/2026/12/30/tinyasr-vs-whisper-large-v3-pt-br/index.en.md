@@ -91,6 +91,16 @@ On the 8 terms it missed, mostly short acronyms or names spoken quickly over com
 
 The two profiles complement each other. When the goal is generating [Obsidian](https://obsidian.md/) summaries through an LLM ([Ollama](https://ollama.com/) or a cloud API), TinyASR gives enough context and finishes in 15 seconds. When a meeting needs rare acronyms spelled verbatim in the raw transcript, Whisper `large-v3` on GPU remains safer.
 
+### Why the launch chart shows the opposite
+
+In the chart shared in [Pavel Durov's post on X](https://x.com/durov/status/2137949554876313742), Whisper `large-v3` sits below the TinyASR baseline, with roughly one and a half times as many errors. At first glance, that looks opposite to what my meeting test showed.
+
+The raw numbers in the [official TinyASR benchmark](https://dkaraush.github.io/tinyasr/benchmark.html) explain the gap. The summary chart aggregates 197 test runs across 73 languages, and Whisper `large-v3` collapses on low-resource languages such as Burmese (149.18% WER vs 1.77% for TinyASR), Lao (117.58% vs 5.62%), and Bashkir (101.75% vs 6.26%). Across all 197 rows, TinyASR wins 141 comparisons and pulls Whisper's aggregate score down.
+
+Filtering Telegram's own table to Portuguese matches my test closely. Whisper `large-v3` makes fewer errors on three of the four datasets: FLEURS (3.36% WER vs 6.53% for TinyASR), Common Voice 27 (6.64% vs 9.15%), and MLS (6.63% vs 10.54%). TinyASR comes ahead only on Common Voice 17 (9.08% vs 9.95%), where Whisper's high CER (7.49% vs 3.47%) points to the same isolated clip hallucinations I saw in the recording.
+
+Telegram shipped TinyASR in a single model size, around 30 MB to 38 MB per INT4 language pack plus matching `float32` checkpoints for fine-tuning. There is no larger TinyASR tier to trade speed for higher accuracy on calls packed with English technical jargon.
+
 ---
 
 ## How both engines landed in Thoth `v0.10.0`

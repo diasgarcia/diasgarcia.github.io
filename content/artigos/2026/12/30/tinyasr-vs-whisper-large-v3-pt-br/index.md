@@ -91,6 +91,16 @@ Já nos 8 termos em que errou, quase sempre siglas curtas ou nomes ditos rápido
 
 Os dois perfis se complementam. Quando o objetivo é gerar notas no [Obsidian](https://obsidian.md/) passando o texto por um LLM ([Ollama](https://ollama.com/) ou API externa), o TinyASR entrega contexto suficiente e termina em 15 segundos. Quando a reunião precisa de siglas raras transcritas ao pé da letra no arquivo bruto, o Whisper `large-v3` na GPU continua mais seguro.
 
+### Por que o gráfico oficial mostra o oposto
+
+No gráfico divulgado no [post de Pavel Durov no X](https://x.com/durov/status/2137949554876313742), o Whisper `large-v3` aparece abaixo da linha do TinyASR, com cerca de uma vez e meia mais erros. À primeira vista, esse resultado parece contradizer o que medi na reunião.
+
+Os números brutos do [benchmark oficial do TinyASR](https://dkaraush.github.io/tinyasr/benchmark.html) explicam o motivo. O gráfico junta 197 testes em 73 idiomas, e o Whisper `large-v3` despenca em línguas de baixo recurso como birmanês (149,18% de WER contra 1,77% do TinyASR), laociano (117,58% contra 5,62%) e basquir (101,75% contra 6,26%). No placar agregado, o TinyASR vence 141 das 197 comparações e empurra a média do Whisper para baixo.
+
+Quando o filtro fica só em português na própria tabela do Telegram, o resultado bate com o meu teste. O Whisper `large-v3` erra menos em três dos quatro datasets avaliados: FLEURS (3,36% de WER contra 6,53% do TinyASR), Common Voice 27 (6,64% contra 9,15%) e MLS (6,63% contra 10,54%). O TinyASR fica à frente apenas no Common Voice 17 (9,08% contra 9,95%), onde o CER alto do Whisper (7,49% contra 3,47%) repete o mesmo padrão de alucinação em clipes pontuais que apareceu na gravação.
+
+O Telegram liberou o TinyASR em um único porte de arquitetura, com 30 MB a 38 MB por pacote de idiomas em INT4 e os checkpoints correspondentes em `float32` para ajuste fino. Não há uma variante maior do modelo para disputar precisão máxima em reuniões densas em siglas técnicas em inglês.
+
 ---
 
 ## Como os dois motores entraram no Thoth `v0.10.0`
