@@ -199,6 +199,16 @@ async function checkHtmlPage(spec: PageCheckSpec, seenByLang: Map<string, SeenBu
       /<noscript>[\s\S]*?<article>[\s\S]*?<\/article>[\s\S]*?<\/noscript>/.test(html),
       `${spec.file}: artigo estático em <noscript><article> ausente`
     );
+    const articleImgs = [...html.matchAll(/<img\b[^>]*\bsrc="(\/artigos\/[^"]+)"/gi)].map(
+      (m) => m[1]
+    );
+    for (const imgPath of articleImgs) {
+      const diskPath = path.join(distDir, ...imgPath.replace(/^\//, '').split('/'));
+      assert(
+        await fileExists(diskPath),
+        `${spec.file}: imagem referenciada ausente no build: ${imgPath}`
+      );
+    }
   }
   if (jsonLdRaw) {
     try {

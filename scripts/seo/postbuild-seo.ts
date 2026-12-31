@@ -112,7 +112,7 @@ function resolveArticleAssetUrl(url: string, articleFile: string): string {
     return url;
   }
 
-  const normalized = url.replace(/^\.\//, '');
+  const normalized = url.replace(/^\.\//, '').replace(/\.svg$/i, '.png');
   if (/^\d{4}\/\d{2}\/\d{2}\//.test(normalized)) {
     return `/artigos/${normalized}`;
   }

@@ -392,7 +392,7 @@ describe('ArticleDetailPage', () => {
     const caption = fixture.nativeElement.querySelector(
       '[data-testid="article-lightbox-caption"]'
     ) as HTMLElement;
-    expect(lightboxImg.getAttribute('src')).toContain('/artigos/2026/12/30/post-img/assets/diag.svg');
+    expect(lightboxImg.getAttribute('src')).toContain('/artigos/2026/12/30/post-img/assets/diag.png');
     expect(caption.textContent?.trim()).toBe('Legenda do diagrama');
     expect(document.body.style.overflow).toBe('hidden');
 

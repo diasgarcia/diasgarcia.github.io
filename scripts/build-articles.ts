@@ -1,5 +1,6 @@
 import { access, cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import sharp from 'sharp';
 import {
   extractArticleOgSource,
   resolveArticleOgImages,
@@ -190,7 +191,34 @@ async function collectMarkdownPosts(directory: string): Promise<string[]> {
   return files;
 }
 
-async function syncStaticArticles(): Promise<void> {
+async function collectSvgFiles(directory: string): Promise<string[]> {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files: string[] = [];
+
+  for (const entry of entries) {
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...(await collectSvgFiles(fullPath)));
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.svg')) {
+      files.push(fullPath);
+    }
+  }
+
+  return files;
+}
+
+async function rasterizeArticleSvgs(): Promise<number> {
+  const svgFiles = await collectSvgFiles(targetArticlesDir);
+  await Promise.all(
+    svgFiles.map((svgPath) => {
+      const pngPath = svgPath.replace(/\.svg$/i, '.png');
+      return sharp(svgPath, { density: 96 }).png({ compressionLevel: 9 }).toFile(pngPath);
+    })
+  );
+  return svgFiles.length;
+}
+
+async function syncStaticArticles(): Promise<number> {
   await rm(targetArticlesDir, { recursive: true, force: true });
   await mkdir(targetArticlesDir, { recursive: true });
 
@@ -203,6 +231,8 @@ async function syncStaticArticles(): Promise<void> {
       { recursive: true }
     );
   }
+
+  return rasterizeArticleSvgs();
 }
 
 async function buildPosts(): Promise<ArticlePost[]> {
@@ -466,14 +496,14 @@ ${articleLines}
 }
 
 async function main(): Promise<void> {
-  await syncStaticArticles();
+  const rasterizedSvgs = await syncStaticArticles();
   const posts = await buildPosts();
   await buildRssFeeds(posts);
   await buildSitemap(posts);
   await buildLlmsTxt(posts);
   const enCount = posts.filter((p) => Boolean(p.translations.en)).length;
   console.log(
-    `Conteúdo preparado: ${posts.length} artigos (${enCount} em inglês), RSS bilíngue, sitemap e llms.txt gerados.`
+    `Conteúdo preparado: ${posts.length} artigos (${enCount} em inglês), ${rasterizedSvgs} diagramas SVG->PNG, RSS bilíngue, sitemap e llms.txt gerados.`
   );
 }
 

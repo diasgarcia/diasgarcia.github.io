@@ -31,15 +31,15 @@ describe('markdown-renderer', () => {
       articleFile
     );
     const relativeAsset = resolveArticleAssetUrl('./assets/diagrama.png', articleFile);
-    const externalUrl = resolveArticleAssetUrl('https://example.com/img.png', articleFile);
+    const externalUrl = resolveArticleAssetUrl('https://example.com/img.svg', articleFile);
 
     expect(datedAsset).toBe(
-      '/artigos/2026/06/05/sistema-financeiro-na-pratica-cwi/assets/camadas-sfn.svg'
+      '/artigos/2026/06/05/sistema-financeiro-na-pratica-cwi/assets/camadas-sfn.png'
     );
     expect(relativeAsset).toBe(
       '/artigos/2026/06/05/sistema-financeiro-na-pratica-cwi/assets/diagrama.png'
     );
-    expect(externalUrl).toBe('https://example.com/img.png');
+    expect(externalUrl).toBe('https://example.com/img.svg');
   });
 
   it('deve destacar código, reescrever imagens HTML e abrir links externos em nova aba', () => {
@@ -61,7 +61,7 @@ describe('markdown-renderer', () => {
     expect(html).toContain('target="_blank" rel="noopener noreferrer"');
     expect(html).toContain('class="hljs language-ts"');
     expect(html).toContain('data-testid="article-code-copy"');
-    expect(html).toContain('src="/artigos/2026/06/05/sfn/assets/camadas.svg"');
+    expect(html).toContain('src="/artigos/2026/06/05/sfn/assets/camadas.png"');
     expect(html).toContain('loading="lazy"');
     expect(html).toContain('decoding="async"');
   });
