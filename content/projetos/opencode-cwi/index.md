@@ -5,21 +5,19 @@ articles: []
 
 ## Contexto
 
-Mantenho a distribuição corporativa do OpenCode (baseada no `anomalyco/opencode`, em TypeScript e Bun) usada no dia a dia de engenharia da CWI. O desafio de manter um fork interno de uma ferramenta que evolui toda semana é entregar autenticação corporativa, atualizações seguras e isolamento local sem travar atrás do upstream.
+Mantenho a distribuição corporativa do OpenCode (baseada no `anomalyco/opencode`, em TypeScript e Bun) usada no dia a dia de engenharia da CWI. Ela entrega autenticação corporativa, atualizações automáticas e isolamento local sem ficar presa em versões antigas do upstream.
 
-## O que construí e mantenho
+## Problemas reais resolvidos
 
-Isolei todas as customizações internas em módulos próprios para reduzir ao máximo o diff sobre o código original. Isso cobre o atualizador automático, a migração na primeira execução, o instalador de `PATH`, a autenticação corporativa via MSAL e a ponte SSE com o provedor de modelos. Num salto grande de upstream (`v2.6.7` para `v2.7.0`, com 1.507 arquivos alterados), só 8 arquivos (cerca de 63 linhas) tocaram os nossos ganchos e a adaptação exigiu 4 linhas.
+Manter um fork de uma ferramenta que muda toda semana costuma virar pesadelo de merge. Isolei todas as customizações internas em módulos próprios (atualizador, migração no primeiro uso, instalador de `PATH`, autenticação MSAL e ponte SSE). Num salto grande de upstream (`v2.6.7` para `v2.7.0`, com 1.507 arquivos alterados), só 8 arquivos (cerca de 63 linhas) tocaram os nossos ganchos e a adaptação levou 4 linhas.
 
-O atualizador baixa os binários em paralelo usando faixas HTTP (`6 x 4 MB`), com retentativas, dupla verificação SHA-256 e barra de progresso em tempo real. No Windows, ele lida com bloqueio de arquivo em execução e faz limpeza automática em caso de falha.
+Em sessões longas de código, o recorte deslizante de histórico invalidava o cache KV de prompt e acabava descartando o prompt original do usuário. Troquei a estratégia na ponte com os modelos por limites imutáveis por papel e subi a janela efetiva para 500k tokens em templates de código, reduzindo compactações em cascata e cache misses.
 
-Também separei os diretórios globais de dados, configuração, cache e estado. Assim, a versão corporativa convive com uma instalação pessoal do OpenCode na mesma máquina sem perder a leitura de pastas `.opencode/` por projeto.
-
-Na ponte com os modelos, subi o limite efetivo de contexto para 500k tokens em templates de código. Também troquei o recorte deslizante de histórico por limites imutáveis por papel, mantendo o prompt original intacto e preservando o cache KV em sessões longas.
+No Windows, atualizar um binário em execução falha por bloqueio de arquivo, e vários devs precisavam usar o OpenCode pessoal e o corporativo na mesma máquina. Implementei download paralelo por faixas HTTP (`6 x 4 MB`) com retentativas, dupla verificação SHA-256, tratamento de arquivo bloqueado com limpeza em caso de falha e isolamento total dos diretórios globais de dados, configuração, cache e estado (mantendo `.opencode/` por projeto).
 
 ## Entregas e impacto
 
-- Fork mantido próximo do upstream com baixo custo de merge, comprovado em atualizações grandes.
-- Atualização automática com integridade validada em SHA-256 e distribuição via scripts `.sh` e `.ps1`.
-- Isolamento total do ambiente local, evitando conflito entre uso corporativo e pessoal na mesma máquina.
-- Sessões longas mais estáveis, com menos compactações em cascata e menor perda de cache de prompt.
+- Fork mantido próximo do upstream com baixo custo de merge, validado em atualizações grandes.
+- Atualização automática com integridade em SHA-256 e distribuição via scripts `.sh` e `.ps1`.
+- Isolamento do ambiente local sem conflito entre uso corporativo e pessoal na mesma máquina.
+- Sessões longas mais estáveis, com menos compactações em cascata e maior aproveitamento de cache KV.

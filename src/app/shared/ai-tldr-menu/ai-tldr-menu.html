@@ -1,0 +1,58 @@
+<div class="ai-tldr" [class.is-open]="menuOpen()" [attr.data-testid]="testIdPrefix() + '-ai-tldr'">
+  <button
+    type="button"
+    class="ai-tldr-trigger"
+    [attr.data-testid]="testIdPrefix() + '-ai-tldr-toggle'"
+    [attr.aria-expanded]="menuOpen()"
+    [attr.aria-label]="tooltip()"
+    [attr.title]="tooltip()"
+    aria-haspopup="menu"
+    (click)="toggleMenu()"
+  >
+    <span class="ai-tldr-label">{{ localeStore.copy().writing.aiSummaryToggle }}</span>
+    <app-icon class="ai-tldr-icon" name="sparkles" [size]="15" />
+  </button>
+
+  @if (menuOpen()) {
+    <div
+      class="ai-tldr-menu"
+      role="menu"
+      [attr.data-testid]="testIdPrefix() + '-ai-tldr-menu'"
+      [attr.aria-label]="localeStore.copy().writing.aiSummaryHeading"
+    >
+      <span class="ai-tldr-heading">{{ localeStore.copy().writing.aiSummaryHeading }}</span>
+      @for (item of aiLinks(); track item.id) {
+        <a
+          class="ai-tldr-item"
+          role="menuitem"
+          [attr.data-testid]="testIdPrefix() + '-ai-link-' + item.id"
+          [href]="item.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          (click)="closeMenu()"
+        >
+          <span>{{ item.label }}</span>
+          <app-icon name="arrow-up-right" [size]="12" />
+        </a>
+      }
+      <span class="ai-tldr-divider" role="separator"></span>
+      <button
+        type="button"
+        class="ai-tldr-item"
+        [class.is-copied]="copiedMarkdown()"
+        role="menuitem"
+        [attr.data-testid]="testIdPrefix() + '-copy-markdown'"
+        (click)="copyMarkdown()"
+      >
+        <span>
+          {{
+            copiedMarkdown()
+              ? localeStore.copy().writing.copiedMarkdown
+              : localeStore.copy().writing.copyMarkdown
+          }}
+        </span>
+        <app-icon [name]="copiedMarkdown() ? 'check' : 'copy'" [size]="12" />
+      </button>
+    </div>
+  }
+</div>

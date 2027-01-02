@@ -1,64 +1,14 @@
 <header class="article-header" data-testid="article-header">
   <h1 class="article-title" data-testid="article-title">{{ article().title }}</h1>
   <app-page-bar [enRoute]="enRoute()" [ptRoute]="ptRoute()">
-    <div class="ai-tldr" [class.is-open]="menuOpen()" data-testid="article-ai-tldr">
-      <button
-        type="button"
-        class="ai-tldr-trigger"
-        data-testid="article-ai-tldr-toggle"
-        [attr.aria-expanded]="menuOpen()"
-        [attr.aria-label]="localeStore.copy().writing.aiSummaryTooltip"
-        [attr.title]="localeStore.copy().writing.aiSummaryTooltip"
-        aria-haspopup="menu"
-        (click)="toggleMenu()"
-      >
-        <span class="ai-tldr-label">{{ localeStore.copy().writing.aiSummaryToggle }}</span>
-        <app-icon class="ai-tldr-icon" name="sparkles" [size]="15" />
-      </button>
-
-      @if (menuOpen()) {
-        <div
-          class="ai-tldr-menu"
-          role="menu"
-          data-testid="article-ai-tldr-menu"
-          [attr.aria-label]="localeStore.copy().writing.aiSummaryHeading"
-        >
-          <span class="ai-tldr-heading">{{ localeStore.copy().writing.aiSummaryHeading }}</span>
-          @for (item of aiLinks(); track item.id) {
-            <a
-              class="ai-tldr-item"
-              role="menuitem"
-              [attr.data-testid]="'article-ai-link-' + item.id"
-              [href]="item.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              (click)="closeMenu()"
-            >
-              <span>{{ item.label }}</span>
-              <app-icon name="arrow-up-right" [size]="12" />
-            </a>
-          }
-          <span class="ai-tldr-divider" role="separator"></span>
-          <button
-            type="button"
-            class="ai-tldr-item"
-            [class.is-copied]="copiedMarkdown()"
-            role="menuitem"
-            data-testid="article-copy-markdown"
-            (click)="copyMarkdown()"
-          >
-            <span>
-              {{
-                copiedMarkdown()
-                  ? localeStore.copy().writing.copiedMarkdown
-                  : localeStore.copy().writing.copyMarkdown
-              }}
-            </span>
-            <app-icon [name]="copiedMarkdown() ? 'check' : 'copy'" [size]="12" />
-          </button>
-        </div>
-      }
-    </div>
+    <app-ai-tldr-menu
+      [markdownUrl]="markdownUrl()"
+      [promptTemplate]="localeStore.copy().writing.aiSummaryPrompt"
+      [tooltip]="localeStore.copy().writing.aiSummaryTooltip"
+      [markdownText]="article().markdown"
+      [fallbackTitle]="article().title"
+      testIdPrefix="article"
+    />
     <span class="bar-divider" aria-hidden="true"></span>
   </app-page-bar>
 

@@ -48,18 +48,8 @@
   @if (project().stack.length > 0) {
     <p class="project-stack" data-testid="project-stack">{{ project().stack.join(' · ') }}</p>
   }
-  @if (project().hasDetailPage || project().links.length > 0) {
+  @if (project().links.length > 0) {
     <p class="project-links">
-      @if (project().hasDetailPage) {
-        <a
-          class="project-link project-link-detail"
-          [attr.data-testid]="'project-details-link-' + project().id"
-          [routerLink]="detailRoute()"
-        >
-          <span>{{ localeStore.copy().projects.viewDetails }}</span>
-          <app-icon name="arrow-right" [size]="12" />
-        </a>
-      }
       @for (link of project().links; track link.url) {
         <a
           class="project-link"

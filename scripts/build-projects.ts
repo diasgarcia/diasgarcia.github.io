@@ -2,6 +2,7 @@ import { access, cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/pro
 import path from 'node:path';
 import sharp from 'sharp';
 import { ALL_PROJECTS } from '../src/app/core/data/portfolio.ts';
+import type { ProjectItem } from '../src/app/core/models/portfolio';
 
 export interface ProjectDocFrontmatter {
   context?: string;
@@ -155,6 +156,45 @@ async function collectSvgFiles(directory: string): Promise<string[]> {
   return files;
 }
 
+function yamlString(value: string): string {
+  return JSON.stringify(value);
+}
+
+function buildPublishedProjectMarkdown(
+  project: ProjectItem | undefined,
+  lang: 'pt-BR' | 'en',
+  data: ProjectDocFrontmatter,
+  body: string
+): string {
+  if (!project) {
+    return body;
+  }
+
+  const name = typeof project.name === 'string' ? project.name : project.name[lang];
+  const lines: string[] = ['---', `title: ${yamlString(name)}`];
+  if (project.year) {
+    lines.push(`year: ${yamlString(project.year)}`);
+  }
+  if (data.context) {
+    lines.push(`context: ${yamlString(data.context)}`);
+  }
+  lines.push(`summary: ${yamlString(project.summary[lang])}`);
+  if (project.stack.length > 0) {
+    lines.push('stack:');
+    for (const tech of project.stack) {
+      lines.push(`  - ${yamlString(tech)}`);
+    }
+  }
+  if (project.links.length > 0) {
+    lines.push('links:');
+    for (const link of project.links) {
+      lines.push(`  - ${yamlString(`${link.label[lang]}: ${link.url}`)}`);
+    }
+  }
+  lines.push('---', '', `# ${name}`, '', body.replace(/^\s+/, ''));
+  return lines.join('\n');
+}
+
 export async function buildProjectsContent(): Promise<ProjectDocIndexItem[]> {
   await rm(targetProjectsDir, { recursive: true, force: true });
   await mkdir(targetProjectsDir, { recursive: true });
@@ -176,11 +216,17 @@ export async function buildProjectsContent(): Promise<ProjectDocIndexItem[]> {
     if (!(await fileExists(ptFilePath))) continue;
 
     await cp(slugSourceDir, path.join(targetProjectsDir, slug), { recursive: true });
+    const projectMeta = ALL_PROJECTS.find((item) => item.id === slug);
 
     const ptRaw = await readFile(ptFilePath, 'utf8');
     const ptParsed = parseProjectFrontmatter(ptRaw);
     const ptFilePosix = `${slug}/index.md`;
     const ptOgAbs = await resolveProjectOgSourceAbs(ptFilePosix, ptParsed.data, ptParsed.body);
+    await writeFile(
+      path.join(targetProjectsDir, slug, 'index.md'),
+      buildPublishedProjectMarkdown(projectMeta, 'pt-BR', ptParsed.data, ptParsed.body),
+      'utf8'
+    );
 
     const enFilePath = path.join(slugSourceDir, 'index.en.md');
     let enParsed: { data: ProjectDocFrontmatter; body: string } | null = null;
@@ -190,6 +236,11 @@ export async function buildProjectsContent(): Promise<ProjectDocIndexItem[]> {
       const enRaw = await readFile(enFilePath, 'utf8');
       enParsed = parseProjectFrontmatter(enRaw);
       enOgAbs = await resolveProjectOgSourceAbs(enFilePosix, enParsed.data, enParsed.body);
+      await writeFile(
+        path.join(targetProjectsDir, slug, 'index.en.md'),
+        buildPublishedProjectMarkdown(projectMeta, 'en', enParsed.data, enParsed.body),
+        'utf8'
+      );
     }
 
     let ptOgImage: string | undefined;

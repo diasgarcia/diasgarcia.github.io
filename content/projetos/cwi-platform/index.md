@@ -5,19 +5,19 @@ articles: []
 
 ## Contexto
 
-Atuo na Rocket, plataforma corporativa de produtos com IA generativa construída com TypeScript, React, Next.js, Node.js, FastAPI e PostgreSQL em ambiente Azure. Meu trabalho junta desenvolvimento fullstack, arquitetura de testes automatizados e segurança de aplicação (AppSec).
+Atuo na Rocket, plataforma corporativa de produtos com IA generativa construída com TypeScript, React, Next.js, Node.js, FastAPI e PostgreSQL em ambiente Azure. Meu trabalho cobre entregas fullstack (interface, APIs, RBAC, i18n e migrações de banco), arquitetura de testes automatizados e segurança de aplicação (AppSec).
 
-## O que construí e mantenho
+## Problemas reais resolvidos
 
-No desenvolvimento do produto, entrego funcionalidades de ponta a ponta entre interface, APIs, regras de autorização por papel (RBAC), internacionalização (i18n) e migrações de banco de dados. Também atuo na depuração de incidentes de borda em produção envolvendo WAF e políticas de CORS.
+Testar autorização RBAC, isolamento de tenant e validação real de tokens sem acoplar a suíte a contas pessoais era um ponto frágil. Implementei a esteira completa de testes em Playwright para API, frontend, banco e fluxos E2E rodando sobre a mesma pilha Docker Compose no ambiente local e no CI. Cada teste gera identidades e dados sintéticos isolados, validando assinatura real de tokens e permissões sem interferência entre execuções.
 
-Na frente de qualidade, estruturei e mantenho suítes nativas em Playwright para API, frontend, persistência em banco e fluxos E2E. Tudo roda sobre a mesma pilha Docker Compose no ambiente local e no CI. Os testes criam dados e identidades sintéticas por execução, validando assinatura real de tokens, tenant e permissões RBAC sem acoplar a automação a contas pessoais.
+Suítes longas atrasavam o feedback no CI, e testes de feature flags colidiam quando rodavam em paralelo. Estruturei gates de smoke e sanity que cobrem praticamente 100% do site, isolei execuções sequenciais para cenários de configuração e adicionei testes de carga e capacidade com k6.
 
-Para manter o pipeline previsível, separei gates de smoke e sanity no CI e isolei execuções sequenciais para cenários de feature flags. Também implantei testes de carga e capacidade com k6. Em segurança web, cuido do endurecimento com Content-Security-Policy (CSP), headers de segurança e atualização de runtimes e dependências críticas.
+Em produção e AppSec, atuei na depuração de incidentes de borda envolvendo regras de WAF e políticas de CORS, no endurecimento com Content-Security-Policy (CSP) e headers de segurança e na atualização contínua de runtimes e dependências críticas.
 
 ## Entregas e impacto
 
-- Cobertura automatizada entre interface, API e banco na mesma pilha Docker Compose reprodutível.
+- Esteira completa de testes em Playwright (smoke, sanity, API, banco e E2E) cobrindo praticamente 100% do site sobre a mesma pilha Docker Compose.
 - Validação real de autenticação, tenant e RBAC no CI sem dependência de credenciais pessoais.
-- Gates de smoke, sanity e testes de carga em k6 integrados à rotina de entrega.
-- Aplicação protegida com políticas estritas de CSP, headers de segurança e runtimes atualizados.
+- Testes de carga e capacidade em k6 integrados à rotina de entrega.
+- Aplicação endurecida com políticas estritas de CSP, headers de segurança e runtimes atualizados.

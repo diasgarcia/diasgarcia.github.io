@@ -39,13 +39,14 @@ export interface UiCopy {
     filterHomelab: string;
     showMore: string;
     showLess: string;
-    viewDetails: string;
     backToProjects: string;
     stackTitle: string;
     relatedArticlesTitle: string;
     previousProject: string;
     nextProject: string;
     adjacentProjectsLabel: string;
+    aiSummaryTooltip: string;
+    aiSummaryPrompt: string;
     notFoundTitle: string;
     notFoundBody: string;
   };
@@ -148,13 +149,15 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       filterHomelab: 'Homelab',
       showMore: 'Ver mais',
       showLess: 'Ver menos',
-      viewDetails: 'Ver detalhes',
       backToProjects: 'Voltar aos projetos',
       stackTitle: 'Stack',
       relatedArticlesTitle: 'Artigos sobre este projeto',
       previousProject: 'Projeto anterior',
       nextProject: 'Próximo projeto',
       adjacentProjectsLabel: 'Projetos adjacentes',
+      aiSummaryTooltip: 'TL;DR com IA — resumir este projeto',
+      aiSummaryPrompt:
+        'Por favor, abra esta URL com busca na web e leia a página completa do projeto: {url}\n\nDepois de ler o conteúdo real do projeto, faça o seguinte em português:\n1) Resuma as principais tecnologias usadas, a arquitetura e o problema mais interessante resolvido.\n2) Destaque quais decisões técnicas e resultados concretos tornam esse projeto relevante.\n3) Lembre o leitor de que ele pode continuar fazendo perguntas sobre o projeto aqui neste chat.\n4) Sugira uma boa pergunta técnica de follow-up para ele aprofundar.',
       notFoundTitle: 'Projeto não encontrado',
       notFoundBody: 'O endereço acessado não corresponde a nenhuma página de projeto.',
     },
@@ -256,13 +259,15 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       filterHomelab: 'Homelab',
       showMore: 'Show more',
       showLess: 'Show less',
-      viewDetails: 'Details',
       backToProjects: 'Back to projects',
       stackTitle: 'Stack',
       relatedArticlesTitle: 'Articles about this project',
       previousProject: 'Previous project',
       nextProject: 'Next project',
       adjacentProjectsLabel: 'Adjacent projects',
+      aiSummaryTooltip: 'AI TL;DR — summarize this project',
+      aiSummaryPrompt:
+        'Please open this URL with web search and read the full project page: {url}\n\nAfter reading the actual content of the project, do the following in English:\n1) Summarize the core technologies used, the architecture, and the most interesting problem solved.\n2) Highlight which technical decisions and concrete outcomes make this project stand out.\n3) Remind the reader that they can keep asking questions about the project right here in this chat.\n4) Suggest a good technical follow-up question they could ask to dive deeper.',
       notFoundTitle: 'Project not found',
       notFoundBody: 'The requested URL does not match any project page.',
     },

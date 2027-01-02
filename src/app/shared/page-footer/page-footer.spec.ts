@@ -3,10 +3,10 @@ import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { LocaleStore } from '../../core/services/locale/locale-store';
 import { LOCAL_STORAGE_TOKEN } from '../../core/tokens/browser.tokens';
-import { PageFooter, getCopyrightYears } from './page-footer';
+import { PageFooter, getCopyrightYear } from './page-footer';
 
 describe('PageFooter', () => {
-  it('deve exibir copyright dinâmico até o ano atual, RSS no idioma ativo e link do código-fonte', () => {
+  it('deve exibir copyright com o ano atual, RSS no idioma ativo e link do código-fonte', () => {
     TestBed.configureTestingModule({
       imports: [PageFooter],
       providers: [
@@ -26,10 +26,9 @@ describe('PageFooter', () => {
       '[data-testid="page-footer-source"]'
     ) as HTMLAnchorElement;
 
-    const expectedYears = getCopyrightYears();
-    expect(text).toContain(`${expectedYears} Rafael Dias Garcia`);
-    expect(getCopyrightYears(2025)).toBe('2025');
-    expect(getCopyrightYears(2028)).toBe('2025–2028');
+    const expectedYear = getCopyrightYear();
+    expect(text).toContain(`© ${expectedYear} Rafael Dias Garcia`);
+    expect(getCopyrightYear(2028)).toBe('2028');
     expect(rssLink.getAttribute('href')).toBe('/rss.xml');
     expect(sourceLink.getAttribute('href')).toBe('https://github.com/diasgarcia/diasgarcia.github.io');
 

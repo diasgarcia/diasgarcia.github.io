@@ -306,6 +306,25 @@ describe('ProjectDetailPage', () => {
     expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(
       'https://diasgarcia.com/images/og-card.png'
     );
+
+    const toggle = fixture.nativeElement.querySelector(
+      '[data-testid="project-ai-tldr-toggle"]'
+    ) as HTMLButtonElement;
+    toggle.click();
+    fixture.detectChanges();
+
+    const chatgpt = fixture.nativeElement.querySelector(
+      '[data-testid="project-ai-link-chatgpt"]'
+    ) as HTMLAnchorElement;
+    expect(chatgpt.href).toContain('https://chatgpt.com/?q=');
+    expect(chatgpt.href).toContain(
+      encodeURIComponent('https://diasgarcia.com/projetos/opencode-cwi/index.en.md')
+    );
+    expect(chatgpt.href).toContain(
+      encodeURIComponent(
+        '1) Summarize the core technologies used, the architecture, and the most interesting problem solved.'
+      )
+    );
   });
 
   it('deve atualizar imagem OG localizada em PT-BR e EN ao alternar idioma', async () => {

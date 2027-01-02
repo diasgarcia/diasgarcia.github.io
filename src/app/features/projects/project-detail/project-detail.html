@@ -22,21 +22,39 @@
     </div>
   } @else if (detail(); as current) {
     <article class="project-document" data-testid="project-document">
-      <app-project-header [project]="current.project" [context]="current.context" />
+      <app-project-header [detail]="current" />
       <app-markdown-prose
         [html]="current.html"
         proseTestId="project-prose"
         lightboxTestIdPrefix="project-lightbox"
       />
 
-      @if (current.project.stack.length > 0) {
+      @if (current.project.stack.length > 0 || current.project.links.length > 0) {
         <section class="project-section" aria-labelledby="project-stack-heading">
-          <h2 id="project-stack-heading" class="project-section-heading">
-            {{ localeStore.copy().projects.stackTitle }}
-          </h2>
-          <p class="project-stack-list" data-testid="project-detail-stack">
-            {{ current.project.stack.join(' · ') }}
-          </p>
+          @if (current.project.stack.length > 0) {
+            <h2 id="project-stack-heading" class="project-section-heading">
+              {{ localeStore.copy().projects.stackTitle }}
+            </h2>
+            <p class="project-stack-list" data-testid="project-detail-stack">
+              {{ current.project.stack.join(' · ') }}
+            </p>
+          }
+          @if (current.project.links.length > 0) {
+            <div class="project-links" data-testid="project-detail-links">
+              @for (link of current.project.links; track link.url) {
+                <a
+                  class="project-link"
+                  data-testid="project-detail-link"
+                  [href]="link.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{{ localeStore.text(link.label) }}</span>
+                  <app-icon name="arrow-up-right" [size]="12" />
+                </a>
+              }
+            </div>
+          }
         </section>
       }
 

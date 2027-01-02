@@ -125,6 +125,7 @@ export class ProjectsStore {
       resolvedLocale: variant.resolvedLocale,
       hasEnglish: Boolean(summary.translations.en),
       html: renderArticleMarkdown(markdown, variant.file, locale, '/projetos'),
+      markdown,
     };
 
     this.detailCache.set(cacheKey, detail);

@@ -5,15 +5,13 @@ articles: []
 
 ## Context
 
-I build and maintain internal MCP servers, reusable skills, and automations in TypeScript and Node.js. They connect coding agents to everyday team operations, including time-tracking queries and entries, internal workflows, and developer utilities.
+I build and maintain internal MCP servers, reusable skills, and automations in TypeScript and Node.js. Built on `@modelcontextprotocol/sdk` over `stdio` with Zod contract validation, Vitest suites, and `undici` or `playwright-core` integrations, they connect coding agents to team operations such as time-tracking queries and entries, internal workflows, and developer utilities.
 
-## What I built and maintain
+## Real engineering problems solved
 
-Each server is built on `@modelcontextprotocol/sdk` over `stdio`, with strict Zod contract validation, automated Vitest suites, and HTTP or browser integrations via `undici` and `playwright-core`.
+Connecting AI agents to corporate systems introduces two clear risks: leaking credentials into chat history and triggering unintended writes. I solved authentication by running MSAL login in the browser with MFA approval so passwords and verification codes never touch the chat, paired with deterministic local session reuse and logout. To limit operational risk, each server separates `read` (read-only queries) from `full` (write operations) through an explicit environment variable.
 
-Security is enforced by default. Servers expose explicit permission modes through environment configuration: `read` for read-only queries and `full` for write operations. Authentication runs in the browser through MSAL with MFA approval, so passwords and verification codes never touch the agent chat, paired with deterministic local session reuse and logout.
-
-For internal rollout, I set up a single-command build that bundles the standalone MCP server, helper CLI commands, and skill files into a self-contained `dist` package. Any teammate can connect it to their agent in three steps.
+I also removed setup friction across team machines with a single-command build that bundles the standalone MCP server, helper CLI commands, and skill files into a self-contained `dist` package. Any teammate can wire it into their agent in three steps.
 
 ## Key outcomes
 

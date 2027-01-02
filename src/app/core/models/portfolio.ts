@@ -67,6 +67,7 @@ export interface ProjectDocDetail {
   resolvedLocale: 'pt-BR' | 'en';
   hasEnglish: boolean;
   html: string;
+  markdown: string;
 }
 
 export interface CwiWorkItem {

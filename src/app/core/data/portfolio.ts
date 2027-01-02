@@ -52,8 +52,8 @@ export const CWI_WORK: CwiWorkItem[] = [
     },
     summary: {
       'pt-BR':
-        'Trabalho na plataforma interna que organiza e distribui skills e documentação técnica para agentes via MCP, incluindo autenticação federada e controle de acesso.',
-      en: 'Work on CWI’s internal platform that organizes and serves agent skills and technical documentation over MCP, including federated auth and access control.',
+        'Trabalho na plataforma interna que distribui regras de engenharia, padrões de arquitetura e skills dos fluxos da CWI para agentes via MCP, incluindo autenticação federada e controle de acesso.',
+      en: 'Work on CWI’s internal platform serving company engineering rules, architecture standards, and shared workflow skills to agents over MCP, including federated auth and access control.',
     },
     stack: ['FastAPI', 'Next.js', 'MCP', 'Docker'],
   },

@@ -3,12 +3,8 @@ import { PORTFOLIO_REPO_URL } from '../../core/data/portfolio';
 import { LocaleStore } from '../../core/services/locale/locale-store';
 import { Icon } from '../icon/icon';
 
-const COPYRIGHT_START_YEAR = 2025;
-
-export function getCopyrightYears(currentYear = new Date().getFullYear()): string {
-  return currentYear > COPYRIGHT_START_YEAR
-    ? `${COPYRIGHT_START_YEAR}–${currentYear}`
-    : `${COPYRIGHT_START_YEAR}`;
+export function getCopyrightYear(currentYear = new Date().getFullYear()): string {
+  return String(currentYear);
 }
 
 @Component({
@@ -21,7 +17,7 @@ export function getCopyrightYears(currentYear = new Date().getFullYear()): strin
 export class PageFooter {
   protected readonly localeStore = inject(LocaleStore);
   protected readonly repoUrl = PORTFOLIO_REPO_URL;
-  protected readonly copyrightYears = getCopyrightYears();
+  protected readonly copyrightYears = getCopyrightYear();
   protected readonly rssUrl = computed(() =>
     this.localeStore.locale() === 'pt-BR' ? '/pt/rss.xml' : '/rss.xml'
   );

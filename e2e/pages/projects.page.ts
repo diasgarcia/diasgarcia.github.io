@@ -38,7 +38,7 @@ export class ProjectsPage {
   }
 
   async openProjectDetail(id: string): Promise<void> {
-    await this.page.getByTestId(`project-details-link-${id}`).click();
+    await this.page.getByTestId(`project-detail-trigger-${id}`).click();
   }
 
   async expectAnchoredProjectVisible(): Promise<void> {

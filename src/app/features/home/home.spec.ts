@@ -40,7 +40,7 @@ describe('Home', () => {
     expect(text).toContain('Beremiz');
     expect(text).not.toContain('Partituras MCP');
     expect(text).toContain('Galaxy M51');
-    expect(text).toContain(`2025–${new Date().getFullYear()}`);
+    expect(text).toContain(`© ${new Date().getFullYear()} Rafael Dias Garcia`);
     expect(subtleLinks.map((a) => a.textContent?.trim())).toEqual([
       'UNIFIO',
       'CWI Software',

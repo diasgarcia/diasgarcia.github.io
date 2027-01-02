@@ -20,9 +20,9 @@ I wanted a quiet, low-power always-on machine to host my personal `ai-memory` se
 
 ## How it works
 
-An unused Samsung Galaxy M51 (Snapdragon 730G, 6 GB RAM, 7000 mAh battery) runs a custom Linux kernel with namespaces and cgroups enabled. On top of it, Debian 12 ARM64 boots isolated via `pivot_root`.
+An unused Samsung Galaxy M51 (8-core Snapdragon 730G, 5.4 GB usable RAM, 7,000 mAh battery) uses LineageOS and Magisk purely as a driver and boot layer. Built in WSL with Clang 19 and Thin LTO, a custom Linux `4.14.336+` kernel enables namespaces, `OverlayFS`, `veth`, `cgroups`, and `iptables`. On top of it, Debian 12 ARM64 boots from a 40 GB sparse `ext4` image isolated via `pivot_root`.
 
-Every service runs inside Docker and is reachable only through a private Tailscale mesh. No ports are exposed to the public internet.
+All 9 containers run on native Docker (`overlay2` and `iptables-legacy`) behind a private Tailscale mesh with device ACLs and zero public ports. Sanitized configs live in a private infrastructure repository, and a weekly cron job alerts Discord whenever Debian security updates are available.
 
 <figure>
   <img
@@ -34,9 +34,17 @@ Every service runs inside Docker and is reachable only through a private Tailsca
   <figcaption>Four-layer stack of the Galaxy M51 operating as a 24/7 ARM64 Linux server over Tailscale.</figcaption>
 </figure>
 
+## Real engineering problems solved
+
+While testing the custom kernel, a bug in `__range_close()` (`fs/file.c`) pinned CPU usage at 100% whenever modern binaries called `close_range()`, hanging `sudo`, `su`, and `sshd`. I patched the loop directly in my kernel fork before flashing the final image. Booting Debian with a plain `chroot` also broke `docker exec` and healthchecks because `setns(mnt_ns)` switched the process root back to Android; switching to `pivot_root . .oldroot` and unmounting the old root stabilized the mount namespace.
+
+To stay plugged in 24/7 without swelling the battery, I capped charging between 60% and 70% via Samsung's `sysfs` (`store_mode=1`). Whenever charging paused at 70%, Android looped trying to enter deep sleep (`PM: suspend`), pushing kernel CPU to 45% and 41 °C. Holding a kernel wakelock (`m51_server` in `/sys/power/wake_lock`) eliminated the suspend loops and dropped the device to 30 °C to 35 °C with 2% to 4% average CPU load and over 3 GB of free RAM.
+
+Brief Wi-Fi or router drops also caused Android to clear the `default` route in `table main`. I added a 1-minute cron watchdog (`m51-net-watchdog`) that maintains Docker `ip rule` priorities, reads the active gateway from `dumpsys connectivity`, and restores the default route and low-latency Wi-Fi mode automatically.
+
 ## Key highlights
 
-- Custom kernel and isolated Debian 12 ARM64 via `pivot_root` running native Docker.
-- Hosts my personal `ai-memory` server syncing project memory across machines.
-- Runs the daily Tech Skills Brasil ingestion and dataset refresh cron jobs.
-- AdGuard Home, Beszel monitoring, and Tailscale-only access drawing only a few watts.
+- Custom Linux `4.14.336+` kernel with a `close_range()` fix, kernel wakelock, and isolated Debian 12 ARM64 via `pivot_root` running native Docker.
+- Automatic network recovery (`m51-net-watchdog`) and 60% to 70% battery cap acting as a built-in UPS.
+- Hosts my personal `ai-memory` server with local vector search (`all-MiniLM-L6-v2`) and 3-slot rotating backups to a private release.
+- Homepage, AdGuard Home (parallel DoH), Beszel, Uptime Kuma, Dockge, IT-Tools, FileBrowser, Samba (SMB3), and Tech Skills Brasil cron over Tailscale.

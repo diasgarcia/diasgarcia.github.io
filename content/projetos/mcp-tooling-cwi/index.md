@@ -5,18 +5,16 @@ articles: []
 
 ## Contexto
 
-Desenvolvo e mantenho servidores MCP, skills reutilizáveis e automações internas em TypeScript e Node.js. Essas ferramentas ligam agentes de código às rotinas da equipe, como consultas e registros de apontamento de horas, fluxos internos e utilitários de trabalho.
+Desenvolvo e mantenho servidores MCP, skills reutilizáveis e automações internas em TypeScript e Node.js. Construídos sobre `@modelcontextprotocol/sdk` via `stdio`, com contratos validados em Zod, testes em Vitest e integrações com `undici` e `playwright-core`, eles ligam agentes de código a rotinas como apontamento de horas, fluxos internos e utilitários de trabalho.
 
-## O que construí e mantenho
+## Problemas reais resolvidos
 
-Construo os servidores sobre `@modelcontextprotocol/sdk` via `stdio`, com contratos validados em Zod, suíte de testes em Vitest e integrações HTTP e de navegador com `undici` e `playwright-core`.
+Conectar agentes de IA a sistemas corporativos traz dois riscos imediatos: trafegar credenciais no histórico do chat e disparar escritas sem intenção. Resolvi a autenticação movendo o login MSAL para o navegador com aprovação MFA, sem nunca passar senhas ou códigos de verificação pelo chat, somado a reaproveitamento local de sessão e logout determinístico. Para conter risco operacional, cada servidor separa explicitamente o modo `read` (somente consultas) do modo `full` (escrita) via variável de ambiente.
 
-Adotei segurança por padrão nas integrações. Cada servidor separa explicitamente o modo `read` (somente consultas) do modo `full` (com permissão de escrita) por variável de ambiente. A autenticação acontece no navegador via MSAL com aprovação MFA, sem nunca trafegar senhas ou códigos de verificação no chat do agente, com reaproveitamento local de sessão e logout determinístico.
-
-Na distribuição interna, criei um build de comando único que empacota o servidor MCP, os utilitários de CLI e os artefatos de skill em um diretório `dist` autônomo. Com isso, qualquer pessoa do time conecta a ferramenta ao próprio agente em três passos.
+Também reduzi o atrito de adoção nas máquinas do time criando um build de comando único que empacota o servidor MCP, os utilitários de CLI e os arquivos de skill em um diretório `dist` autônomo. Assim, qualquer pessoa conecta a ferramenta ao próprio agente em três passos.
 
 ## Entregas e impacto
 
 - Menor risco operacional com separação explícita entre modo somente leitura e operações de escrita.
-- Autenticação corporativa segura via navegador e MFA fora do histórico de conversa da IA.
+- Autenticação corporativa via navegador e MFA fora do histórico de conversa da IA.
 - Pacote autônomo pronto para instalação rápida nas máquinas da equipe com cobertura automatizada em Vitest.
