@@ -159,4 +159,4 @@ O que eu mais gostei nessa iniciação foi sair um pouco do "como eu implemento 
 
 Essa diferença muda bastante coisa. O código continua sendo JavaScript, Java, SQL, endpoint, tabela e teste. Mas o peso do que está sendo representado ali muda, e muda bastante.
 
-No fim, software financeiro é software com memória, responsabilidade e consequências. Quanto mais cedo a gente entende isso, melhor a gente desenha sistemas que não apenas funcionam, mas também conseguem explicar o que fizeram.
+No fim, software financeiro é software com memória, responsabilidade e consequências. Quanto mais cedo a gente entende isso, melhor a gente desenha sistemas que funcionam e conseguem explicar o que fizeram.

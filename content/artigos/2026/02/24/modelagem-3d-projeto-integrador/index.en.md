@@ -1,34 +1,34 @@
 ---
 title: "Integrative Project III: Getting Started with 3D Modeling"
-excerpt: "First steps into 3D modeling with Blender for my Software Engineering Integrative Project III course, comparing reference models and early results."
+excerpt: "First steps into 3D modeling with Blender for Software Engineering Integrative Project III, comparing reference models and early results."
 ---
 
-This semester in my Software Engineering program at UNIFIO, we started **Integrative Project III**. Unlike purely code-centric classes, this course takes a very hands-on turn: **3D Modeling and 3D Printing**.
+This semester in my Software Engineering program at UNIFIO, we started Integrative Project III. Unlike purely code-focused classes, this course centers on 3D modeling and 3D printing.
 
-The goal is to learn how to model three-dimensional objects using [Blender](https://store.steampowered.com/app/365670/Blender/) and later print them on the university's 3D printers. Stepping out of the IDE and into a 3D viewport has been a refreshing change of pace.
+The goal is to model objects in [Blender](https://store.steampowered.com/app/365670/Blender/) and later print them on the university's 3D printers. Stepping out of the IDE into a 3D viewport has been a welcome change of pace.
 
 ---
 
-## Course Goals
+## Course goals
 
-The syllabus focuses on practical integration:
+The syllabus covers four areas:
 
 - Building foundational 3D modeling skills.
-- Designing objects ready for physical 3D printing.
-- Understanding the technical constraints of 3D printing.
-- Optimizing models for both structural efficiency and aesthetics.
+- Preparing objects ready for physical 3D printing.
+- Understanding the technical limits of 3D printers.
+- Refining geometry for strength and finish.
 
 ---
 
-## First Assignment: Replicating Reference Models
+## First assignment: replicating reference models
 
-To build muscle memory with Blender's core tools (extrusion, scaling, rotation, modifiers), Professor Sérgio Delfino gave us an initial practice assignment: replicate four low-poly models from reference images.
+To practice extrusion, scaling, rotation, and modifiers in Blender, Professor Sérgio Delfino gave us an initial assignment: replicate four low-poly models from reference images.
 
-Below are my first attempts side by side with the original references.
+Here are my first attempts side by side with the original references.
 
-### 1. The Robot
+### 1. The robot
 
-One of the first exercises to practice positioning and shaping basic primitives.
+First exercise practicing positioning and basic primitives.
 
 <div class="row">
     <div class="col-md-6 mb-3">
@@ -45,7 +45,7 @@ One of the first exercises to practice positioning and shaping basic primitives.
     </div>
 </div>
 
-### 2. The Airplane
+### 2. The airplane
 
 More detail in the wings and propeller, where keeping proportions right was the main challenge.
 
@@ -64,7 +64,7 @@ More detail in the wings and propeller, where keeping proportions right was the 
     </div>
 </div>
 
-### 3. The Castle
+### 3. The castle
 
 Focused on repetition and cylindrical structures.
 
@@ -83,7 +83,7 @@ Focused on repetition and cylindrical structures.
     </div>
 </div>
 
-### 4. The Lamp
+### 4. The lamp
 
 Smoother, curved geometry.
 
@@ -104,16 +104,13 @@ Smoother, curved geometry.
 
 ---
 
-## The Integrative Project
+## The integrative project
 
-The heart of the course is teaming up in groups of 6 to 10 students to solve a real-world need using 3D modeling and printing.
+The main part of the course brings groups of 6 to 10 students together to solve a real problem with 3D modeling and printing.
 
-It isn't just about printing decorative trinkets — past cohorts delivered genuinely useful engineering solutions:
+The goal is building functional parts rather than decorative trinkets. Past cohorts produced strong projects. Some groups designed replacement parts for agricultural machinery with the Agronomy department, requiring millimeter precision and material strength analysis. Another group built a prosthetic beak for a toucan used in veterinary rehabilitation.
 
-- **Interdisciplinary collaboration:** students designed replacement parts for agricultural machinery alongside the Agronomy department, requiring millimeter precision and material strength analysis.
-- **Social impact:** another group created a prosthetic beak for a toucan, showing how 3D printing can support veterinary care and wildlife rehabilitation.
-
-Our group is currently brainstorming and researching our own project scope. I'll keep documenting our progress and design choices here.
+Our group is researching which problem to tackle. I will keep documenting our progress and design choices here.
 
 <p class="text-center my-5">
     <a href="https://github.com/rafaeldiasgarcia/trabalho-integrador-blender"

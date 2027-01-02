@@ -36,12 +36,37 @@ export interface ProjectItem {
   id: string;
   name: string | LocalizedText;
   icon?: string;
-  year: string;
-  kind: 'public' | 'homelab';
+  year?: string;
+  kind: 'public' | 'cwi' | 'homelab';
   summary: LocalizedText;
-  detail: LocalizedText;
   stack: string[];
   links: ProjectLink[];
+}
+
+export interface ProjectDocVariant {
+  context: string;
+  file: string;
+  ogImage?: string;
+}
+
+export interface ProjectDocSummary {
+  id: string;
+  articleSlugs: string[];
+  translations: {
+    'pt-BR': ProjectDocVariant;
+    en?: ProjectDocVariant;
+  };
+}
+
+export interface ProjectDocDetail {
+  project: ProjectItem;
+  context: string;
+  file: string;
+  ogImage?: string;
+  articleSlugs: string[];
+  resolvedLocale: 'pt-BR' | 'en';
+  hasEnglish: boolean;
+  html: string;
 }
 
 export interface CwiWorkItem {

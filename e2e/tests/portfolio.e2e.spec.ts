@@ -1,10 +1,11 @@
 import { MOCK_ARTICLE_DATA, MOCK_CONTACT_DATA } from '../data/articles.data';
+import { MOCK_PROJECT_DATA } from '../data/projects.data';
 import { test } from '../fixtures/frontend.fixture';
 
 test.describe('Portfólio', () => {
   test(
     'deve percorrer jornada em inglês no tema claro por bio, projetos, artigos e artigo inexistente @e2e',
-    async ({ homePage, projectsPage, articlesPage, articleDetailPage }) => {
+    async ({ homePage, projectsPage, projectDetailPage, articlesPage, articleDetailPage }) => {
       await homePage.goto('/');
       await homePage.expectLoaded();
       await homePage.expectArtLoaded();
@@ -29,7 +30,24 @@ test.describe('Portfólio', () => {
       await projectsPage.expectGroupCollapsed('public');
       await projectsPage.toggleGroup('public');
       await projectsPage.expectGroupExpanded('public');
-      await projectsPage.bar.goHome();
+      await projectsPage.openProjectDetail(MOCK_PROJECT_DATA.primarySlug);
+      await projectDetailPage.expectLoaded(MOCK_PROJECT_DATA.primaryName, { withImage: true });
+      await projectDetailPage.expectNoHorizontalOverflow();
+      await projectDetailPage.openAndCloseLightbox();
+      await projectDetailPage.copyFirstCodeBlock('Copied');
+      await projectDetailPage.expectRelatedArticlesContain(MOCK_ARTICLE_DATA.primaryTitleEn);
+      await projectDetailPage.expectPaginationVisible();
+      await projectDetailPage.openNextProject();
+      await projectDetailPage.expectLoaded(MOCK_PROJECT_DATA.cwiName);
+      await projectDetailPage.expectMetaText(MOCK_PROJECT_DATA.cwiContextEn);
+      await projectDetailPage.bar.switchToPortuguese();
+      await projectDetailPage.bar.expectLocale('pt-BR');
+      await projectDetailPage.expectMetaText(MOCK_PROJECT_DATA.cwiContextPt);
+      await projectDetailPage.bar.switchToEnglish();
+      await projectDetailPage.bar.expectLocale('en');
+      await projectDetailPage.goto(MOCK_PROJECT_DATA.missingSlug, 'en');
+      await projectDetailPage.expectNotFound();
+      await projectDetailPage.bar.goHome();
       await homePage.expectLoaded();
 
       await homePage.openAllArticles();

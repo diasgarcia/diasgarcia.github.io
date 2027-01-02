@@ -1,6 +1,6 @@
 ---
 title: "Building a Sheet Music API with Spring Boot during CWI Crescer"
-excerpt: "How I used a sheet music REST API to practice layered Spring Boot architecture during Crescer Level 2 — connecting controllers, services, mappers, validators, and JPA."
+excerpt: "How I used a sheet music REST API to practice layered Spring Boot architecture during Crescer Level 2, connecting controllers, services, mappers, validators, and JPA."
 ---
 
 In early 2026 I joined **CWI Crescer Level 2** on the **Java & Spring Boot** track. Since I can't publish the official program project, I built a small side project to practice the exact same patterns in the open: a **sheet music API**.
@@ -25,11 +25,11 @@ This API isn't meant for production; it's a public sandbox to reinforce the exac
 
 At the entry point sits `PatituraController`, annotated with `@RestController` and mapped to `/partituras`:
 
-- **GET `/partituras`** — Lists all sheet music in a summary projection (`id`, title, composer, rating).
-- **GET `/partituras/{id}`** — Returns full details for a single piece.
-- **POST `/partituras`** — Creates a new entry from a JSON payload.
-- **PUT `/partituras/{id}`** — Updates an existing entry.
-- **DELETE `/partituras/{id}`** — Deletes an entry by `id`.
+- **GET `/partituras`**: Lists all sheet music in a summary projection (`id`, title, composer, rating).
+- **GET `/partituras/{id}`**: Returns full details for a single piece.
+- **POST `/partituras`**: Creates a new entry from a JSON payload.
+- **PUT `/partituras/{id}`**: Updates an existing entry.
+- **DELETE `/partituras/{id}`**: Deletes an entry by `id`.
 
 In practice, the controller does very little beyond receiving the HTTP request, deserializing it into a request DTO (`AdicionarPartituraRequest` or `AtualizarPartituraRequest`), and delegating the real work to the **service** layer.
 

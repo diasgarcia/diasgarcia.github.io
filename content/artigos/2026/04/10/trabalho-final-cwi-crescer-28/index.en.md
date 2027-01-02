@@ -1,11 +1,11 @@
 ---
 title: "DEFI Finances: test automation in the CWI Crescer 28 capstone project"
-excerpt: "How we designed the quality strategy and test automation for the DEFI Finances POC — layered Playwright architecture, contract tests, race conditions, and 95% coverage in two weeks."
+excerpt: "How we designed the quality strategy and test automation for the DEFI Finances POC with layered Playwright suites, contract tests, race conditions, and 95% coverage in two weeks."
 ---
 
-**CWI Crescer 28** wrapped up with a capstone project: each team received a product brief and had just over two weeks to deliver a working application from scratch. My team — Mateus, Fabrício, Júlia, João, and I — took on SMB financial management. Mateus and I worked as QAs while the other three focused on development.
+**CWI Crescer 28** wrapped up with a capstone project: each team received a product brief and had just over two weeks to deliver a working application from scratch. My team (Mateus, Fabrício, Júlia, João, and I) took on SMB financial management. Mateus and I worked as QAs while the other three focused on development.
 
-The result was **DEFI Finances**: an intelligent cash-flow assistant POC. This post isn't about the product pitch — it's about what I actually built on the project: the quality strategy and test automation suite.
+The result was **DEFI Finances**, a cash-flow assistant POC. This post focuses on what I built on the project: the quality strategy and test automation suite.
 
 > The codebase is proprietary to CWI and belongs to a real client, so I cannot publish it publicly. The snippets below are anonymized to illustrate the patterns we used without exposing product details.
 
@@ -21,7 +21,7 @@ DEFI Finances addresses a concrete pain point: business managers struggle to spo
 - PDF statement exports;
 - financial scenario simulation (sandbox);
 - 7-, 15-, and 30-day balance projections;
-- integration with CWI's internal AI assistant — a chatbot that reads the user's financial context and answers questions like *"if I close this expense on Friday, what will my balance look like at the end of the month?"*;
+- integration with CWI's internal AI assistant, a chatbot that reads the user's financial context and answers questions like *"if I close this expense on Friday, what will my balance look like at the end of the month?"*;
 - full auditing of critical actions;
 - Multi-Tenant architecture: each company only sees its own data.
 
@@ -31,7 +31,7 @@ Stack: Angular 20 on the frontend, Spring Boot on the backend, Playwright + Post
 
 ## Timeline and Shift-Left Testing
 
-We ran from March 24 to April 10 — about two and a half weeks. The first week was dedicated entirely to planning: we wrote all User Stories following *"As a [persona], I want [feature], so that [business value]"*, defined acceptance criteria in Gherkin, and aligned on `data-testid` attributes with the developers before a single line of code was written.
+We ran from March 24 to April 10, about two and a half weeks. The first week was dedicated entirely to planning: we wrote all User Stories following *"As a [persona], I want [feature], so that [business value]"*, defined acceptance criteria in Gherkin, and aligned on `data-testid` attributes with the developers before a single line of code was written.
 
 That is **Shift-Left Testing** in action: quality starts at conception, not at handoff. In practice, by the time the first endpoint went live, its test already existed. There was no guesswork over requirements because the acceptance criteria served as the single source of truth from day one.
 
@@ -160,13 +160,13 @@ authenticatedAccount: async ({ request }, use) => {
 },
 ```
 
-Every test receives `authenticatedAccount` and starts with a real, isolated tenant in the database — guaranteeing Multi-Tenant isolation across parallel runs.
+Every test receives `authenticatedAccount` and starts with a real, isolated tenant in the database, keeping Multi-Tenant isolation intact across parallel runs.
 
 ---
 
 ## Catching race conditions
 
-One of the most impactful findings came from concurrency testing. The system allowed two simultaneous registration requests with the same email — or the same CNPJ (tax ID) — to succeed, creating duplicate records and threatening Multi-Tenant isolation.
+One of the most impactful findings came from concurrency testing. The system allowed two simultaneous registration requests with the same email or the same CNPJ (tax ID) to succeed, creating duplicate records and threatening Multi-Tenant isolation.
 
 The test that caught it fired both requests concurrently with `Promise.all`:
 
@@ -185,13 +185,13 @@ async [assertSingleSuccessAndConflict]() {
 }
 ```
 
-The fix belonged at the persistence layer — database uniqueness constraints on CNPJ and email — rather than application memory checks. Enforcing integrity at the database ensures consistency regardless of concurrency.
+The fix belonged at the persistence layer, using database uniqueness constraints on CNPJ and email rather than application memory checks. Enforcing integrity at the database ensures consistency regardless of concurrency.
 
 ---
 
 ## Hybrid strategy: not everything should be automated
 
-Out of 175 planned scenarios, 167 were automated — 95.42% coverage. The remaining 8 were tested manually and exploratorily by deliberate choice.
+Out of 175 planned scenarios, 167 were automated, reaching 95.42% coverage. The remaining 8 were tested manually and exploratorily by deliberate choice.
 
 The AI chatbot responds non-deterministically: the same question can yield different valid phrasings, so rigid assertions would produce flaky false negatives. Likewise, dynamically rendered Angular charts would create brittle scripts expensive to maintain in a short sprint.
 
@@ -229,4 +229,4 @@ The 11 bugs included missing CNPJ validation, unauthorized collaborator access t
 
 Three months earlier, I didn't even know what a Page Object was. By the end of this sprint, I could design a layered suite from scratch, align testability with developers before the first commit, and uncover bugs the application didn't know it had.
 
-Mateus was a true partner throughout — we split automation fronts, reviewed each other's code, and crossed the finish line together. Crescer 28 wraps up here, and what I learned in those two weeks stays with me.
+Mateus was a true partner throughout. We split automation fronts, reviewed each other's code, and crossed the finish line together. Crescer 28 wraps up here, and what I learned in those two weeks stays with me.

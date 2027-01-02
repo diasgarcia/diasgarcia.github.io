@@ -1,6 +1,8 @@
 import { access, cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { ALL_PROJECTS } from '../src/app/core/data/portfolio.ts';
+import { buildProjectsContent, type ProjectDocIndexItem } from './build-projects.ts';
 import {
   extractArticleOgSource,
   resolveArticleOgImages,
@@ -371,7 +373,10 @@ ${ptItems}
   await writeFile(rssFeedPtPath, rssPt, 'utf8');
 }
 
-async function buildSitemap(posts: ArticlePost[]): Promise<void> {
+async function buildSitemap(
+  posts: ArticlePost[],
+  projects: ProjectDocIndexItem[]
+): Promise<void> {
   const latestDate = posts[0]?.date ?? new Date().toISOString().slice(0, 10);
   const pairs = [
     { en: '/', pt: '/pt/', priority: '1.0' },
@@ -410,7 +415,20 @@ async function buildSitemap(posts: ArticlePost[]): Promise<void> {
     ];
   });
 
-  const urls = [...localizedUrls, ...articleUrls];
+  const projectUrls = projects.flatMap((project) => {
+    const slug = encodeURIComponent(project.id);
+    const alternates = [
+      { hreflang: 'en', href: `${SITE_URL}/projects/${slug}/` },
+      { hreflang: 'pt-BR', href: `${SITE_URL}/pt/projetos/${slug}/` },
+      { hreflang: 'x-default', href: `${SITE_URL}/projects/${slug}/` },
+    ];
+    return [
+      { loc: `${SITE_URL}/projects/${slug}/`, lastmod: latestDate, priority: '0.85', alternates },
+      { loc: `${SITE_URL}/pt/projetos/${slug}/`, lastmod: latestDate, priority: '0.85', alternates },
+    ];
+  });
+
+  const urls = [...localizedUrls, ...projectUrls, ...articleUrls];
 
   const entries = urls
     .map((item) => {
@@ -437,7 +455,10 @@ ${entries}
   await writeFile(sitemapPath, sitemap, 'utf8');
 }
 
-async function buildLlmsTxt(posts: ArticlePost[]): Promise<void> {
+async function buildLlmsTxt(
+  posts: ArticlePost[],
+  projects: ProjectDocIndexItem[]
+): Promise<void> {
   const articleLines = posts
     .map((post) => {
       const slug = encodeURIComponent(post.id);
@@ -447,6 +468,17 @@ async function buildLlmsTxt(posts: ArticlePost[]): Promise<void> {
       }
       return `- [${post.title}](${SITE_URL}/pt/artigos/${slug}/) (${post.date}): ${post.excerpt}`;
     })
+    .join('\n');
+
+  const projectLines = projects
+    .map((doc) => {
+      const meta = ALL_PROJECTS.find((item) => item.id === doc.id);
+      if (!meta) return null;
+      const slug = encodeURIComponent(meta.id);
+      const enName = typeof meta.name === 'string' ? meta.name : meta.name.en;
+      return `- [${enName}](${SITE_URL}/projects/${slug}/) ([PT-BR](${SITE_URL}/pt/projetos/${slug}/)): ${meta.summary.en}`;
+    })
+    .filter((line): line is string => Boolean(line))
     .join('\n');
 
   const llms = `# Rafael Dias Garcia (@diasgarcia)
@@ -468,14 +500,8 @@ async function buildLlmsTxt(posts: ArticlePost[]): Promise<void> {
 
 ## Selected Projects
 
-- [Tech Skills Brasil](https://techskillsbr.diasgarcia.com/): Open observatory analyzing Brazilian tech job postings (PIBIC/CNPq research).
-- [Audile](https://audile.diasgarcia.com/): 100% client-side Angular 22 PWA for TTS, local OCR, and offline translation.
-- [Thoth](https://thoth.diasgarcia.com/): Local-first Rust CLI + TUI for dual-track meeting recording, GPU transcription, and Obsidian notes.
-- [Beremiz](https://beremiz.diasgarcia.com/): Agent-guided algorithm mentoring with a deterministic Rust and tree-sitter engine.
-- [Partituras MCP](https://github.com/diasgarcia/partituras-mcp): Sheet music repertoire manager connected to AI agents via MCP.
-- [MeVeUm](https://meveum.com.br): Restaurant operating platform (Spring Boot + PostgreSQL backend & Playwright automation).
-- OpenCode · CWI: Maintainer of CWI's internal OpenCode distribution.
-- Galaxy M51 Home Server: 24/7 Debian ARM64 server hosting personal ai-memory and daily cron jobs for Tech Skills Brasil.
+${projectLines}
+- [Partituras MCP](https://github.com/diasgarcia/partituras-mcp): University sheet music repertoire project with MCP servers in Python and TypeScript, integrated and tested with OpenCode.
 
 ## Articles
 
@@ -497,13 +523,14 @@ ${articleLines}
 
 async function main(): Promise<void> {
   const rasterizedSvgs = await syncStaticArticles();
+  const projects = await buildProjectsContent();
   const posts = await buildPosts();
   await buildRssFeeds(posts);
-  await buildSitemap(posts);
-  await buildLlmsTxt(posts);
+  await buildSitemap(posts, projects);
+  await buildLlmsTxt(posts, projects);
   const enCount = posts.filter((p) => Boolean(p.translations.en)).length;
   console.log(
-    `Conteúdo preparado: ${posts.length} artigos (${enCount} em inglês), ${rasterizedSvgs} diagramas SVG->PNG, RSS bilíngue, sitemap e llms.txt gerados.`
+    `Conteúdo preparado: ${posts.length} artigos (${enCount} em inglês), ${projects.length} projetos em Markdown, ${rasterizedSvgs} diagramas SVG->PNG, RSS bilíngue, sitemap e llms.txt gerados.`
   );
 }
 

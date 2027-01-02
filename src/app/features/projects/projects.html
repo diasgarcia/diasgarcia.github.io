@@ -6,7 +6,7 @@
     <app-page-bar enRoute="/projects" ptRoute="/pt/projetos" />
   </header>
 
-  @for (group of groups; track group.id) {
+  @for (group of groups(); track group.id) {
     @let expanded = expandedGroups()[group.id];
     @let hasMore = group.items.length > visibleCount;
     @let previewItems = group.items.slice(0, visibleCount);

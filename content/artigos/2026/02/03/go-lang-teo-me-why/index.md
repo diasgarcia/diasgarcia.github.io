@@ -1,22 +1,22 @@
 ---
 title: "Aprendendo Go com Téo Me Why"
-excerpt: "Primeiras impressões do curso de Go do Téo Me Why. Explorando a sintaxe, performance e o que torna essa linguagem tão especial."
+excerpt: "Primeiras impressões do curso de Go do Téo Me Why: sintaxe, structs, tratamento de erros, goroutines, canais e tooling."
 date: "2026-02-03"
 ---
 
-Quando comecei o curso de Go do Téo, tinha uma expectativa clara: entender o que torna essa linguagem tão popular no mundo de sistemas distribuídos e infraestrutura. O que encontrei foi algo surpreendente — uma linguagem que parece fundir o melhor de dois mundos: a simplicidade e legibilidade do Python com a performance e sintaxe familiar do C.
+Quando comecei o curso de Go do Téo, meu objetivo era entender por que a linguagem ficou tão popular em sistemas distribuídos e infraestrutura. Encontrei uma linguagem que junta a legibilidade do Python com a velocidade e a estrutura direta do C.
 
 <div class="ratio ratio-16x9 my-5 shadow-lg rounded overflow-hidden">
-    <iframe src="https://www.youtube.com/embed/videoseries?list=PLvlkVRRKOYFSV2F2JT2Ijd5_B461pl5yE" title="Curso Go - Téo Me Why" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/videoseries?list=PLvlkVRRKOYFSV2F2JT2Ijd5_B461pl5yE" title="Curso Go do Téo Me Why" allowfullscreen></iframe>
 </div>
 
-O Téo, como sempre, traz uma abordagem didática diferenciada. Sendo um Cientista de Dados, ele ensina Go não apenas como mais uma linguagem de programação, mas como uma ferramenta prática para resolver problemas reais. O curso é completamente gratuito e disponível no YouTube, perfeito para quem quer dar os primeiros passos na linguagem.
+O Téo traz uma didática prática. Sendo cientista de dados, ele ensina Go como uma ferramenta direta para resolver problemas reais. O curso é gratuito no YouTube e funciona bem para quem quer começar do zero na linguagem.
 
 ---
 
-## Primeiras Impressões: O Melhor de Dois Mundos
+## Primeiras impressões
 
-A primeira coisa que me chamou atenção no Go foi a sensação de estar trabalhando com uma versão "turbinada" do Python. A sintaxe é limpa, direta ao ponto, sem a verbosidade de linguagens como Java. Ao mesmo tempo, a estrutura do código e a forma de escrever me lembraram muito o C — e isso, para mim, foi um ponto super positivo.
+Logo nas primeiras aulas, Go passou a sensação de um Python compilado. A sintaxe é limpa e sem a verbosidade de linguagens como Java. Ao mesmo tempo, a estrutura do código lembra bastante C, o que para mim foi um ponto positivo.
 
 Veja um exemplo simples de "Hello World" em Go:
 
@@ -30,41 +30,33 @@ func main() {
 }
 ```
 
-Simples, direto e eficiente. Não há necessidade de classes desnecessárias ou boilerplate excessivo.
+Sem classes extras nem boilerplate.
 
 ---
 
-## Curva de Aprendizado
+## Curva de aprendizado
 
-Como alguém que programa principalmente em Java, a transição para Go foi surpreendentemente suave. A sintaxe limpa e a ausência de "magia" nos bastidores facilitam muito o entendimento do que está acontecendo. O curso do Téo tem cerca de 14 módulos, e consegui completar em aproximadamente duas semanas dedicando algumas horas por dia.
+Como programo principalmente em Java, a transição para Go foi tranquila. A sintaxe enxuta e a falta de "magia" escondida facilitam entender o que o código faz. O curso tem cerca de 14 módulos, e terminei em aproximadamente duas semanas estudando algumas horas por dia.
 
-O que mais me ajudou foi a filosofia do Go de "uma maneira certa de fazer as coisas". Diferente do Java, onde existem múltiplas abordagens para o mesmo problema, Go é mais opinativo e direto. Isso pode incomodar alguns, mas para iniciantes é libertador — você não fica paralisado tentando decidir qual caminho seguir.
+A filosofia do Go de ter um caminho claro para cada tarefa ajudou bastante. Diferente do Java, onde existem várias formas de estruturar o mesmo problema, Go é mais direto. Para quem está aprendendo, isso evita travar escolhendo qual padrão seguir.
 
-Os conceitos que exigiram mais atenção foram:
+Os conceitos que exigiram mais atenção foram ponteiros, interfaces implícitas e o modelo de concorrência. Ponteiros são mais simples que em C, mas ainda pedem cuidado com `&` (endereço) e `*` (valor). Já as interfaces funcionam de forma implícita, sem declaração explícita como no Java. E goroutines com canais eram novidade para mim, mas o Téo explica o passo a passo com clareza.
 
-- **Ponteiros:** Embora mais simples que em C, ainda requerem compreensão de quando usar `&` (endereço) e `*` (valor)
-- **Interfaces:** A forma implícita como funcionam é diferente do Java, onde você declara explicitamente
-- **Goroutines e Canais:** Conceito novo, mas muito bem explicado pelo Téo
-
-No geral, se você já programa em qualquer linguagem, Go é acessível. Se está começando do zero, é uma excelente primeira linguagem por ser explícita e direta.
+No geral, quem já programa em outra linguagem pega Go rápido. Para quem começa do zero, também funciona bem por ser explícita.
 
 ---
 
-## Performance: O Pequeno Delay da Primeira Execução
+## Performance e o atraso da primeira execução
 
-Uma peculiaridade que notei logo de cara foi o tempo de compilação. Na primeira vez que você roda o código, há uma pequena demora. Depois disso, as execuções subsequentes são praticamente instantâneas. 
+Notei logo de cara um pequeno atraso na compilação da primeira vez que rodo um arquivo. Depois disso, as execuções seguintes ficam quase instantâneas.
 
-Acredito que isso aconteça por conta do processo de compilação e cache do Go, mas como estou usando o GoLand, não sei se é uma característica da IDE ou do próprio compilador. Pretendo testar diretamente no terminal (cmd) para confirmar esse comportamento.
-
-Para quem está acostumado com linguagens interpretadas como Python, esse delay inicial pode causar estranheza. Mas a compensação vem na performance em tempo de execução — Go é extremamente rápido.
+Provavelmente vem do processo de compilação e cache do Go, mas como usei o GoLand, ainda quero testar direto no terminal para confirmar se a IDE influencia nisso. Para quem vem de linguagens interpretadas como Python, esse atraso inicial chama atenção, mas o ganho aparece na execução, que é muito rápida.
 
 ---
 
-## Structs: Orientação a Objetos sem Classes
+## Structs: orientação a objetos sem classes
 
-Uma das características mais interessantes do Go é como ele lida com organização de código. Não existem classes no sentido tradicional, mas você tem **structs** (estruturas) que podem ter métodos associados.
-
-Veja este exemplo de tipos personalizados:
+Go não tem classes no modelo tradicional. Em vez disso, usa structs com métodos associados e tipos personalizados.
 
 ```go
 type Altura float64 
@@ -82,17 +74,17 @@ func CtoF(c Celsius) Fahrenheit {
 }
 ```
 
-Aqui criamos tipos personalizados baseados em `float64`. Isso traz segurança: você não pode acidentalmente passar um `Celsius` onde se espera um `Fahrenheit` — o compilador vai reclamar.
+Criar tipos próprios em cima de `float64` traz segurança real. Se você tentar passar um `Celsius` onde a função espera `Fahrenheit`, o compilador barra na hora.
 
-Para quem está acostumado com linguagens orientadas a objetos tradicionais, onde tudo é classe e herança, a abordagem do Go de **composição sobre herança** é diferente. Você monta estruturas complexas combinando structs simples, e interfaces definem comportamentos de forma implícita. É mais flexível e menos acoplado.
+Para quem vem de herança de classes, a ideia de composição sobre herança muda o jeito de modelar. Você combina structs simples e define comportamentos com interfaces implícitas, deixando o código menos acoplado.
 
 ---
 
-## Formatação Automática: Um Caso de Amor e Ódio
+## Formatação automática com `gofmt`
 
-Uma característica marcante do Go é a formatação automática do código através da ferramenta `gofmt`. O problema? Ela tem regras próprias de identação e espaçamento que nem sempre batem com minha preferência pessoal.
+O Go traz formatação automática pela ferramenta `gofmt`. O ponto que me incomodou foi o espaçamento em algumas expressões, que nem sempre bate com o que eu escolheria manualmente.
 
-Voltando ao exemplo de conversão de temperatura que mostrei antes, repare nos tipos personalizados:
+No exemplo de conversão de temperatura, repare na linha 16:
 
 ```go
 package main
@@ -132,9 +124,9 @@ func main() {
 }
 ```
 
-Repare na linha 16, no cálculo de conversão de Celsius para Fahrenheit: `float64(c)*9.0/5.0 + 32.0`. O `gofmt` junta a multiplicação e divisão sem espaços (`c*9.0/5.0`), mas separa o operador de adição (` + 32.0`). Aparentemente, a ferramenta faz isso para demonstrar visualmente a precedência de operadores — multiplicação e divisão acontecem primeiro, depois a adição.
+Na conversão `float64(c)*9.0/5.0 + 32.0`, o `gofmt` cola multiplicação e divisão sem espaço (`c*9.0/5.0`), mas separa a soma (` + 32.0`). Ele faz isso para destacar visualmente a precedência dos operadores.
 
-Para comparar, veja este outro exemplo de um verificador de média:
+Agora compare com este verificador de média:
 
 ```go
 package main
@@ -168,18 +160,15 @@ func main() {
 }
 ```
 
-Aqui a inconsistência fica ainda mais evidente. Na linha 20, o `gofmt` mantém o operador de divisão separado: `(nota1 + nota2 + nota3) / 3`. Mas no `else` (linha 27), ele junta tudo: `6.0-media`, sem nenhum espaço. 
+Na linha 20, a divisão fica com espaço: `(nota1 + nota2 + nota3) / 3`. Já no `else`, na linha 27, o `gofmt` junta tudo em `6.0-media`.
 
-Não consigo identificar uma lógica clara para quando o formatador mantém ou remove os espaços, também nsem fui atrás. O problema é que, na minha opinião de leigo, isso não é tão intuitivo. Gostaria de ter o poder de deixar o código formatado como me agrada mais, com espaçamento uniforme para facilitar a leitura. Como sou iniciante na linguagem, posso estar perdendo algum contexto importante, mas essa foi minha primeira impressão.
-
-**Reflexão importante:** Aparentemente a comunidade Go valoriza muito o código padronizado. Toda a base de código Go no mundo segue o mesmo 
-estilo graças ao `gofmt`. Isso facilita a colaboração em equipe, mas exige que você abra mão de algumas preferências pessoais.
+De primeira, esse critério não me pareceu intuitivo. Eu preferia manter um espaçamento uniforme para ler mais fácil. Por outro lado, o ganho em equipe é claro: toda base Go segue o mesmo estilo sem discussão sobre formatação.
 
 ---
 
-## Gerenciamento de Erros: Explícito e Direto
+## Gerenciamento de erros explícito
 
-Go não tem `try/catch` ou exceções no sentido tradicional. Em vez disso, funções que podem falhar retornam múltiplos valores, sendo o último geralmente um `error`.
+Go não tem `try/catch` nem exceções tradicionais. Funções que podem falhar retornam múltiplos valores, com o `error` por último.
 
 ```go
 func dividir(a, b float64) (float64, error) {
@@ -198,17 +187,15 @@ if err != nil {
 fmt.Println("Resultado:", resultado)
 ```
 
-Inicialmente, parece verboso — você fica checando `if err != nil` o tempo todo. Mas há uma vantagem: **você é forçado a pensar sobre erros no momento em que escreve o código**, não como algo opcional que você pode "tratar depois".
-
-Comparado com exceções que podem surgir em qualquer lugar e você precisa rastrear a stack trace, o modelo do Go é mais previsível. Você sabe exatamente quais funções podem falhar só olhando a assinatura delas.
+No começo parece repetitivo escrever `if err != nil` toda hora. A vantagem é que você trata o erro na hora em que escreve a chamada, e a própria assinatura já avisa quais funções podem falhar.
 
 ---
 
-## Goroutines: O Grande Diferencial
+## Goroutines: concorrência direto na linguagem
 
-A parte mais impressionante do curso foi, sem dúvida, o módulo de concorrência. Goroutines são threads leves gerenciadas pelo runtime do Go, e a facilidade de uso delas é surpreendente. Basta adicionar a palavra `go` antes de uma função e ela roda em paralelo.
+A parte que mais me chamou atenção no curso foi o módulo de concorrência. Goroutines são rotinas leves gerenciadas pelo runtime do Go. Basta colocar `go` antes da chamada de uma função para rodá-la em paralelo.
 
-Veja este exemplo simples mas didático de um padrão rítmico "Tum Tá":
+Veja este exemplo simples de padrão rítmico "Tum Tá":
 
 ```go
 package main
@@ -235,13 +222,13 @@ func main() {
 }
 ```
 
-Aqui temos duas goroutines rodando simultaneamente: uma imprime "Tum" a cada 1 segundo, outra imprime "Tá" a cada 2 segundos. É uma forma muito elegante de criar comportamentos paralelos sem complicação.
+Duas goroutines rodam juntas: uma imprime "Tum" a cada segundo e a outra imprime "Tá" a cada dois segundos.
 
-### Canais: Comunicação Entre Goroutines
+### Canais para comunicar goroutines
 
-Goroutines sozinhas são poderosas, mas para comunicação entre elas, Go oferece os **channels** (canais). Eles funcionam como tubos por onde você passa dados de uma goroutine para outra de forma segura.
+Para trocar dados entre goroutines com segurança, Go oferece os canais (`chan`), que funcionam como tubos tipados de mensagens.
 
-Um exemplo mais avançado usando canais com buffer e sincronização:
+Um exemplo usando canal com buffer e sincronização via `sync.WaitGroup`:
 
 ```go
 package main
@@ -300,95 +287,78 @@ func main() {
 }
 ```
 
-Este exemplo implementa o padrão **producer-consumer**: duas goroutines (pinger e ponger) produzem mensagens e uma terceira (printer) as consome. O `sync.WaitGroup` garante que o programa só termina quando todas as goroutines finalizam seu trabalho.
-
-O conceito de canais com buffer é interessante: o canal pode armazenar até 40 mensagens antes de bloquear. Isso permite que os produtores trabalhem mais rápido que o consumidor sem travar.
+Aqui implementamos o padrão producer-consumer: duas goroutines (`pinger` e `ponger`) produzem mensagens e uma terceira (`printer`) consome. O `sync.WaitGroup` espera todas terminarem antes de encerrar o programa. Com buffer de 40 mensagens, os produtores não travam esperando o consumidor.
 
 ---
 
-## Tooling e Ecossistema
+## Ferramentas que já vêm instaladas
 
-Uma surpresa positiva foi a qualidade das ferramentas que acompanham o Go. Tudo que você precisa já vem na instalação padrão:
+Uma surpresa boa foi o conjunto de ferramentas padrão do Go. Na instalação base você já recebe `go mod` para dependências, `go test` para testes sem precisar instalar framework externo, `go build` para gerar um único binário executável, `gofmt` para formatação e `go doc` para consultar documentação no terminal.
 
-- **`go mod`:** Gerenciamento de dependências moderno e simples
-- **`go test`:** Framework de testes integrado, sem precisar instalar JUnit ou similar
-- **`go build`:** Compilação rápida que gera um único binário executável
-- **`gofmt`:** Formatação automática (que eu tanto critiquei, mas reconheço a utilidade)
-- **`go doc`:** Documentação integrada e acessível via terminal
+A compilação é muito rápida. O que leva minutos em projetos Java grandes compila em segundos no Go. No fim você copia um único executável e roda no servidor, sem precisar configurar `java -jar`, classpath ou runtime.
 
-A compilação é incrivelmente rápida. Projetos que levariam minutos para compilar em Java compilam em segundos no Go. E o resultado é um único arquivo executável sem dependências — você copia e roda em qualquer servidor. Nada de `java -jar` com classpath ou configuração de runtime.
-
-O ecossistema de bibliotecas também é maduro. Para tarefas comuns (web servers, banco de dados, APIs REST), a biblioteca padrão já resolve a maior parte. Quando você precisa de algo externo, o `go get` instala de forma simples e previsível.
+A biblioteca padrão já cobre servidores web, banco de dados e APIs REST. Quando precisa de algo externo, o `go get` instala sem atrito.
 
 ---
 
-## Go vs Java vs Python: Quando Usar Cada Um?
+## Go, Java ou Python: quando usar cada uma?
 
-Depois de explorar Go, comecei a pensar em cenários práticos onde usaria cada linguagem. Como ainda estou aprendendo, essas são impressões baseadas no que vi até agora:
+Com o que vi até agora, minhas impressões sobre o ponto forte de cada linguagem ficaram assim:
 
-**Go parece ideal para:**
-- Microserviços e APIs RESTful onde performance é importante
-- Ferramentas CLI (command line) que você quer distribuir facilmente como um único arquivo
-- Sistemas que precisam lidar com muitas operações simultâneas (concorrência)
-- Quando você precisa de algo rápido mas não quer a complexidade de C
+**Go faz sentido para:**
+- Microserviços e APIs REST onde performance conta bastante
+- Ferramentas CLI distribuídas como binário único
+- Serviços que lidam com muitas operações simultâneas
+- Projetos que pedem velocidade sem a complexidade do C
 
 **Java, pelo que vejo no estágio, é forte em:**
 - Sistemas corporativos grandes e complexos
-- Projetos onde você tem uma equipe grande trabalhando junto
-- Aplicações enterprise com Spring Boot, que tem muito suporte e documentação
-- Quando você precisa integrar com sistemas antigos que já são Java
+- Projetos mantidos por times grandes
+- Aplicações com Spring Boot e muita documentação consolidada
+- Integrações com sistemas legados já escritos em Java
 
-**Python parece continuar sendo melhor para:**
-- Ciência de dados, machine learning e análise estatística (tem muito mais bibliotecas que Go)
-- Scripts rápidos e automação do dia a dia
-- Quando você quer testar uma ideia rapidamente
-- Processamento e análise de dados em geral
+**Python continua melhor para:**
+- Ciência de dados, machine learning e análise estatística, por causa de bibliotecas como pandas, numpy e scikit-learn
+- Scripts rápidos e automações do dia a dia
+- Protótipos para validar uma ideia rápido
 
-Aparentemente, Go é forte em sistemas que precisam de performance e concorrência, mas Python ainda domina completamente quando o assunto é trabalhar com dados e estatística. Go pode ser rápido, mas não tem o ecossistema maduro de bibliotecas como pandas, numpy, scikit-learn que Python oferece.
-
-Minha impressão pessoal: **Go parece ser a linguagem que eu gostaria de usar para construir sistemas novos do zero**, especialmente APIs e serviços. Java continua sendo o que uso no estágio. Python seria minha escolha se eu fosse trabalhar com dados ou precisasse automatizar algo rapidamente.
+Para subir uma API ou serviço novo do zero, Go seria minha primeira opção hoje. Java segue firme no meu estágio, e Python continua sendo a escolha óbvia para dados e automações rápidas.
 
 ---
 
-## Por Que Vale a Pena Aprender Go?
+## Por que vale a pena aprender Go
 
-Mesmo com minhas ressalvas iniciais sobre formatação, Go é uma linguagem que vale muito a pena. Aqui estão os pontos que me convenceram:
+Mesmo com a estranheza inicial do `gofmt`, cinco pontos me convenceram:
 
-1. **Simplicidade Real:** A linguagem foi projetada para ser fácil de aprender e manter.
-2. **Performance de Baixo Nível:** Comparável a C, mas sem a complexidade de gerenciamento manual de memória.
-3. **Concorrência Nativa:** Goroutines tornam a programação concorrente acessível e eficiente.
-4. **Demanda de Mercado:** Empresas como Google, Uber, Docker e Kubernetes confiam em Go para suas infraestruturas críticas.
-5. **Compilação Estática:** Um único binário, sem dependências externas, facilita o deploy.
+1. A linguagem é simples de ler e manter.
+2. Entrega velocidade próxima de C sem exigir gerenciamento manual de memória.
+3. Concorrência nativa com goroutines facilita muito código paralelo.
+4. Empresas como Google, Uber, Docker e Kubernetes usam Go em infraestrutura pesada.
+5. Compilação estática em um único binário simplifica o deploy.
 
 ---
 
-## Conteúdo do Curso
+## Slides e material do curso
 
-O curso do Téo cobre uma gama completa de tópicos, desde o básico até concorrência (um dos grandes diferenciais do Go). Confira a apresentação completa com exemplos de código e exercícios:
+A apresentação completa do curso tem os exemplos de código e exercícios:
 
 <div class="ratio ratio-16x9 my-5 shadow-lg rounded overflow-hidden">
-    <iframe src="https://docs.google.com/presentation/d/1A853kcKhvdhTrXK72xlufd5-wSVjg743HO0T1cuuvuc/embed?start=false&loop=false&delayms=3000" title="Slides do Curso de Go — Téo Me Why" frameborder="0" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+    <iframe src="https://docs.google.com/presentation/d/1A853kcKhvdhTrXK72xlufd5-wSVjg743HO0T1cuuvuc/embed?start=false&loop=false&delayms=3000" title="Slides do Curso de Go (Téo Me Why)" frameborder="0" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
 </div>
 
-Todo o material oficial do curso está disponível no [repositório do Téo no GitHub](https://github.com/TeoMeWhy/curso-go-ds).
+Todo o material oficial está no [repositório do Téo no GitHub](https://github.com/TeoMeWhy/curso-go-ds).
 
 ---
 
 ## Conclusão
 
-Concluir o curso de Go do Téo Me Why foi uma experiência que superou minhas expectativas. O que começou como curiosidade sobre "mais uma linguagem" se transformou em genuíno interesse por incorporar Go em projetos futuros.
+O curso superou o que eu esperava. Comecei só por curiosidade e terminei com vontade real de usar Go em projetos próprios.
 
-A linguagem tem suas peculiaridades — a formatação automática que não me agrada totalmente, a ausência de genéricos robustos (embora tenha sido adicionado em versões recentes), e o gerenciamento de erros que pode parecer repetitivo. Mas esses são detalhes diante do que Go entrega: **simplicidade, performance e ferramentas excelentes prontas para usar**.
+A linguagem tem pontos que incomodam no começo, como as regras rígidas do `gofmt` e a repetição do `if err != nil`. Ainda assim, o conjunto de simplicidade, velocidade e tooling nativo compensa bastante, tanto para quem está começando quanto para quem já programa e quer mexer com infraestrutura ou serviços concorrentes.
 
-Para quem está começando em desenvolvimento, Go é uma escolha sólida. Você aprende conceitos fundamentais sem se perder em complexidade desnecessária. Para quem já programa, é uma adição valiosa ao arsenal — especialmente se você trabalha ou quer trabalhar com sistemas distribuídos, DevOps ou infraestrutura.
+Como desafio final do curso, fiz um [simulador de álbum de figurinhas](https://github.com/rafaeldiasgarcia/figurinhas_go) que calcula quantos pacotes são necessários em média para completar um álbum. Usei goroutines e canais para rodar milhares de simulações em paralelo sem complicação.
 
-Vou continuar praticando e, honestamente, procurando oportunidades de usar Go em projetos pessoais. A sensação de compilar um programa e ter um único binário pronto para distribuir é libertadora. A facilidade de escrever código concorrente com goroutines abre portas para problemas que seriam complexos em outras linguagens.
-
-Como desafio final do curso, implementei um [simulador de álbum de figurinhas](https://github.com/rafaeldiasgarcia/figurinhas_go) que calcula quantos pacotes são necessários em média para completar um álbum. O projeto usa goroutines e canais para processar milhares de simulações em paralelo — algo que seria bem mais complicado em outras linguagens.
-
-**Vale a pena aprender Go em 2026?** Minha resposta, após este curso, é um sim convicto. Especialmente se você curte a ideia de escrever código limpo, performático e que "simplesmente funciona" sem magia nos bastidores.
-
-O curso do Téo é gratuito, didático e vai direto ao ponto. Se você tem curiosidade, não tem desculpa para não experimentar.
+Se você tinha curiosidade sobre Go, o curso gratuito do Téo é um ótimo ponto de partida.
 
 <div class="text-center my-5">
     <a href="https://github.com/rafaeldiasgarcia/curso-go-ds" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
@@ -396,4 +366,4 @@ O curso do Téo é gratuito, didático e vai direto ao ponto. Se você tem curio
     </a>
 </div>
 
-*"Simplicidade é o último grau de sofisticação."* — **Leonardo da Vinci**
+*"Simplicidade é o último grau de sofisticação."* (Leonardo da Vinci)

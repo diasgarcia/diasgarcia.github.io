@@ -1,4 +1,3 @@
-import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,7 +9,6 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SITE_URL } from '../../../core/data/portfolio';
 import { ArticleDetail } from '../../../core/models/article';
@@ -18,30 +16,29 @@ import { Locale } from '../../../core/models/locale';
 import { ArticlesStore } from '../../../core/services/articles/articles-store';
 import { LocaleStore } from '../../../core/services/locale/locale-store';
 import { SeoService } from '../../../core/services/seo/seo';
+import { AdjacentNav, AdjacentNavLink } from '../../../shared/adjacent-nav/adjacent-nav';
 import { Icon } from '../../../shared/icon/icon';
+import { MarkdownProse } from '../../../shared/markdown-prose/markdown-prose';
 import { PageBar } from '../../../shared/page-bar/page-bar';
 import { PageFooter } from '../../../shared/page-footer/page-footer';
 import { ArticleComments } from '../article-comments/article-comments';
 import { ArticleHeader } from '../article-header/article-header';
-import { ArticlePagination } from '../article-pagination/article-pagination';
 
 @Component({
   selector: 'app-article-detail',
   imports: [
     RouterLink,
     Icon,
+    AdjacentNav,
+    MarkdownProse,
     PageBar,
     PageFooter,
     ArticleHeader,
-    ArticlePagination,
     ArticleComments,
   ],
   templateUrl: './article-detail.html',
   styleUrl: './article-detail.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '(document:keydown.escape)': 'closeLightbox()',
-  },
 })
 export class ArticleDetailPage {
   readonly slug = input.required<string>();
@@ -49,38 +46,38 @@ export class ArticleDetailPage {
   protected readonly localeStore = inject(LocaleStore);
   private readonly articlesStore = inject(ArticlesStore);
   private readonly route = inject(ActivatedRoute);
-  private readonly sanitizer = inject(DomSanitizer);
   private readonly seo = inject(SeoService);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly document = inject(DOCUMENT);
 
   protected readonly article = signal<ArticleDetail | null>(null);
   protected readonly loading = signal(true);
   protected readonly notFound = signal(false);
   protected readonly loadError = signal(false);
-  protected readonly lightboxImage = signal<{ src: string; alt: string; caption: string } | null>(
-    null
-  );
 
-  protected readonly safeHtml = computed<SafeHtml>(() => {
-    const html = this.article()?.html ?? '';
-    return this.sanitizer.bypassSecurityTrustHtml(html);
-  });
-
-  protected readonly neighbors = computed(() => this.articlesStore.getNeighbors(this.slug()));
   protected readonly articlesRoute = computed(() =>
     this.localeStore.locale() === 'en' ? '/articles' : '/pt/artigos'
   );
   protected readonly enArticleRoute = computed(() => `/articles/${this.slug()}`);
   protected readonly ptArticleRoute = computed(() => `/pt/artigos/${this.slug()}`);
-  private readonly copyResetTimers = new Map<HTMLButtonElement, ReturnType<typeof setTimeout>>();
+
+  protected readonly navLinks = computed<{
+    previous: AdjacentNavLink | null;
+    next: AdjacentNavLink | null;
+  }>(() => {
+    const { previous, next } = this.articlesStore.getNeighbors(this.slug());
+    const locale = this.localeStore.locale();
+    const base = this.articlesRoute();
+    const toLink = (item: typeof previous): AdjacentNavLink | null =>
+      item
+        ? {
+            title: this.articlesStore.resolveVariant(item, locale).title,
+            route: [base, item.id],
+          }
+        : null;
+    return { previous: toLink(previous), next: toLink(next) };
+  });
 
   constructor() {
-    this.destroyRef.onDestroy(() => {
-      this.copyResetTimers.forEach((timer) => clearTimeout(timer));
-      this.copyResetTimers.clear();
-      this.closeLightbox();
-    });
     this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
       const routeLocale = data['locale'] as Locale | undefined;
       if (routeLocale === 'pt-BR' || routeLocale === 'en') {
@@ -111,7 +108,6 @@ export class ArticleDetailPage {
             { hreflang: 'x-default', href: `${SITE_URL}/articles/${encodedId}/` },
           ]
         : [];
-
       const imageUrl = current.ogImage
         ? `${SITE_URL}${current.ogImage}`
         : `${SITE_URL}/images/og-card.png`;
@@ -147,64 +143,6 @@ export class ArticleDetailPage {
 
   protected reload(): void {
     void this.fetchArticle(this.slug(), this.localeStore.locale());
-  }
-
-  protected onProseClick(event: MouseEvent): void {
-    const target = event.target as HTMLElement | null;
-    const button = target?.closest<HTMLButtonElement>('button.code-copy-btn');
-    if (button) {
-      const codeText = button.closest('.code-block')?.querySelector('code')?.textContent ?? '';
-      if (codeText) {
-        void this.copyToClipboard(codeText, button);
-      }
-      return;
-    }
-
-    const img = target?.closest<HTMLImageElement>('img');
-    if (!img || img.closest('a')) {
-      return;
-    }
-
-    const src = img.currentSrc || img.getAttribute('src') || '';
-    if (!src) {
-      return;
-    }
-
-    const alt = img.alt?.trim() ?? '';
-    const caption = img.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || alt;
-    this.lightboxImage.set({ src, alt, caption });
-    this.document.body.style.overflow = 'hidden';
-  }
-
-  protected closeLightbox(): void {
-    if (!this.lightboxImage()) {
-      return;
-    }
-    this.lightboxImage.set(null);
-    this.document.body.style.overflow = '';
-  }
-
-  private async copyToClipboard(text: string, button: HTMLButtonElement): Promise<void> {
-    try {
-      await navigator.clipboard?.writeText(text);
-    } catch {
-      return;
-    }
-
-    const copy = this.localeStore.copy().writing;
-    button.textContent = copy.copiedCode;
-    button.classList.add('is-copied');
-
-    const previous = this.copyResetTimers.get(button);
-    if (previous) {
-      clearTimeout(previous);
-    }
-    const timer = setTimeout(() => {
-      button.textContent = copy.copyCode;
-      button.classList.remove('is-copied');
-      this.copyResetTimers.delete(button);
-    }, 1800);
-    this.copyResetTimers.set(button, timer);
   }
 
   private async fetchArticle(slug: string, locale: Locale): Promise<void> {

@@ -5,31 +5,31 @@ excerpt: "Completing Téo Calvo's free SQL course with real community datasets, 
 
 # First Spells in the Language of Data
 
-This semester I'm starting Database Design and Development at university. To prepare, I started reading C. J. Date's [*An Introduction to Database Systems*](https://www.amazon.com.br/Introdu%C3%A7%C3%A3o-Sistemas-Bancos-Dados-Date/dp/8535212736) and looked for hands-on SQL courses. Even after an earlier introduction in CWI Crescer, I wanted a rock-solid foundation — which led me to Téo Calvo's (Téo Me Why) free SQL course on YouTube.
+This semester I start Database Design and Development at university. To prepare, I began reading C. J. Date's [*An Introduction to Database Systems*](https://www.amazon.com.br/Introdu%C3%A7%C3%A3o-Sistemas-Bancos-Dados-Date/dp/8535212736) and looked for hands-on SQL courses. Even after an earlier introduction in CWI Crescer, I wanted a stronger foundation, which led me to Téo Calvo's (Téo Me Why) free SQL course on YouTube.
 
 <div class="ratio ratio-16x9 my-5 shadow-lg rounded overflow-hidden">
     <iframe src="https://www.youtube.com/embed/videoseries?list=PLvlkVRRKOYFRo651oD0JptVqfQGDvMi3j" title="SQL Course Téo Me Why" allowfullscreen></iframe>
 </div>
 
-The course uses SQLite, whereas at UNIFIO we'll work with MySQL — it will be interesting comparing the practical differences between both engines day to day.
+The course uses SQLite, while at UNIFIO we will use MySQL. Comparing the practical differences between both engines day to day will be useful.
 
 ---
 
 ## Beyond Toy Examples
 
-A major highlight of the course is working with real data. Instead of lifeless generic "customer" and "product" tables, we queried actual livestream community data from the [TeoMeWhy Loyalty System](https://www.kaggle.com/datasets/teocalvo/teomewhy-loyalty-system) dataset on Kaggle. Real volume and context make it immediately clear why queries are written the way they are.
+A major strength of the course is working with real data. Instead of generic "customer" and "product" tables, we queried actual livestream community data from the [TeoMeWhy Loyalty System](https://www.kaggle.com/datasets/teocalvo/teomewhy-loyalty-system) dataset on Kaggle. Real volume and context make it clear why queries are structured the way they are.
 
 ---
 
 ## SQL as a Decision-Making Tool
 
-Téo emphasizes that SQL isn't about memorizing keywords — it's about answering business questions. Understanding **granularity** (what each row in a table actually represents) prevents duplicated counts and broken reports, which is just as critical for backend engineers writing business logic as it is for analysts.
+Téo emphasizes that SQL is about answering business questions rather than memorizing keywords. Understanding granularity, meaning what each row in a table represents, prevents duplicated counts and wrong reports. That habit matters just as much for backend engineers writing business logic as it does for analysts.
 
 ---
 
 ## Tooling: VS Code vs IntelliJ IDEA
 
-While the course uses VS Code with a SQLite extension, my daily environment is IntelliJ IDEA because of Java, so I tried JetBrains' built-in database tools. Having the query console, schema browser, and autocomplete right next to my Java code made the workflow seamless.
+The course uses VS Code with a SQLite extension. Since I already spend my day in IntelliJ IDEA for Java, I tried JetBrains' built-in database tools instead. Having the query console, table explorer, and autocomplete next to my Java code made the workflow direct.
 
 <img src="2026/01/12/primeiras-magias-sql/assets/image.webp" alt="My IntelliJ setup querying SQLite" width="1919" height="1032">
 *(Caption: Exploring tables and running queries directly in IntelliJ IDEA)*
@@ -38,7 +38,7 @@ While the course uses VS Code with a SQLite extension, my daily environment is I
 
 ## Practice: Joins and Aggregations
 
-Even with great explanations, `JOIN` ordering and `GROUP BY` logic still took some trial and error. Here is a query we wrote to find which month had the most attendance-list sign-ins:
+Even with clear explanations, `JOIN` ordering and `GROUP BY` logic still took trial and error. Here is a query we wrote to find which month had the most attendance-list sign-ins:
 
 ```sql
 -- Which month had the most attendance-list sign-ins?
@@ -64,7 +64,7 @@ ORDER BY qtdeTransacao DESC
 
 ## Leveling Up with Window Functions
 
-Once joins and aggregations clicked, **Window Functions** opened a whole new toolkit. Using `lag()`, we calculated the average number of days between consecutive customer transactions in 2025 without messy correlated subqueries:
+Once joins and aggregations clicked, Window Functions became very handy. Using `lag()`, we calculated the average number of days between consecutive customer transactions in 2025 without messy subqueries:
 
 ```sql
 WITH cliente_dia AS (
@@ -99,14 +99,14 @@ FROM avg_cliente
 ## Course Slides
 
 <div class="ratio ratio-16x9 my-5 shadow-lg rounded overflow-hidden">
-    <iframe src="https://docs.google.com/presentation/d/1eDEYXim51tBJcIkkeJ_HZtQO6o45xxEQx0lsmbBcDS0/embed?start=false&loop=false&delayms=3000" title="SQL Course Slides — Téo Me Why" frameborder="0" width="960" height="569" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+    <iframe src="https://docs.google.com/presentation/d/1eDEYXim51tBJcIkkeJ_HZtQO6o45xxEQx0lsmbBcDS0/embed?start=false&loop=false&delayms=3000" title="SQL Course Slides - Téo Me Why" frameborder="0" width="960" height="569" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
 </div>
 
 ---
 
 ## My Solutions Repository
 
-All of my exercises, notes, and query solutions are documented on GitHub:
+All of my exercises, notes, and query solutions are on GitHub:
 
 <div class="text-center my-4">
     <a href="https://github.com/rafaeldiasgarcia/primeiras-magias-na-linguagem-dos-dados" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg px-5 shadow-sm">

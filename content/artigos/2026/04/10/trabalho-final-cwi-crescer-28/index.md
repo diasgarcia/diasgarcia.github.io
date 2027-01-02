@@ -1,12 +1,12 @@
 ---
 title: "DEFI Finances: automação de testes no trabalho final do CWI Crescer 28"
-excerpt: "Como estruturamos a estratégia de qualidade e a automação de testes da POC DEFI Finances — arquitetura em camadas com Playwright, contract tests, race conditions e 95% de cobertura em duas semanas."
+excerpt: "Como estruturamos a estratégia de qualidade e a automação de testes da POC DEFI Finances com Playwright, contract tests, race conditions e 95% de cobertura em duas semanas."
 date: "2026-04-10"
 ---
 
-O **CWI Crescer 28** chegou ao fim com um trabalho que chamamos internamente de TCC: cada grupo recebeu um briefing de produto e teve pouco mais de duas semanas para entregar uma aplicação funcional do zero. Meu grupo — eu, Mateus, Fabrício, Júlia e João — ficou com a frente de finanças para PJ. Eu e o Mateus atuamos como QAs; os outros três como devs.
+O **CWI Crescer 28** chegou ao fim com um trabalho que chamamos internamente de TCC: cada grupo recebeu um briefing de produto e teve pouco mais de duas semanas para entregar uma aplicação funcional do zero. Meu grupo (eu, Mateus, Fabrício, Júlia e João) ficou com a frente de finanças para PJ. Eu e o Mateus atuamos como QAs; os outros três como devs.
 
-O resultado foi o **DEFI Finances**: uma POC de assistente inteligente de fluxo de caixa. Esse artigo não é sobre a aplicação em si, mas sobre o que eu realmente fiz no projeto — a estratégia de qualidade e a automação de testes.
+O resultado foi o **DEFI Finances**, uma POC de assistente de fluxo de caixa. Este artigo foca na parte que eu construí no projeto: a estratégia de qualidade e a automação de testes.
 
 > O código é propriedade da CWI e pertence a um cliente real. Por isso não posso disponibilizá-lo publicamente. Os trechos que aparecem aqui estão mascarados para ilustrar os padrões usados sem expor detalhes do produto.
 
@@ -22,7 +22,7 @@ O DEFI Finances resolve um problema concreto: gestores PJ não conseguem antecip
 - download de extrato em PDF;
 - simulação de cenários financeiros (sandbox);
 - projeções de saldo para 7, 15 e 30 dias;
-- integração com o **Rocket**, a IA interna da CWI — um chatbot que lê o contexto financeiro do usuário e responde perguntas como "se eu fechar essa despesa na sexta, como fica meu saldo no final do mês?";
+- integração com o **Rocket**, a IA interna da CWI, um chatbot que lê o contexto financeiro do usuário e responde perguntas como "se eu fechar essa despesa na sexta, como fica meu saldo no final do mês?";
 - auditoria completa de ações críticas;
 - arquitetura Multi-Tenant: cada empresa vê apenas os próprios dados.
 
@@ -30,9 +30,9 @@ Stack: Angular 20 no frontend, Spring Boot no backend, Playwright + Postman para
 
 ---
 
-## Linha do tempo e Shift-Left Testing
+## Linha do tempo e shift-left testing
 
-Tivemos do dia 24 de março ao dia 10 de abril — cerca de duas semanas e meia. A primeira semana foi inteiramente de planejamento: mapeamos todas as User Stories no padrão *"Como [persona], quero [funcionalidade], para [valor de negócio]"*, escrevemos critérios de aceite em Gherkin e alinhamos os `data-testid` com os devs antes de qualquer linha de código ser escrita.
+Tivemos do dia 24 de março ao dia 10 de abril, cerca de duas semanas e meia. A primeira semana foi inteiramente de planejamento: mapeamos todas as User Stories no padrão *"Como [persona], quero [funcionalidade], para [valor de negócio]"*, escrevemos critérios de aceite em Gherkin e alinhamos os `data-testid` com os devs antes de qualquer linha de código ser escrita.
 
 Esse é o conceito de **Shift-Left Testing**: a qualidade começa na concepção, não na entrega. Na prática, isso significou que quando o primeiro endpoint ficou pronto, o teste já existia. Não havia retrabalho de interpretação porque o critério de aceite era a fonte da verdade desde o começo.
 
@@ -86,7 +86,7 @@ export class [Módulo]Page {
 }
 ```
 
-Todos os seletores são `data-testid`. Isso foi alinhado com os devs desde o planejamento — cada componente crítico recebeu um atributo exclusivo. A consequência direta é que mudanças visuais (classe CSS, estrutura HTML) não quebram os testes.
+Todos os seletores são `data-testid`, alinhados com os devs desde o planejamento para que cada componente crítico tivesse um atributo exclusivo. A consequência direta é que mudanças visuais (classe CSS, estrutura HTML) não quebram os testes.
 
 ---
 
@@ -167,7 +167,7 @@ Cada teste recebe `contaAutenticada` como parâmetro e já começa com uma empre
 
 ## O desafio das race conditions
 
-Um dos achados mais relevantes do ciclo veio dos testes de concorrência. O sistema permitia que duas requisições simultâneas de cadastro com o mesmo e-mail — ou o mesmo CNPJ — fossem aceitas, criando dados duplicados. Isso comprometia diretamente o isolamento Multi-Tenant.
+Um dos achados mais relevantes do ciclo veio dos testes de concorrência. O sistema permitia que duas requisições simultâneas de cadastro com o mesmo e-mail ou o mesmo CNPJ fossem aceitas, criando dados duplicados. Isso comprometia diretamente o isolamento Multi-Tenant.
 
 O teste que expôs o problema usava `Promise.all` para disparar as duas requisições ao mesmo tempo:
 
@@ -186,13 +186,13 @@ async [validarSucessoEConflitoSimultaneo]() {
 }
 ```
 
-A correção veio da camada de persistência — constraints de unicidade no banco para CNPJ e e-mail — e não da aplicação. Mover a validação para o banco foi a decisão certa: garante integridade mesmo que alguma camada da aplicação seja contornada.
+A correção veio da camada de persistência, com constraints de unicidade no banco para CNPJ e e-mail, e não da aplicação. Mover a validação para o banco foi a decisão certa, pois garante integridade mesmo que alguma camada da aplicação seja contornada.
 
 ---
 
 ## Estratégia híbrida: nem tudo vale automatizar
 
-Dos 175 cenários planejados, 167 foram automatizados — 95,42% de cobertura. Os 8 cenários restantes foram testados de forma manual e exploratória, e a decisão foi deliberada.
+Dos 175 cenários planejados, 167 foram automatizados, chegando a 95,42% de cobertura. Os 8 cenários restantes foram testados de forma manual e exploratória, e a decisão foi deliberada.
 
 O chatbot Rocket responde de forma não-determinística: a mesma pergunta pode gerar respostas diferentes sem que nenhuma esteja errada. Automatizar isso geraria falsos negativos. Os gráficos do Angular usam bibliotecas com renderização dinâmica interna que tornaria os scripts frágeis e caros de manter num ciclo tão curto.
 
@@ -232,6 +232,6 @@ Todos estavam fechados ao final do ciclo.
 
 Três meses atrás eu não sabia o que era um Page Object. Hoje consigo desenhar uma suíte do zero, discutir estratégia com devs antes do primeiro commit e encontrar bugs que a aplicação não sabia que tinha.
 
-O Mateus foi parceiro em tudo isso — dividimos as frentes de automação, revisamos o trabalho um do outro e chegamos juntos na entrega. Esse projeto não teria a mesma qualidade sem essa parceria.
+O Mateus foi parceiro em tudo isso. Dividimos as frentes de automação, revisamos o trabalho um do outro e chegamos juntos na entrega. Esse projeto não teria a mesma qualidade sem essa parceria.
 
 O Crescer 28 termina aqui, mas o que aprendi nessas duas semanas fica.

@@ -1,39 +1,37 @@
 ---
-title: "Projeto Integrador III: Iniciando a Modelagem 3D"
-excerpt: "Primeiros passos na modelagem 3D com Blender para a disciplina de Projeto Integrador III. Comparativo de modelos iniciais e aprendizados."
+title: "Projeto Integrador III: iniciando a modelagem 3D"
+excerpt: "Primeiros passos na modelagem 3D com Blender na disciplina de Projeto Integrador III, comparando referências e meus primeiros modelos."
 date: "2026-02-24"
 ---
 
-Neste semestre, no curso de Engenharia de Software da UNIFIO, iniciamos a disciplina de **Projeto Integrador III**. Diferente das matérias puramente de código, esta tem um foco prático muito interessante: **Modelagem e Impressão 3D**.
+Neste semestre, em Engenharia de Software na UNIFIO, começamos a disciplina de Projeto Integrador III. Diferente das matérias focadas só em código, esta trabalha com modelagem e impressão 3D.
 
-O objetivo é aprendermos a modelar objetos tridimensionais usando o [Blender](https://store.steampowered.com/app/365670/Blender/) para, no próximo semestre, materializarmos essas criações nas impressoras 3D da faculdade. É uma mudança de ares bem-vinda, saindo um pouco do IDE e indo para a viewport 3D.
-
----
-
-## O Plano de Ensino
-
-A disciplina foca na integração prática de conhecimentos. Segundo o plano de ensino, os principais objetivos são:
-
-- Desenvolver competências em modelagem tridimensional.
-- Capacitar a criação e impressão de objetos.
-- Compreender os fundamentos técnicos da impressão 3D.
-- Otimizar modelos para eficiência e estética.
-
-As aulas envolvem desde a introdução ao ambiente do Blender até técnicas avançadas de modelagem e, finalmente, a operação das impressoras.
+A ideia é aprender a modelar objetos no [Blender](https://store.steampowered.com/app/365670/Blender/) para depois imprimir as peças nas impressoras 3D da faculdade. Sair um pouco do editor de código e ir para a viewport 3D tem sido uma boa mudança de ritmo.
 
 ---
 
-## Primeira Missão: Replicando Modelos
+## O plano de ensino
 
-Para começarmos a nos familiarizar com as ferramentas do Blender (extrusão, escala, rotação, modificadores), o professor Sérgio Delfino passou uma atividade prática inicial: replicar modelos "low poly" baseados em imagens de referência.
+Pelo plano de ensino, a disciplina passa por quatro frentes:
 
-A ideia não era criar algo do zero, mas sim treinar o olhar e a destreza com as ferramentas básicas de manipulação de malha.
+- Desenvolver base em modelagem tridimensional.
+- Preparar modelos prontos para impressão 3D.
+- Entender os limites técnicos das impressoras.
+- Ajustar a geometria pensando em resistência e acabamento.
 
-Abaixo, mostro o resultado das minhas primeiras tentativas comparadas com os modelos originais fornecidos.
+As aulas vão da introdução ao Blender até técnicas mais detalhadas de modelagem e operação das impressoras.
 
-### 1. O Robô
+---
 
-Este foi um dos primeiros exercícios para entender a manipulação de formas primitivas e posicionamento.
+## Primeira missão: replicar modelos de referência
+
+Para pegar prática com extrusão, escala, rotação e modificadores no Blender, o professor Sérgio Delfino passou uma primeira atividade: replicar quatro modelos low poly a partir de imagens de referência.
+
+O objetivo não era inventar algo do zero, mas treinar o olho e a manipulação básica de malha. Aqui estão minhas primeiras tentativas lado a lado com as referências.
+
+### 1. O robô
+
+Primeiro exercício para treinar posicionamento e formas primitivas.
 
 <div class="row">
     <div class="col-md-6 mb-3">
@@ -50,9 +48,9 @@ Este foi um dos primeiros exercícios para entender a manipulação de formas pr
     </div>
 </div>
 
-### 2. O Avião
+### 2. O avião
 
-Um pouco mais de detalhe nas asas e hélice. Aqui o desafio foi manter a proporção correta.
+Mais detalhes nas asas e na hélice, com o desafio de manter as proporções.
 
 <div class="row">
     <div class="col-md-6 mb-3">
@@ -69,7 +67,7 @@ Um pouco mais de detalhe nas asas e hélice. Aqui o desafio foi manter a propor�
     </div>
 </div>
 
-### 3. O Castelo
+### 3. O castelo
 
 Exercício focado em repetição e estruturas cilíndricas.
 
@@ -88,7 +86,7 @@ Exercício focado em repetição e estruturas cilíndricas.
     </div>
 </div>
 
-### 4. O Abajur
+### 4. O abajur
 
 Formas mais curvas e suaves.
 
@@ -109,18 +107,13 @@ Formas mais curvas e suaves.
 
 ---
 
-## O Projeto Integrador
+## O projeto integrador
 
-A dinâmica principal da matéria envolve a formação de grupos de 6 a 10 alunos para o desenvolvimento de um projeto prático. O desafio é identificar uma necessidade real que possa ser solucionada — ou significativamente auxiliada — através da modelagem e impressão 3D.
+A parte principal da matéria reúne grupos de 6 a 10 alunos para resolver um problema real com modelagem e impressão 3D.
 
-Não se trata apenas de imprimir objetos decorativos, mas de criar soluções funcionais. Em anos anteriores, a criatividade dos alunos e a orientação dos professores resultaram em projetos impressionantes:
+A proposta é criar peças úteis de verdade, não só enfeites. Em turmas anteriores saíram projetos bem interessantes. Alguns grupos desenvolveram peças de reposição para maquinário agrícola junto com o curso de Agronomia, exigindo precisão milimétrica e estudo de resistência de materiais. Outro grupo criou uma prótese para o bico de um tucano, aplicada na medicina veterinária e reabilitação animal.
 
-- **Parcerias Interdisciplinares:** Houve grupos que desenvolveram peças de reposição para maquinário agrícola em colaboração com o curso de Agronomia, exigindo precisão milimétrica e estudo de resistência de materiais.
-- **Impacto Social:** Outro exemplo notável foi a criação de uma prótese para o bico de um tucano, demonstrando como a tecnologia pode ser aplicada na medicina veterinária e reabilitação animal.
-
-Atualmente, nosso grupo está na fase de brainstorming e pesquisa para definir qual será nossa contribuição. A expectativa é aplicar o conhecimento técnico que estamos adquirindo no Blender em algo que seja, ao mesmo tempo, desafiador tecnicamente e útil na prática.
-
-Vou continuar documentando o progresso e as escolhas do nosso grupo por aqui.
+Nosso grupo está na fase de pesquisa para escolher qual problema vamos atacar. Quero aplicar o que estamos aprendendo no Blender em algo tecnicamente desafiador e útil na prática. Vou documentando o avanço por aqui.
 
 <p class="text-center my-5">
     <a href="https://github.com/rafaeldiasgarcia/trabalho-integrador-blender"

@@ -54,7 +54,11 @@ export function stripLeadingH1(markdown: string): string {
   return markdown.replace(/^\s*#\s+.+(?:\r?\n){1,2}/, '');
 }
 
-export function resolveArticleAssetUrl(url: string, articleFile: string): string {
+export function resolveArticleAssetUrl(
+  url: string,
+  articleFile: string,
+  assetBase = '/artigos'
+): string {
   if (!url) return url;
   if (/^(https?:|mailto:|tel:|#|\/|data:)/i.test(url)) {
     return url;
@@ -62,20 +66,24 @@ export function resolveArticleAssetUrl(url: string, articleFile: string): string
 
   const normalized = url.replace(/^\.\//, '').replace(/\.svg$/i, '.png');
   if (/^\d{4}\/\d{2}\/\d{2}\//.test(normalized)) {
-    return `/artigos/${normalized}`;
+    return `${assetBase}/${normalized}`;
   }
 
   const lastSlash = articleFile.lastIndexOf('/');
   const baseDir = lastSlash === -1 ? '' : articleFile.slice(0, lastSlash + 1);
-  return `/artigos/${baseDir}${normalized}`;
+  return `${assetBase}/${baseDir}${normalized}`;
 }
 
-function rewriteInlineHtmlAssetUrls(html: string, articleFile: string): string {
+function rewriteInlineHtmlAssetUrls(
+  html: string,
+  articleFile: string,
+  assetBase = '/artigos'
+): string {
   return html.replace(/<img\b([^>]*)>/gi, (_match, rawAttrs: string) => {
     let attrs = rawAttrs.replace(
       /(\bsrc=["'])([^"']+)(["'])/i,
       (_srcMatch: string, prefix: string, src: string, suffix: string) =>
-        `${prefix}${resolveArticleAssetUrl(src, articleFile)}${suffix}`
+        `${prefix}${resolveArticleAssetUrl(src, articleFile, assetBase)}${suffix}`
     );
     if (!/\bloading\s*=/i.test(attrs)) {
       attrs += ' loading="lazy"';
@@ -103,7 +111,8 @@ function wrapTables(html: string): string {
 export function renderArticleMarkdown(
   rawMarkdown: string,
   articleFile: string,
-  locale: Locale = 'en'
+  locale: Locale = 'en',
+  assetBase = '/artigos'
 ): string {
   const withoutFrontmatter = stripFrontmatter(rawMarkdown);
   const body = stripLeadingH1(withoutFrontmatter);
@@ -124,7 +133,7 @@ export function renderArticleMarkdown(
         return `<div class="code-block"><button type="button" class="code-copy-btn" data-testid="article-code-copy" aria-label="${copyAria}">${copyLabel}</button><pre><code class="hljs${langClass}">${highlighted}</code></pre></div>\n`;
       },
       image({ href, title, text }) {
-        const resolved = resolveArticleAssetUrl(href, articleFile);
+        const resolved = resolveArticleAssetUrl(href, articleFile, assetBase);
         const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
         return `<img src="${escapeHtml(resolved)}" alt="${escapeHtml(text)}" loading="lazy" decoding="async"${titleAttr}>`;
       },
@@ -140,5 +149,7 @@ export function renderArticleMarkdown(
 
   const html = parser.parse(body);
   const rendered = typeof html === 'string' ? html : '';
-  return wrapTables(addLazyLoadingToIframes(rewriteInlineHtmlAssetUrls(rendered, articleFile)));
+  return wrapTables(
+    addLazyLoadingToIframes(rewriteInlineHtmlAssetUrls(rendered, articleFile, assetBase))
+  );
 }

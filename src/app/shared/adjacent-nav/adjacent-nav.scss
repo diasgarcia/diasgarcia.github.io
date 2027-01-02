@@ -1,5 +1,5 @@
-.article-pagination {
-  margin-top: 3.25rem;
+.adjacent-nav {
+  margin-top: 3rem;
   padding-top: 1.75rem;
   border-top: 1px solid var(--border-subtle);
   display: grid;
@@ -7,23 +7,23 @@
   gap: 1.25rem;
 }
 
-.pagination-slot.is-end {
+.nav-slot.is-end {
   text-align: left;
 }
 
-.pagination-link {
+.nav-link {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
   padding: 0;
   text-decoration: none;
 
-  &:hover .pagination-title {
+  &:hover .nav-title {
     color: var(--accent);
   }
 }
 
-.pagination-label {
+.nav-label {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -32,7 +32,7 @@
   color: var(--text-muted);
 }
 
-.pagination-title {
+.nav-title {
   font-size: 0.98rem;
   font-weight: 500;
   line-height: 1.35;
@@ -41,14 +41,14 @@
 }
 
 @media (min-width: 40rem) {
-  .article-pagination {
+  .adjacent-nav {
     grid-template-columns: 1fr 1fr;
   }
 
-  .pagination-slot.is-end {
+  .nav-slot.is-end {
     text-align: right;
 
-    .pagination-link {
+    .nav-link {
       align-items: flex-end;
     }
   }

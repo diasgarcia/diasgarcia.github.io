@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  computed,
   effect,
   inject,
   signal,
@@ -11,6 +12,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CWI_WORK, PUBLIC_PROJECTS, SITE_URL } from '../../core/data/portfolio';
 import { Locale } from '../../core/models/locale';
 import { LocaleStore } from '../../core/services/locale/locale-store';
+import { ProjectsStore } from '../../core/services/projects/projects-store';
 import { SeoService } from '../../core/services/seo/seo';
 import { CollapsibleSection } from '../../shared/collapsible-section/collapsible-section';
 import { PageBar } from '../../shared/page-bar/page-bar';
@@ -35,51 +37,58 @@ interface ProjectGroup {
 })
 export class ProjectsPage {
   protected readonly localeStore = inject(LocaleStore);
+  private readonly projectsStore = inject(ProjectsStore);
   private readonly route = inject(ActivatedRoute);
   private readonly seo = inject(SeoService);
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly visibleCount = 2;
 
-  protected readonly groups: ProjectGroup[] = [
-    {
-      id: 'public',
-      labelKey: 'filterPublic',
-      items: PUBLIC_PROJECTS.filter((item) => item.kind === 'public').map((item) => ({
-        id: item.id,
-        name: item.name,
-        icon: item.icon,
-        meta: { 'pt-BR': item.year, en: item.year },
-        summary: item.summary,
-        stack: item.stack,
-        links: item.links,
-      })),
-    },
-    {
-      id: 'cwi',
-      labelKey: 'filterCwi',
-      items: CWI_WORK.map((item) => ({
-        id: item.id,
-        name: item.name,
-        meta: item.role,
-        summary: item.summary,
-        stack: item.stack,
-        links: [],
-      })),
-    },
-    {
-      id: 'homelab',
-      labelKey: 'filterHomelab',
-      items: PUBLIC_PROJECTS.filter((item) => item.kind === 'homelab').map((item) => ({
-        id: item.id,
-        name: item.name,
-        meta: { 'pt-BR': item.year, en: item.year },
-        summary: item.summary,
-        stack: item.stack,
-        links: item.links,
-      })),
-    },
-  ];
+  protected readonly groups = computed<ProjectGroup[]>(() => {
+    const docIds = new Set(this.projectsStore.docs().map((item) => item.id));
+    return [
+      {
+        id: 'public',
+        labelKey: 'filterPublic',
+        items: PUBLIC_PROJECTS.filter((item) => item.kind === 'public').map((item) => ({
+          id: item.id,
+          name: item.name,
+          icon: item.icon,
+          meta: { 'pt-BR': item.year ?? '', en: item.year ?? '' },
+          summary: item.summary,
+          stack: item.stack,
+          links: item.links,
+          hasDetailPage: docIds.has(item.id),
+        })),
+      },
+      {
+        id: 'cwi',
+        labelKey: 'filterCwi',
+        items: CWI_WORK.map((item) => ({
+          id: item.id,
+          name: item.name,
+          meta: item.role,
+          summary: item.summary,
+          stack: item.stack,
+          links: [],
+          hasDetailPage: docIds.has(item.id),
+        })),
+      },
+      {
+        id: 'homelab',
+        labelKey: 'filterHomelab',
+        items: PUBLIC_PROJECTS.filter((item) => item.kind === 'homelab').map((item) => ({
+          id: item.id,
+          name: item.name,
+          meta: { 'pt-BR': item.year ?? '', en: item.year ?? '' },
+          summary: item.summary,
+          stack: item.stack,
+          links: item.links,
+          hasDetailPage: docIds.has(item.id),
+        })),
+      },
+    ];
+  });
 
   protected readonly expandedGroups = signal<Record<ProjectGroupId, boolean>>(
     this.createInitialExpandedState()
@@ -90,6 +99,8 @@ export class ProjectsPage {
   }
 
   constructor() {
+    void this.projectsStore.loadIndex();
+
     this.route.data.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((data) => {
       const routeLocale = data['locale'] as Locale | undefined;
       if (routeLocale === 'pt-BR' || routeLocale === 'en') {
@@ -151,6 +162,6 @@ export class ProjectsPage {
     if (!fragment) {
       return undefined;
     }
-    return this.groups.find((group) => group.items.some((item) => item.id === fragment));
+    return this.groups().find((group) => group.items.some((item) => item.id === fragment));
   }
 }

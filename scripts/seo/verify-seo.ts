@@ -1,5 +1,6 @@
 import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import type { ProjectDocIndexItem } from '../build-projects.ts';
 
 interface ArticleVariant {
   title: string;
@@ -83,6 +84,7 @@ async function checkStaticFiles(): Promise<void> {
     'images/home-art.webp',
     'artigos/posts.json',
     'artigos/post.html',
+    'projetos/projects.json',
   ];
 
   for (const rel of requiredFiles) {
@@ -199,7 +201,7 @@ async function checkHtmlPage(spec: PageCheckSpec, seenByLang: Map<string, SeenBu
       /<noscript>[\s\S]*?<article>[\s\S]*?<\/article>[\s\S]*?<\/noscript>/.test(html),
       `${spec.file}: artigo estático em <noscript><article> ausente`
     );
-    const articleImgs = [...html.matchAll(/<img\b[^>]*\bsrc="(\/artigos\/[^"]+)"/gi)].map(
+    const articleImgs = [...html.matchAll(/<img\b[^>]*\bsrc="(\/(?:artigos|projetos)\/[^"]+)"/gi)].map(
       (m) => m[1]
     );
     for (const imgPath of articleImgs) {
@@ -250,6 +252,8 @@ async function main(): Promise<void> {
 
   const postsRaw = await readFile(path.join(distDir, 'artigos', 'posts.json'), 'utf8');
   const posts = JSON.parse(postsRaw) as ArticlePost[];
+  const projectsRaw = await readFile(path.join(distDir, 'projetos', 'projects.json'), 'utf8');
+  const projectDocs = JSON.parse(projectsRaw) as ProjectDocIndexItem[];
 
   const pairs = [
     {
@@ -285,6 +289,48 @@ async function main(): Promise<void> {
     );
     await checkHtmlPage(
       { file: pair.pt.file, lang: 'pt-BR', canonical: pair.pt.url, alternates, checkUnique: true },
+      seenByLang
+    );
+  }
+
+  for (const doc of projectDocs) {
+    const slug = encodeURIComponent(doc.id);
+    const alternates = {
+      en: `${SITE_URL}/projects/${slug}/`,
+      'pt-BR': `${SITE_URL}/pt/projetos/${slug}/`,
+      'x-default': `${SITE_URL}/projects/${slug}/`,
+    };
+    const enVariant = doc.translations.en ?? doc.translations['pt-BR'];
+    const ptVariant = doc.translations['pt-BR'];
+    const enExpectedImage = enVariant.ogImage
+      ? `${SITE_URL}${enVariant.ogImage}`
+      : `${SITE_URL}/images/og-card.png`;
+    const ptExpectedImage = ptVariant.ogImage
+      ? `${SITE_URL}${ptVariant.ogImage}`
+      : `${SITE_URL}/images/og-card.png`;
+
+    await checkHtmlPage(
+      {
+        file: path.join('projects', doc.id, 'index.html'),
+        lang: 'en',
+        canonical: `${SITE_URL}/projects/${slug}/`,
+        expectedImage: enExpectedImage,
+        alternates,
+        checkUnique: true,
+        isArticle: true,
+      },
+      seenByLang
+    );
+    await checkHtmlPage(
+      {
+        file: path.join('pt', 'projetos', doc.id, 'index.html'),
+        lang: 'pt-BR',
+        canonical: `${SITE_URL}/pt/projetos/${slug}/`,
+        expectedImage: ptExpectedImage,
+        alternates,
+        checkUnique: true,
+        isArticle: true,
+      },
       seenByLang
     );
   }
@@ -353,7 +399,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `Auditoria SEO aprovada: ${pairs.length * 2} páginas bilíngues, ${posts.length} artigos, sitemap, RSS, llms.txt e manifest validados.`
+    `Auditoria SEO aprovada: ${pairs.length * 2} páginas bilíngues, ${projectDocs.length} projetos em Markdown, ${posts.length} artigos, sitemap, RSS, llms.txt e manifest validados.`
   );
 }
 

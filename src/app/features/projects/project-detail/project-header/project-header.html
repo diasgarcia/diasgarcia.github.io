@@ -1,0 +1,55 @@
+<header class="project-header" data-testid="project-detail-header">
+  <h1 class="project-title" data-testid="project-detail-title">
+    <span>{{ localeStore.text(project().name) }}</span>
+    @if (project().icon) {
+      <img
+        class="project-title-icon"
+        data-testid="project-detail-icon"
+        [src]="project().icon"
+        alt=""
+        aria-hidden="true"
+        width="28"
+        height="28"
+      />
+    }
+  </h1>
+
+  <app-page-bar [enRoute]="enRoute()" [ptRoute]="ptRoute()" />
+
+  <div class="project-subbar">
+    <p class="project-meta tabular-nums" data-testid="project-detail-meta">
+      @if (project().year && context()) {
+        {{ project().year }} · {{ context() }}
+      } @else if (project().year) {
+        {{ project().year }}
+      } @else {
+        {{ context() }}
+      }
+    </p>
+    <a class="back-link" data-testid="project-back-to-list" [routerLink]="projectsRoute()">
+      <app-icon name="arrow-left" [size]="14" />
+      <span>{{ localeStore.copy().projects.backToProjects }}</span>
+    </a>
+  </div>
+
+  <p class="project-lead" data-testid="project-detail-summary">
+    {{ localeStore.text(project().summary) }}
+  </p>
+
+  @if (project().links.length > 0) {
+    <div class="project-links" data-testid="project-detail-links">
+      @for (link of project().links; track link.url) {
+        <a
+          class="project-link"
+          data-testid="project-detail-link"
+          [href]="link.url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{{ localeStore.text(link.label) }}</span>
+          <app-icon name="arrow-up-right" [size]="12" />
+        </a>
+      }
+    </div>
+  }
+</header>

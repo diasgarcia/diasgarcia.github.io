@@ -1,6 +1,13 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { marked } from 'marked';
+import { ALL_PROJECTS } from '../../src/app/core/data/portfolio.ts';
+import type { ProjectItem } from '../../src/app/core/models/portfolio';
+import {
+  parseProjectFrontmatter,
+  resolveProjectOgSourceAbs,
+  type ProjectDocIndexItem,
+} from '../build-projects.ts';
 import {
   extractArticleOgSource,
   generateArticleOgPng,
@@ -62,9 +69,11 @@ interface StaticPageSpec {
 
 const rootDir = process.cwd();
 const sourceArticlesDir = path.join(rootDir, 'content', 'artigos');
+const sourceProjectsDir = path.join(rootDir, 'content', 'projetos');
 const distDir = path.join(rootDir, 'dist', 'portfolio', 'browser');
 const indexHtmlPath = path.join(distDir, 'index.html');
 const postsJsonPath = path.join(distDir, 'artigos', 'posts.json');
+const projectsJsonPath = path.join(distDir, 'projetos', 'projects.json');
 
 const SITE_URL = 'https://diasgarcia.com';
 const SOCIAL_IMAGE = `${SITE_URL}/images/og-card.png`;
@@ -106,7 +115,11 @@ function stripLeadingH1(markdown: string): string {
   return markdown.replace(/^\s*#\s+.+(?:\r?\n){1,2}/, '');
 }
 
-function resolveArticleAssetUrl(url: string, articleFile: string): string {
+function resolveArticleAssetUrl(
+  url: string,
+  articleFile: string,
+  assetBase = '/artigos'
+): string {
   if (!url) return url;
   if (/^(https?:|mailto:|tel:|#|\/|data:)/i.test(url)) {
     return url;
@@ -114,19 +127,23 @@ function resolveArticleAssetUrl(url: string, articleFile: string): string {
 
   const normalized = url.replace(/^\.\//, '').replace(/\.svg$/i, '.png');
   if (/^\d{4}\/\d{2}\/\d{2}\//.test(normalized)) {
-    return `/artigos/${normalized}`;
+    return `${assetBase}/${normalized}`;
   }
 
   const lastSlash = articleFile.lastIndexOf('/');
   const baseDir = lastSlash === -1 ? '' : articleFile.slice(0, lastSlash + 1);
-  return `/artigos/${baseDir}${normalized}`;
+  return `${assetBase}/${baseDir}${normalized}`;
 }
 
-function rewriteAssetUrlsInHtml(html: string, articleFile: string): string {
+function rewriteAssetUrlsInHtml(
+  html: string,
+  articleFile: string,
+  assetBase = '/artigos'
+): string {
   return html.replace(
     /(<(?:img|source)\b[^>]*?\bsrc=["'])([^"']+)(["'])/gi,
     (_m: string, p: string, src: string, s: string) => {
-      return `${p}${resolveArticleAssetUrl(src, articleFile)}${s}`;
+      return `${p}${resolveArticleAssetUrl(src, articleFile, assetBase)}${s}`;
     }
   );
 }
@@ -220,26 +237,26 @@ function renderProjectsNoscript(lang: LangCode): string {
     <section>
       <h2>Public Projects</h2>
       <ul>
-        <li><a href="https://techskillsbr.diasgarcia.com/">Tech Skills Brasil</a> — Open observatory of Brazilian tech job market skills (Angular, Python, SQLite, PIBIC/CNPq).</li>
-        <li><a href="https://audile.diasgarcia.com/">Audile</a> — 100% client-side Angular 22 PWA for neural TTS, local OCR, and offline translation.</li>
-        <li><a href="https://thoth.diasgarcia.com/">Thoth</a> — Local-first Rust CLI + TUI for meeting recording, Whisper/GPU transcription, and Obsidian notes.</li>
-        <li><a href="https://beremiz.diasgarcia.com/">Beremiz</a> — Agent-guided algorithm mentoring with a Rust and tree-sitter engine (npm: @diasgarcia/beremiz).</li>
-        <li><a href="https://github.com/diasgarcia/partituras-mcp">Partituras MCP</a> — Sheet music repertoire manager connected to AI agents via Model Context Protocol.</li>
-        <li><a href="https://meveum.com.br">MeVeUm</a> — Restaurant operating platform (Spring Boot, PostgreSQL, Playwright).</li>
+        <li><a href="/projects/tech-skills-brasil/">Tech Skills Brasil</a> — Open observatory of Brazilian tech job market skills (Angular, Python, SQLite, PIBIC/CNPq).</li>
+        <li><a href="/projects/audile/">Audile</a> — 100% client-side Angular 22 PWA for neural TTS, local OCR, and offline translation.</li>
+        <li><a href="/projects/thoth/">Thoth</a> — Local-first Rust CLI + TUI for meeting recording, Whisper/GPU transcription, and Obsidian notes.</li>
+        <li><a href="/projects/beremiz/">Beremiz</a> — Agent-guided algorithm mentoring with a Rust and tree-sitter engine (npm: @diasgarcia/beremiz).</li>
+        <li><a href="https://github.com/diasgarcia/partituras-mcp">Partituras MCP</a> — University sheet music repertoire project with MCP servers in Python and TypeScript, integrated and tested with OpenCode.</li>
       </ul>
     </section>
     <section>
       <h2>CWI Software</h2>
       <ul>
-        <li>OpenCode · CWI — Maintainer of CWI’s internal OpenCode distribution (TypeScript, Bun, MSAL).</li>
-        <li>Rocket — Fullstack, Quality &amp; AppSec (TypeScript, React/Next.js, Node.js, FastAPI, PostgreSQL, Playwright, k6).</li>
-        <li>Logos — Internal platform for curating and distributing agent skills and docs over MCP.</li>
+        <li><a href="/projects/opencode-cwi/">OpenCode · CWI</a> — Maintainer of CWI’s internal OpenCode distribution (TypeScript, Bun, MSAL).</li>
+        <li><a href="/projects/cwi-platform/">Rocket — Fullstack, Quality &amp; AppSec</a> — Fullstack features, RBAC, web security hardening, Playwright E2E/API suites, and k6 load testing.</li>
+        <li><a href="/projects/logos-cwi/">Logos</a> — Internal platform for curating and distributing agent skills and docs over MCP.</li>
+        <li><a href="/projects/mcp-tooling-cwi/">Internal MCP Servers &amp; Tooling</a> — TypeScript and Node.js MCP servers, skills, and workflow automations.</li>
       </ul>
     </section>
     <section>
       <h2>Homelab</h2>
       <ul>
-        <li>Galaxy M51 Home Server — 24/7 Debian ARM64 server hosting personal ai-memory and daily Tech Skills Brasil jobs.</li>
+        <li><a href="/projects/galaxy-m51-homelab/">Galaxy M51 Home Server</a> — 24/7 Debian ARM64 server hosting personal ai-memory and daily Tech Skills Brasil jobs.</li>
       </ul>
     </section>`;
   }
@@ -250,26 +267,26 @@ function renderProjectsNoscript(lang: LangCode): string {
     <section>
       <h2>Projetos públicos</h2>
       <ul>
-        <li><a href="https://techskillsbr.diasgarcia.com/">Tech Skills Brasil</a> — Observatório aberto de competências técnicas do mercado brasileiro de tecnologia (Angular, Python, SQLite, PIBIC/CNPq).</li>
-        <li><a href="https://audile.diasgarcia.com/">Audile</a> — PWA Angular 22 100% client-side para TTS neural, OCR local e tradução offline.</li>
-        <li><a href="https://thoth.diasgarcia.com/">Thoth</a> — CLI + TUI local-first em Rust para gravação de reuniões, transcrição em GPU e notas no Obsidian.</li>
-        <li><a href="https://beremiz.diasgarcia.com/">Beremiz</a> — Mentoria de algoritmos guiada por agentes com motor em Rust e tree-sitter (npm: @diasgarcia/beremiz).</li>
-        <li><a href="https://github.com/diasgarcia/partituras-mcp">Partituras MCP</a> — Gestor de repertório de partituras conectado a agentes de IA via MCP.</li>
-        <li><a href="https://meveum.com.br">MeVeUm</a> — Plataforma operacional para restaurantes (Spring Boot, PostgreSQL, Playwright).</li>
+        <li><a href="/pt/projetos/tech-skills-brasil/">Tech Skills Brasil</a> — Observatório aberto de competências técnicas do mercado brasileiro de tecnologia (Angular, Python, SQLite, PIBIC/CNPq).</li>
+        <li><a href="/pt/projetos/audile/">Audile</a> — PWA Angular 22 100% client-side para TTS neural, OCR local e tradução offline.</li>
+        <li><a href="/pt/projetos/thoth/">Thoth</a> — CLI + TUI local-first em Rust para gravação de reuniões, transcrição em GPU e notas no Obsidian.</li>
+        <li><a href="/pt/projetos/beremiz/">Beremiz</a> — Mentoria de algoritmos guiada por agentes com motor em Rust e tree-sitter (npm: @diasgarcia/beremiz).</li>
+        <li><a href="https://github.com/diasgarcia/partituras-mcp">Partituras MCP</a> — Projeto da faculdade para gestão de repertório musical com servidor MCP em Python e TypeScript, integrado e testado com o OpenCode.</li>
       </ul>
     </section>
     <section>
       <h2>CWI Software</h2>
       <ul>
-        <li>OpenCode · CWI — Mantenedor da distribuição corporativa do OpenCode na CWI (TypeScript, Bun, MSAL).</li>
-        <li>Rocket — Fullstack, Qualidade &amp; AppSec (TypeScript, React/Next.js, Node.js, FastAPI, PostgreSQL, Playwright, k6).</li>
-        <li>Logos — Plataforma interna de curadoria e distribuição de skills e documentação para agentes via MCP.</li>
+        <li><a href="/pt/projetos/opencode-cwi/">OpenCode · CWI</a> — Mantenedor da distribuição corporativa do OpenCode na CWI (TypeScript, Bun, MSAL).</li>
+        <li><a href="/pt/projetos/cwi-platform/">Rocket — Fullstack, Qualidade &amp; AppSec</a> — Funcionalidades fullstack, RBAC, segurança web, suítes Playwright E2E/API e testes de carga com k6.</li>
+        <li><a href="/pt/projetos/logos-cwi/">Logos</a> — Plataforma interna de curadoria e distribuição de skills e documentação para agentes via MCP.</li>
+        <li><a href="/pt/projetos/mcp-tooling-cwi/">Servidores MCP &amp; Ferramentas Internas</a> — Servidores MCP, skills e automações em TypeScript e Node.js.</li>
       </ul>
     </section>
     <section>
       <h2>Homelab</h2>
       <ul>
-        <li>Servidor residencial Galaxy M51 — Debian ARM64 rodando 24/7 com ai-memory pessoal e jobs diários do Tech Skills Brasil.</li>
+        <li><a href="/pt/projetos/galaxy-m51-homelab/">Servidor residencial Galaxy M51</a> — Debian ARM64 rodando 24/7 com ai-memory pessoal e jobs diários do Tech Skills Brasil.</li>
       </ul>
     </section>`;
 }
@@ -360,6 +377,79 @@ function renderAboutNoscript(lang: LangCode): string {
         <li><a href="https://busca-cv-lattes.cnpq.br/curriculo/4518266904151848">Lattes</a></li>
       </ul>
     </section>`;
+}
+
+function resolveLocalizedText(
+  value: string | { 'pt-BR': string; en: string },
+  lang: LangCode
+): string {
+  return typeof value === 'string' ? value : value[lang];
+}
+
+async function renderProjectDetailNoscript(
+  lang: LangCode,
+  project: ProjectItem,
+  doc: ProjectDocIndexItem,
+  posts: ArticlePost[]
+): Promise<string> {
+  const isEn = lang === 'en';
+  const slug = encodeURIComponent(project.id);
+  const name = resolveLocalizedText(project.name, lang);
+  const summary = project.summary[lang];
+  const variant = isEn ? (doc.translations.en ?? doc.translations['pt-BR']) : doc.translations['pt-BR'];
+  const mdPath = path.join(distDir, 'projetos', ...variant.file.split('/'));
+  const rawMd = await readFile(mdPath, 'utf8');
+  const cleanMd = stripLeadingH1(stripFrontmatter(rawMd));
+  const rendered = await marked.parse(cleanMd, { gfm: true, breaks: false });
+  const bodyHtml = rewriteAssetUrlsInHtml(
+    typeof rendered === 'string' ? rendered : '',
+    variant.file,
+    '/projetos'
+  );
+
+  const linksHtml =
+    project.links.length > 0
+      ? `<ul>${project.links
+          .map(
+            (link) =>
+              `<li><a href="${escapeHtml(link.url)}">${escapeHtml(link.label[lang])}</a></li>`
+          )
+          .join('')}</ul>`
+      : '';
+  const relatedPosts = doc.articleSlugs
+    .map((articleSlug) => posts.find((post) => post.id === articleSlug))
+    .filter((post): post is ArticlePost => Boolean(post));
+  const relatedHtml =
+    relatedPosts.length > 0
+      ? `<section><h2>${isEn ? 'Articles about this project' : 'Artigos sobre este projeto'}</h2><ul>${relatedPosts
+          .map((post) => {
+            const artSlug = encodeURIComponent(post.id);
+            const pt = post.translations?.['pt-BR'] ?? post;
+            const postVariant = isEn ? (post.translations?.en ?? pt) : pt;
+            const href =
+              isEn && post.translations?.en ? `/articles/${artSlug}/` : `/pt/artigos/${artSlug}/`;
+            return `<li><a href="${href}">${escapeHtml(postVariant.title)}</a> (<time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time>)</li>`;
+          })
+          .join('')}</ul></section>`
+      : '';
+
+  const metaLine = [project.year, variant.context].filter(Boolean).join(' · ');
+
+  return `${renderNav(lang, isEn ? `/pt/projetos/${slug}/` : `/projects/${slug}/`)}
+    <article>
+      <header>
+        <h1>${escapeHtml(name)}</h1>
+        <p>${escapeHtml(metaLine)}</p>
+        <p>${escapeHtml(summary)}</p>
+        ${linksHtml}
+      </header>
+      ${bodyHtml}
+      <section>
+        <h2>Stack</h2>
+        <p>${escapeHtml(project.stack.join(' · '))}</p>
+      </section>
+      ${relatedHtml}
+    </article>`;
 }
 
 async function renderArticleNoscript(
@@ -589,6 +679,8 @@ async function main(): Promise<void> {
   const baseHtml = await readFile(indexHtmlPath, 'utf8');
   const postsRaw = await readFile(postsJsonPath, 'utf8');
   const posts = JSON.parse(postsRaw) as ArticlePost[];
+  const projectsRaw = await readFile(projectsJsonPath, 'utf8');
+  const projectDocs = JSON.parse(projectsRaw) as ProjectDocIndexItem[];
 
   const homeAlternates: AlternateLink[] = [
     { hreflang: 'en', href: `${SITE_URL}/` },
@@ -643,7 +735,7 @@ async function main(): Promise<void> {
       lang: 'en',
       title: 'Projects — Rafael Dias Garcia',
       description:
-        'Public projects in Angular, Rust, and Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP, MeVeUm), CWI engineering work (OpenCode, Logos, MCP), and a Galaxy M51 home server.',
+        'Public projects in Angular, Rust, and Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP), CWI engineering work (OpenCode, Logos, MCP), and a Galaxy M51 home server.',
       url: `${SITE_URL}/projects/`,
       alternates: projectsAlternates,
       structuredData: {
@@ -660,7 +752,7 @@ async function main(): Promise<void> {
       lang: 'pt-BR',
       title: 'Projetos — Rafael Dias Garcia',
       description:
-        'Projetos públicos em Angular, Rust e Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP, MeVeUm), atuação na CWI (OpenCode, Logos, MCP) e homelab no Galaxy M51.',
+        'Projetos públicos em Angular, Rust e Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP), atuação na CWI (OpenCode, Logos, MCP) e homelab no Galaxy M51.',
       url: `${SITE_URL}/pt/projetos/`,
       alternates: projectsAlternates,
       structuredData: {
@@ -790,6 +882,79 @@ async function main(): Promise<void> {
     return `${SITE_URL}${variant.ogImage}`;
   }
 
+  async function ensureProjectOgImage(
+    doc: ProjectDocIndexItem,
+    lang: LangCode
+  ): Promise<string> {
+    const variant =
+      lang === 'en' ? (doc.translations.en ?? doc.translations['pt-BR']) : doc.translations['pt-BR'];
+    if (!variant?.ogImage) return SOCIAL_IMAGE;
+    const outRel = variant.ogImage.replace(/^\//, '');
+    const outAbs = path.join(distDir, ...outRel.split('/'));
+    if (!generatedOgPaths.has(outAbs)) {
+      const mdPath = path.join(sourceProjectsDir, ...variant.file.split('/'));
+      const raw = await readFile(mdPath, 'utf8');
+      const { data, body } = parseProjectFrontmatter(raw);
+      const sourceAbs = await resolveProjectOgSourceAbs(variant.file, data, body);
+      if (!sourceAbs) return SOCIAL_IMAGE;
+      await generateArticleOgPng(sourceAbs, outAbs);
+      generatedOgPaths.add(outAbs);
+    }
+    return `${SITE_URL}${variant.ogImage}`;
+  }
+
+  for (const doc of projectDocs) {
+    const project = ALL_PROJECTS.find((item) => item.id === doc.id);
+    if (!project) continue;
+    const slug = encodeURIComponent(project.id);
+    const alternates: AlternateLink[] = [
+      { hreflang: 'en', href: `${SITE_URL}/projects/${slug}/` },
+      { hreflang: 'pt-BR', href: `${SITE_URL}/pt/projetos/${slug}/` },
+      { hreflang: 'x-default', href: `${SITE_URL}/projects/${slug}/` },
+    ];
+
+    for (const lang of ['en', 'pt-BR'] as const) {
+      const isEn = lang === 'en';
+      const name = resolveLocalizedText(project.name, lang);
+      const summary = project.summary[lang];
+      const url = isEn ? `${SITE_URL}/projects/${slug}/` : `${SITE_URL}/pt/projetos/${slug}/`;
+      const image = await ensureProjectOgImage(doc, lang);
+      const noscriptHtml = await renderProjectDetailNoscript(lang, project, doc, posts);
+      const html = stampHtml(baseHtml, {
+        lang,
+        title: `${name} — Rafael Dias Garcia`,
+        description: summary,
+        url,
+        type: 'website',
+        image,
+        imageAlt: name,
+        alternates,
+        structuredData: {
+          '@context': 'https://schema.org',
+          '@type': project.kind === 'homelab' ? 'CreativeWork' : 'SoftwareApplication',
+          name,
+          description: summary,
+          url,
+          image,
+          inLanguage: lang,
+          author: {
+            '@type': 'Person',
+            '@id': `${SITE_URL}/#person`,
+            name: 'Rafael Dias Garcia',
+            url: `${SITE_URL}/`,
+          },
+        },
+        noscriptHtml,
+      });
+
+      const targetDir = isEn
+        ? path.join(distDir, 'projects', project.id)
+        : path.join(distDir, 'pt', 'projetos', project.id);
+      await mkdir(targetDir, { recursive: true });
+      await writeFile(path.join(targetDir, 'index.html'), html, 'utf8');
+    }
+  }
+
   for (const post of posts) {
     const slug = encodeURIComponent(post.id);
     const ptVariant = post.translations?.['pt-BR'] ?? post;
@@ -900,7 +1065,7 @@ async function main(): Promise<void> {
   await writeLegacyPostRedirect();
 
   console.log(
-    `SEO estático bilíngue gerado: / (EN), /pt/ (PT-BR), abas internas, 404.html, ${posts.length} artigos com HTML semântico e ${generatedOgPaths.size} cards OG.`
+    `SEO estático bilíngue gerado: / (EN), /pt/ (PT-BR), abas internas, ${projectDocs.length} projetos em Markdown, 404.html, ${posts.length} artigos com HTML semântico e ${generatedOgPaths.size} cards OG.`
   );
 }
 

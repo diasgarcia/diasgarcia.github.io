@@ -222,7 +222,7 @@ Hoje, no estágio e nas aulas de modelagem de dados na faculdade, o jogo já sub
 O legal é ver como tudo isso conversa diretamente com o que vejo na disciplina de **Modelagem de Dados** na faculdade:  
 primeiro desenhando entidades e relacionamentos no papel (ou no diagrama), depois traduzindo isso para código com anotações JPA e, por fim, expondo tudo através de uma API REST organizada em camadas, como essa de partituras.
 
-Esse projetinho simples acabou virando uma ponte entre **Crescer**, **faculdade** e **vida real** – e ainda por cima fala de música.
+Esse projetinho simples acabou virando uma ponte entre **Crescer**, **faculdade** e **vida real**, e ainda por cima fala de música.
 
 <p class="text-center my-4">
     <a href="https://github.com/rafaeldiasgarcia/partituras-api"

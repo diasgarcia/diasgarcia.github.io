@@ -37,6 +37,10 @@ export class ProjectsPage {
     await this.page.getByTestId(`section-projects-${groupId}-toggle`).click();
   }
 
+  async openProjectDetail(id: string): Promise<void> {
+    await this.page.getByTestId(`project-details-link-${id}`).click();
+  }
+
   async expectAnchoredProjectVisible(): Promise<void> {
     const projectId = await this.page.evaluate(() => window.location.hash.replace(/^#/, ''));
     expect(projectId).not.toBe('');

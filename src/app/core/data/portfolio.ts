@@ -1,4 +1,4 @@
-import {
+import type {
   CertificateItem,
   CwiWorkItem,
   EducationItem,
@@ -21,8 +21,8 @@ export const CWI_WORK: CwiWorkItem[] = [
     },
     summary: {
       'pt-BR':
-        'Mantenedor da distribuição corporativa do OpenCode na CWI. Evolução modular para acompanhar o upstream com baixo conflito, isolamento de ambiente local, autenticação corporativa e distribuição com auto-update.',
-      en: 'Maintainer of CWI’s internal OpenCode distribution. Modularized customizations to track upstream cleanly, isolated local runtime state, enterprise auth, and integrity-checked self-updates.',
+        'Mantenho a distribuição interna do OpenCode na CWI. Cuido da separação das customizações para acompanhar o upstream sem conflitos, do isolamento do ambiente local, da autenticação corporativa e das atualizações automáticas.',
+      en: 'Maintainer of CWI’s internal OpenCode distribution. Keeps custom changes isolated to track upstream cleanly, separates local runtime state, handles enterprise auth, and ships integrity-checked self-updates.',
     },
     stack: ['TypeScript', 'Bun', 'CLI / TUI', 'MSAL'],
   },
@@ -38,8 +38,8 @@ export const CWI_WORK: CwiWorkItem[] = [
     },
     summary: {
       'pt-BR':
-        'Desenvolvimento de funcionalidades, regras de autorização (RBAC), i18n e migrações de banco em produtos corporativos de IA generativa, aliado a hardening de segurança web (CSP, Security Headers, runtimes), suítes E2E/API em Playwright e testes de carga com k6.',
-      en: 'Fullstack feature delivery, RBAC authorization, i18n, and database migrations for generative AI products, combined with web security hardening (CSP, security headers, runtime updates), Playwright E2E/API suites, and k6 load testing.',
+        'Atuo com funcionalidades fullstack, autorização (RBAC), i18n e migrações de banco em produtos de IA generativa. Também cuido de segurança web (CSP, headers e atualização de runtimes), testes E2E e de API em Playwright e testes de carga com k6.',
+      en: 'Fullstack features, RBAC authorization, i18n, and database migrations for generative AI products. Also covers web security hardening (CSP, headers, runtime updates), Playwright E2E and API suites, and k6 load testing.',
     },
     stack: ['TypeScript', 'React / Next.js', 'Node.js', 'FastAPI', 'PostgreSQL', 'Azure', 'Playwright'],
   },
@@ -52,8 +52,8 @@ export const CWI_WORK: CwiWorkItem[] = [
     },
     summary: {
       'pt-BR':
-        'Atuação na plataforma interna de curadoria e distribuição de skills e documentação técnica consumidas por agentes via MCP, envolvendo autenticação federada e controle de acesso.',
-      en: 'Contributions to CWI’s internal platform for curating and distributing agent skills and technical documentation over MCP, including federated auth and role-based access.',
+        'Trabalho na plataforma interna que organiza e distribui skills e documentação técnica para agentes via MCP, incluindo autenticação federada e controle de acesso.',
+      en: 'Work on CWI’s internal platform that organizes and serves agent skills and technical documentation over MCP, including federated auth and access control.',
     },
     stack: ['FastAPI', 'Next.js', 'MCP', 'Docker'],
   },
@@ -69,8 +69,8 @@ export const CWI_WORK: CwiWorkItem[] = [
     },
     summary: {
       'pt-BR':
-        'Desenvolvimento e manutenção de servidores MCP, skills e automações internas em TypeScript e Node.js que conectam agentes de IA a rotinas operacionais do time.',
-      en: 'Design and maintenance of internal TypeScript/Node.js MCP servers, agent skills, and automations connecting AI agents to everyday team workflows.',
+        'Criação e manutenção de servidores MCP, skills e automações em TypeScript e Node.js que ligam agentes de IA às rotinas do time.',
+      en: 'Building and maintaining internal TypeScript and Node.js MCP servers, skills, and automations that connect AI agents to team workflows.',
     },
     stack: ['TypeScript', 'Node.js', 'MCP', 'Zod'],
   },
@@ -85,13 +85,8 @@ export const PUBLIC_PROJECTS: ProjectItem[] = [
     kind: 'public',
     summary: {
       'pt-BR':
-        'Observatório aberto que coleta e analisa continuamente vagas de tecnologia no Brasil — base da minha iniciação científica PIBIC/CNPq na UNIFIO.',
-      en: 'Open observatory continuously collecting and analyzing Brazilian tech job postings — the foundation of my CNPq-funded undergraduate research (PIBIC) at UNIFIO.',
-    },
-    detail: {
-      'pt-BR':
-        'Pipeline automatizado em Python com persistência SQLite, vocabulários curados em YAML, datasets publicados no Hugging Face e Kaggle, interface estática em Angular 22 e relatórios/artigos em LaTeX.',
-      en: 'Automated Python ingestion pipeline backed by SQLite and curated YAML taxonomies, public datasets on Hugging Face and Kaggle, static Angular 22 dashboard, and reports/papers in LaTeX.',
+        'Observatório aberto que coleta e analisa vagas de entrada em tecnologia no Brasil. É a base da minha iniciação científica PIBIC/CNPq na UNIFIO.',
+      en: 'Open observatory that collects and analyzes entry-level tech job postings in Brazil. Powers my PIBIC/CNPq research at UNIFIO.',
     },
     stack: ['Python', 'Angular 22', 'SQLite', 'LaTeX', 'PIBIC/CNPq'],
     links: [
@@ -125,13 +120,8 @@ export const PUBLIC_PROJECTS: ProjectItem[] = [
     kind: 'public',
     summary: {
       'pt-BR':
-        'PWA minimalista 100% client-side para leitura em voz alta (TTS), extração de texto de imagens e PDFs via OCR local e tradução offline no navegador.',
-      en: 'Minimalist 100% client-side PWA for text-to-speech reading, local OCR on screenshots and PDFs, and offline in-browser translation.',
-    },
-    detail: {
-      'pt-BR':
-        'Construído em Angular 22 (standalone, zoneless, signals, 100% de cobertura por arquivo com Vitest), PaddleOCR via ONNX Runtime em Web Worker, PDF.js e Bergamot WASM sem nenhum backend.',
-      en: 'Built with Angular 22 (standalone, zoneless, signals, 100% per-file Vitest coverage), PaddleOCR via ONNX Runtime in a Web Worker, PDF.js, and Bergamot WASM with zero backend.',
+        'PWA que roda 100% no navegador para leitura em voz alta (TTS), OCR local em imagens e PDFs e tradução offline.',
+      en: 'In-browser PWA for text-to-speech reading, local OCR on screenshots and PDFs, and offline translation with no backend.',
     },
     stack: ['Angular 22', 'TypeScript', 'ONNX / WASM', 'PWA', 'Vitest'],
     links: [
@@ -153,15 +143,10 @@ export const PUBLIC_PROJECTS: ProjectItem[] = [
     kind: 'public',
     summary: {
       'pt-BR':
-        'CLI + TUI local-first em Rust para gravar reuniões em áudio dual-track, transcrever em GPU e sintetizar notas estruturadas para Obsidian.',
-      en: 'Local-first Rust CLI + TUI for dual-track meeting recording, GPU transcription, and structured Markdown note synthesis for Obsidian.',
+        'CLI e TUI em Rust para gravar reuniões em duas faixas, transcrever localmente na CPU ou GPU e gerar notas em Markdown para o Obsidian.',
+      en: 'Local-first Rust CLI and TUI for dual-track meeting recording, local CPU or GPU transcription, and Markdown notes for Obsidian.',
     },
-    detail: {
-      'pt-BR':
-        'Binário nativo em arquitetura Ports & Adapters com captura WASAPI/PipeWire/CoreAudio, whisper.cpp + Silero VAD, resumo com Map-Reduce (Ollama ou APIs compatíveis) e distribuição multi-SO via GitHub Releases e npm.',
-      en: 'Native binary built with Ports & Adapters: WASAPI/PipeWire/CoreAudio capture, whisper.cpp + Silero VAD, Map-Reduce summarization (Ollama or OpenAI-compatible APIs), and cross-OS distribution via GitHub Releases and npm.',
-    },
-    stack: ['Rust', 'whisper.cpp', 'Silero VAD', 'TUI', 'Obsidian'],
+    stack: ['Rust', 'TinyASR', 'whisper.cpp', 'Silero VAD', 'TUI', 'Obsidian'],
     links: [
       {
         label: { 'pt-BR': 'Documentação', en: 'Docs' },
@@ -185,13 +170,8 @@ export const PUBLIC_PROJECTS: ProjectItem[] = [
     kind: 'public',
     summary: {
       'pt-BR':
-        'Plataforma aberta de mentoria de algoritmos guiada por agentes de IA no editor, com motor determinístico em Rust e tree-sitter.',
-      en: 'Open agent-guided algorithm mentoring platform inside your editor, powered by a deterministic Rust and tree-sitter engine.',
-    },
-    detail: {
-      'pt-BR':
-        'Binário Rust com protocolo NDJSON, CCN via 10 gramáticas tree-sitter + fallback heurístico, lint pedagógico AST, 11 módulos por competências, 5 Language Packs Tier 1 + modo universal Tier 2 e distribuição npx com npm OIDC.',
-      en: 'Rust engine with NDJSON event protocol, two-tier CCN across 10 tree-sitter grammars plus heuristic fallback, AST pedagogical lint, 11 competency modules, 5 Tier 1 Language Packs plus universal Tier 2 mode, and npx distribution via npm OIDC.',
+        'Mentoria aberta de algoritmos guiada por agentes no editor, com motor determinístico em Rust e tree-sitter.',
+      en: 'Open algorithm mentoring driven by editor agents, backed by a deterministic Rust and tree-sitter engine.',
     },
     stack: ['Rust', 'tree-sitter', 'NDJSON', 'AGENTS.md', 'npm'],
     links: [
@@ -217,69 +197,14 @@ export const PUBLIC_PROJECTS: ProjectItem[] = [
     kind: 'public',
     summary: {
       'pt-BR':
-        'Aplicação de gestão de repertório e prática musical conectada a agentes via protocolo MCP.',
-      en: 'Sheet music management and practice tracking suite connected to AI agents through the Model Context Protocol.',
+        'Projeto da faculdade para gestão de repertório e prática musical. Implementei o servidor MCP tanto em Python quanto em TypeScript, integrado e testado com o OpenCode.',
+      en: 'University project for managing sheet music repertoire and practice sessions. Built the MCP server in both Python and TypeScript, integrated and tested with OpenCode.',
     },
-    detail: {
-      'pt-BR':
-        'Evolução do laboratório de Spring Boot unindo API REST em Java + MySQL, frontend em Angular e servidor MCP em TypeScript/Python para consultar e registrar sessões de estudo.',
-      en: 'Evolution of my Spring Boot lab combining a Java + MySQL REST API, Angular interface, and TypeScript/Python MCP server to query repertoire and log practice sessions.',
-    },
-    stack: ['Spring Boot', 'Angular', 'MySQL', 'MCP', 'TypeScript'],
+    stack: ['Spring Boot', 'Angular', 'MySQL', 'MCP', 'Python', 'TypeScript'],
     links: [
       {
         label: { 'pt-BR': 'GitHub', en: 'GitHub' },
         url: 'https://github.com/diasgarcia/partituras-mcp',
-      },
-    ],
-  },
-  {
-    id: 'meveum',
-    name: 'MeVeUm',
-    year: '2025–2026',
-    kind: 'public',
-    summary: {
-      'pt-BR':
-        'Sistema operacional para restaurantes com cardápio digital, checkout por WhatsApp, pedidos, CRM e automações.',
-      en: 'Operating platform for restaurants with digital menus, WhatsApp checkout, orders, CRM, and operational automations.',
-    },
-    detail: {
-      'pt-BR':
-        'Fui responsável pelo backend completo em Spring Boot e PostgreSQL e pela camada de testes e automações com Playwright.',
-      en: 'Responsible for the complete Spring Boot + PostgreSQL backend and the Playwright automation layer.',
-    },
-    stack: ['Spring Boot', 'PostgreSQL', 'Playwright', 'Java'],
-    links: [
-      {
-        label: { 'pt-BR': 'Site', en: 'Website' },
-        url: 'https://meveum.com.br',
-      },
-      {
-        label: { 'pt-BR': 'GitHub', en: 'GitHub' },
-        url: 'https://github.com/Asimpta/meveum',
-      },
-    ],
-  },
-  {
-    id: 'realworld-automation',
-    name: 'RealWorld Automation',
-    year: '2026',
-    kind: 'public',
-    summary: {
-      'pt-BR':
-        'Laboratório full-stack de automação de testes E2E com Playwright sobre a aplicação RealWorld Conduit.',
-      en: 'Full-stack E2E testing lab built with Playwright targeting the RealWorld Conduit application.',
-    },
-    detail: {
-      'pt-BR':
-        'Ambiente reprodutível com Docker Compose integrando Angular, Spring Boot e PostgreSQL para exercitar testes determinísticos e isolamento de massa de dados.',
-      en: 'Reproducible Docker Compose environment combining Angular, Spring Boot, and PostgreSQL for deterministic E2E suites and clean test data isolation.',
-    },
-    stack: ['Playwright', 'TypeScript', 'Docker', 'Angular', 'Spring Boot'],
-    links: [
-      {
-        label: { 'pt-BR': 'GitHub', en: 'GitHub' },
-        url: 'https://github.com/diasgarcia/realworld-automation',
       },
     ],
   },
@@ -293,18 +218,32 @@ export const PUBLIC_PROJECTS: ProjectItem[] = [
     kind: 'homelab',
     summary: {
       'pt-BR':
-        'Um Samsung Galaxy M51 antigo reaproveitado como servidor Debian ARM64 rodando 24/7 na Tailscale — hospeda meu ai-memory pessoal e executa cron jobs diários para o Tech Skills Brasil.',
-      en: 'An old Samsung Galaxy M51 repurposed as a 24/7 Debian ARM64 server on Tailscale — hosting my personal ai-memory instance and running daily cron jobs for Tech Skills Brasil.',
-    },
-    detail: {
-      'pt-BR':
-        'Hospeda minha instância pessoal do ai-memory (memória persistente de projetos entre máquinas), executa cron jobs diários de sincronização e enriquecimento para o Tech Skills Brasil, além de DNS privado com AdGuard Home e backups automatizados.',
-      en: 'Hosts my personal ai-memory instance (long-term project memory across machines), runs daily cron jobs for Tech Skills Brasil data sync, plus private AdGuard Home DNS and automated backups.',
+        'Galaxy M51 parado transformado em servidor Debian ARM64 rodando 24/7 no Tailscale. Hospeda meu ai-memory pessoal e roda os cron jobs diários do Tech Skills Brasil.',
+      en: 'Unused Samsung Galaxy M51 running Debian ARM64 24/7 over Tailscale. Hosts my personal ai-memory server and runs daily Tech Skills Brasil cron jobs.',
     },
     stack: ['Debian ARM64', 'Docker', 'Tailscale', 'ai-memory', 'Cron'],
     links: [],
   },
 ];
+
+export const ALL_PROJECTS: ProjectItem[] = [
+  ...PUBLIC_PROJECTS.filter((item) => item.kind === 'public'),
+  ...CWI_WORK.map(
+    (item): ProjectItem => ({
+      id: item.id,
+      name: item.name,
+      kind: 'cwi',
+      summary: item.summary,
+      stack: item.stack,
+      links: [],
+    })
+  ),
+  ...PUBLIC_PROJECTS.filter((item) => item.kind === 'homelab'),
+];
+
+export function getProjectById(slug: string): ProjectItem | null {
+  return ALL_PROJECTS.find((item) => item.id === slug) ?? null;
+}
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
@@ -316,8 +255,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     },
     summary: {
       'pt-BR':
-        'Desenvolvimento fullstack em produtos corporativos de IA generativa e plataformas MCP (TypeScript, React, Next.js, Node.js/Express/Prisma, Python/FastAPI, PostgreSQL, Liquibase, Redis), hardening de segurança web (CSP estrita, Security Headers, XSS, runtimes), suítes Playwright (E2E/API/DB) em Azure DevOps e testes de carga com k6.',
-      en: 'Fullstack development across generative AI products and MCP platforms (TypeScript, React, Next.js, Node.js/Express/Prisma, Python/FastAPI, PostgreSQL, Liquibase, Redis), web security hardening (strict CSP, Security Headers, XSS, runtimes), Playwright E2E/API/DB suites in Azure DevOps, and k6 load testing.',
+        'Desenvolvimento fullstack em produtos de IA generativa e plataformas MCP (TypeScript, React, Next.js, Node.js, Express, Prisma, Python, FastAPI, PostgreSQL, Liquibase e Redis). Também cuido de segurança web (CSP estrita, headers de segurança, proteção contra XSS e atualização de runtimes), suítes Playwright (E2E/API/DB) no Azure DevOps e testes de carga com k6.',
+      en: 'Fullstack development across generative AI products and MCP platforms (TypeScript, React, Next.js, Node.js, Express, Prisma, Python, FastAPI, PostgreSQL, Liquibase, and Redis). Also covers web security hardening (strict CSP, security headers, XSS protection, and runtime updates), Playwright E2E/API/DB suites in Azure DevOps, and k6 load testing.',
     },
     current: true,
   },
@@ -330,8 +269,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     },
     summary: {
       'pt-BR':
-        'Pesquisa aplicada sobre competências demandadas no mercado brasileiro de tecnologia com o Tech Skills Brasil — pipeline automatizado em Python, SQL e GitHub Actions, API pública e datasets abertos no Kaggle e Hugging Face.',
-      en: 'Applied research studying competencies demanded across Brazil’s tech job market through Tech Skills Brasil — automated Python, SQL, and GitHub Actions pipeline, public API, and open datasets on Kaggle and Hugging Face.',
+        'Pesquisa aplicada sobre competências pedidas no mercado brasileiro de tecnologia com o Tech Skills Brasil. Reúne pipeline em Python, SQL e GitHub Actions, API pública e datasets abertos no Kaggle e Hugging Face.',
+      en: 'Applied research studying skills demanded across Brazil’s tech job market through Tech Skills Brasil. Combines a Python, SQL, and GitHub Actions pipeline, public JSON endpoints, and open datasets on Kaggle and Hugging Face.',
     },
   },
   {
@@ -343,8 +282,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     },
     summary: {
       'pt-BR':
-        'Fase avançada combinando desenvolvimento web com Java, Spring Framework, Angular, APIs REST, bancos relacionais, segurança, DevOps e fundamentos de IA, com entrega final do DEFI Finances e suíte E2E em Playwright.',
-      en: 'Advanced stage combining web development with Java, Spring Framework, Angular, REST APIs, relational databases, security, DevOps, and AI fundamentals, culminating in the DEFI Finances project and Playwright E2E suite.',
+        'Fase avançada com Java, Spring Framework, Angular, APIs REST, bancos relacionais, segurança, DevOps e fundamentos de IA. Fechou com a entrega do DEFI Finances e sua suíte E2E em Playwright.',
+      en: 'Advanced stage covering Java, Spring Framework, Angular, REST APIs, relational databases, security, DevOps, and AI fundamentals. Closed with the DEFI Finances delivery and its Playwright E2E suite.',
     },
   },
   {
@@ -356,8 +295,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     },
     summary: {
       'pt-BR':
-        'Etapa inicial focada em fundamentos de engenharia de software por meio de desafios práticos e avaliações técnicas: lógica de programação, Git, SQL, HTML, CSS, JavaScript e primeiros conceitos de testes.',
-      en: 'Foundation stage built around practical engineering challenges and technical evaluations: programming logic, Git, SQL, HTML, CSS, JavaScript, and software testing fundamentals.',
+        'Etapa inicial focada em fundamentos de engenharia de software com desafios práticos e avaliações técnicas em lógica de programação, Git, SQL, HTML, CSS, JavaScript e introdução a testes.',
+      en: 'Foundation stage built around practical engineering challenges and evaluations in programming logic, Git, SQL, HTML, CSS, JavaScript, and software testing basics.',
     },
   },
   {
@@ -369,8 +308,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     },
     summary: {
       'pt-BR':
-        'Atuação em conjunto de música de câmara durante a formação em violão clássico; disciplina diária, escuta ativa e precisão técnica.',
-      en: 'Chamber music performance during classical guitar training; daily discipline, active listening, and technical precision.',
+        'Atuação em conjunto de música de câmara durante a formação em violão clássico, com rotina de ensaios diários, escuta ativa e precisão técnica.',
+      en: 'Chamber music performance during classical guitar training, built on daily rehearsals, active listening, and technical precision.',
     },
   },
   {
@@ -397,8 +336,8 @@ export const EDUCATION: EducationItem[] = [
     },
     detail: {
       'pt-BR':
-        'Centro Universitário das Faculdades Integradas de Ourinhos — pesquisa de iniciação científica PIBIC/CNPq vinculada ao NuPE.',
-      en: 'Centro Universitário das Faculdades Integradas de Ourinhos — CNPq-funded undergraduate research (PIBIC) affiliated with NuPE.',
+        'Centro Universitário das Faculdades Integradas de Ourinhos, com pesquisa de iniciação científica PIBIC/CNPq vinculada ao NuPE.',
+      en: 'Centro Universitário das Faculdades Integradas de Ourinhos, with CNPq-funded undergraduate research (PIBIC) affiliated with NuPE.',
     },
     current: true,
   },
@@ -411,8 +350,8 @@ export const EDUCATION: EducationItem[] = [
     },
     detail: {
       'pt-BR':
-        'Formação musical clássica cursada em paralelo à licenciatura; base de disciplina, constância e rigor analítico levados para a engenharia de software.',
-      en: 'Classical guitar conservatory training completed alongside a university degree in Music Education; foundation of discipline, consistency, and analytical rigor.',
+        'Formação musical clássica cursada junto com a licenciatura, que trouxe disciplina, constância e rigor analítico para a engenharia de software.',
+      en: 'Classical guitar conservatory training completed alongside a degree in Music Education, bringing discipline, consistency, and analytical rigor into software engineering.',
     },
   },
 ];

@@ -2,6 +2,7 @@
   "name": "diasgarcia.github.io",
   "version": "2.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "ng": "ng",
     "prepare:content": "node scripts/build-articles.ts",

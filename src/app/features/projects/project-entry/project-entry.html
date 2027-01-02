@@ -6,18 +6,40 @@
 >
   <div class="project-head">
     <h3 class="project-name" [attr.data-testid]="'project-name-' + project().id">
-      <span>{{ localeStore.text(project().name) }}</span>
-      @if (project().icon) {
-        <img
-          class="project-app-icon"
-          [attr.data-testid]="'project-icon-' + project().id"
-          [src]="project().icon"
-          alt=""
-          aria-hidden="true"
-          width="18"
-          height="18"
-          loading="lazy"
-        />
+      @if (project().hasDetailPage) {
+        <a
+          class="project-name-link"
+          [attr.data-testid]="'project-detail-trigger-' + project().id"
+          [routerLink]="detailRoute()"
+        >
+          <span>{{ localeStore.text(project().name) }}</span>
+          @if (project().icon) {
+            <img
+              class="project-app-icon"
+              [attr.data-testid]="'project-icon-' + project().id"
+              [src]="project().icon"
+              alt=""
+              aria-hidden="true"
+              width="18"
+              height="18"
+              loading="lazy"
+            />
+          }
+        </a>
+      } @else {
+        <span>{{ localeStore.text(project().name) }}</span>
+        @if (project().icon) {
+          <img
+            class="project-app-icon"
+            [attr.data-testid]="'project-icon-' + project().id"
+            [src]="project().icon"
+            alt=""
+            aria-hidden="true"
+            width="18"
+            height="18"
+            loading="lazy"
+          />
+        }
       }
     </h3>
     <span class="project-meta" data-testid="project-meta">{{ localeStore.text(project().meta) }}</span>
@@ -26,8 +48,18 @@
   @if (project().stack.length > 0) {
     <p class="project-stack" data-testid="project-stack">{{ project().stack.join(' · ') }}</p>
   }
-  @if (project().links.length > 0) {
+  @if (project().hasDetailPage || project().links.length > 0) {
     <p class="project-links">
+      @if (project().hasDetailPage) {
+        <a
+          class="project-link project-link-detail"
+          [attr.data-testid]="'project-details-link-' + project().id"
+          [routerLink]="detailRoute()"
+        >
+          <span>{{ localeStore.copy().projects.viewDetails }}</span>
+          <app-icon name="arrow-right" [size]="12" />
+        </a>
+      }
       @for (link of project().links; track link.url) {
         <a
           class="project-link"

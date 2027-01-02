@@ -1,21 +1,21 @@
 ---
 title: "Learning Go with Téo Me Why"
-excerpt: "First impressions from Téo Me Why's free Go course — exploring Go's clean syntax, structs, explicit error handling, goroutines, channels, and tooling."
+excerpt: "First impressions from Téo Me Why's free Go course: syntax, structs, explicit error handling, goroutines, channels, and tooling."
 ---
 
-When I started Téo's Go course, I had one clear goal: understand why Go became so popular for distributed systems and infrastructure. What I found surprised me — a language that feels like it merges two worlds: Python's clarity and readability with C's performance and straightforward structure.
+When I started Téo's Go course, my goal was to understand why Go became so popular for distributed systems and infrastructure. I found a language that combines Python's readability with C's speed and straightforward structure.
 
 <div class="ratio ratio-16x9 my-5 shadow-lg rounded overflow-hidden">
     <iframe src="https://www.youtube.com/embed/videoseries?list=PLvlkVRRKOYFSV2F2JT2Ijd5_B461pl5yE" title="Go Course - Téo Me Why" allowfullscreen></iframe>
 </div>
 
-As always, Téo brings a refreshingly practical teaching style. Coming from Data Science, he teaches Go not as an academic curiosity, but as a hands-on tool for solving real problems. The course is completely free on YouTube and great for getting started.
+Téo brings a practical teaching style. Coming from data science, he teaches Go as a direct tool for solving real problems. The course is free on YouTube and works well for beginners.
 
 ---
 
-## First Impressions: The Best of Both Worlds
+## First impressions
 
-The first thing that caught my eye was how much Go felt like a turbocharged Python. The syntax is clean and direct, without Java's boilerplate, while the overall structure reminded me of C — which for me was a big plus.
+Right away, Go felt like a compiled Python. The syntax stays clean without Java's boilerplate, while the structure reminded me of C, which I liked.
 
 ```go
 package main
@@ -27,33 +27,29 @@ func main() {
 }
 ```
 
-Simple, explicit, and fast — no wrapper classes or ceremony needed.
+No extra classes or ceremony.
 
 ---
 
-## Learning Curve
+## Learning curve
 
-Coming mostly from Java, picking up Go was surprisingly smooth. Clean syntax and the absence of hidden "magic" make it easy to trace what code is actually doing. Téo's course has around 14 modules, and I finished it in about two weeks studying a few hours a day.
+Coming mostly from Java, picking up Go was smooth. Clean syntax and the absence of hidden magic make it easy to trace what code does. The course has around 14 modules, and I finished it in about two weeks studying a few hours a day.
 
-Go's philosophy of *"one clear way to do things"* helped a lot. Unlike Java, where there are often half a dozen ways to structure the same task, Go is opinionated and direct — freeing when you're learning.
+Go's preference for one clear way to solve a task helped a lot. Unlike Java, where several patterns compete for the same job, Go is direct. That keeps beginners from stalling on design choices.
 
-The topics that demanded the most focus were:
-
-- **Pointers:** simpler than C, yet still requiring clarity on `&` (address) and `*` (dereference).
-- **Interfaces:** implemented implicitly rather than declared explicitly like in Java.
-- **Goroutines and Channels:** a new concurrency model, explained clearly throughout the course.
+Three topics demanded more attention: pointers (simpler than C, though `&` and `*` still take care), implicit interfaces instead of Java's explicit declarations, and concurrency with goroutines and channels.
 
 ---
 
-## Performance: First-Run Compilation Delay
+## Performance and first-run delay
 
-One quirk I noticed right away was a short pause the first time a program ran, after which subsequent runs were nearly instantaneous. That comes down to compilation and build caching — a minor trade-off compared to interpreted languages like Python, paid back immediately in runtime speed.
+I noticed a short pause the first time a program ran, while subsequent runs were nearly instant. That comes down to compilation and build caching. Compared to interpreted languages like Python, the initial pause is minor and pays off in runtime speed.
 
 ---
 
-## Structs: Object Orientation Without Classes
+## Structs: object orientation without classes
 
-Go has no traditional classes, instead offering **structs** with attached methods and custom types:
+Go has no traditional classes. Instead, it uses structs with attached methods and custom types:
 
 ```go
 type Altura float64
@@ -71,13 +67,13 @@ func CtoF(c Celsius) Fahrenheit {
 }
 ```
 
-Typed aliases add real safety: you can't accidentally pass a `Celsius` value where `Fahrenheit` is expected — the compiler catches it immediately. Composition over inheritance and implicit interfaces keep code flexible and loosely coupled.
+Typed aliases add real safety. You cannot pass a `Celsius` value where `Fahrenheit` is expected because the compiler rejects it. Composition over inheritance and implicit interfaces keep code loosely coupled.
 
 ---
 
-## Auto-Formatting (`gofmt`): Love and Friction
+## Auto-formatting with `gofmt`
 
-Go ships with `gofmt`, which enforces one universal style across the language. That said, some of its spacing rules clashed with my intuition at first:
+Go ships with `gofmt`, enforcing one style across every codebase. Some spacing rules felt odd to me at first:
 
 ```go
 func CtoF(c Celsius) Fahrenheit {
@@ -93,13 +89,13 @@ And in an average calculator:
     fmt.Printf("Failed. Short by %.2f points.\n", 6.0-media)
 ```
 
-`gofmt` uses tighter spacing around higher-precedence operators or compact expressions, which felt odd at first glance. Even so, the ecosystem-wide payoff is undeniable: every Go codebase in the world looks familiar, eliminating style bikeshedding on teams.
+`gofmt` tightens spacing around higher-precedence operators or compact expressions. Even if it looks unusual at first, the team payoff is clear: every Go repository looks familiar without formatting debates.
 
 ---
 
-## Error Handling: Explicit and Predictable
+## Explicit error handling
 
-Go skips `try/catch` exceptions. Instead, fallible functions return an explicit `error` as their last value:
+Go skips `try/catch` exceptions. Functions that can fail return an explicit `error` as their last value:
 
 ```go
 func dividir(a, b float64) (float64, error) {
@@ -117,13 +113,13 @@ if err != nil {
 fmt.Println("Result:", resultado)
 ```
 
-At first `if err != nil` feels repetitive, but it forces you to handle failure paths right where you write the call — you can tell from a function signature alone whether it can fail.
+Writing `if err != nil` feels repetitive at first, yet it forces you to handle failures on the spot. A function signature tells you immediately whether it can fail.
 
 ---
 
-## Goroutines and Channels: The Standout Feature
+## Goroutines and channels
 
-Concurrency was easily the highlight of the course. Goroutines are lightweight threads managed by Go's runtime — prefixing a call with `go` runs it concurrently:
+Concurrency stood out the most in the course. Goroutines are lightweight routines managed by Go's runtime. Prefixing a call with `go` runs it concurrently:
 
 ```go
 package main
@@ -150,9 +146,9 @@ func main() {
 }
 ```
 
-### Communicating with Channels
+### Communicating with channels
 
-To coordinate goroutines safely, Go provides **channels** — typed pipes for passing messages:
+To pass data safely between goroutines, Go provides typed channels (`chan`):
 
 ```go
 package main
@@ -211,47 +207,39 @@ func main() {
 }
 ```
 
-This producer-consumer setup combines buffered channels and `sync.WaitGroup` cleanly so producers work ahead of the consumer and shutdown stays deterministic.
+This producer-consumer pattern combines a 40-message buffered channel with `sync.WaitGroup` so producers work ahead of the consumer and shutdown stays predictable.
 
 ---
 
-## Tooling and Ecosystem
+## Built-in tooling
 
-Everything ships out of the box with Go:
-
-- **`go mod`** for clean dependency management;
-- **`go test`** built-in testing without external frameworks;
-- **`go build`** compiling fast into a single static binary;
-- **`gofmt`** for consistent formatting;
-- **`go doc`** for instant documentation in the terminal.
-
-Compiling a project in seconds into a single self-contained binary — no JVM classpath or runtime setup — feels liberating.
+Go ships with everything needed out of the box: `go mod` for dependencies, `go test` for unit testing, `go build` for fast single-binary builds, `gofmt` for formatting, and `go doc` for terminal docs. Compiling in seconds into one executable without JVM classpath or runtime setup makes deployment straightforward.
 
 ---
 
-## Go vs Java vs Python: Where Each Shines
+## Go, Java, or Python
 
-- **Go** excels at high-performance APIs, microservices, single-binary CLIs, and concurrency-heavy services.
-- **Java** remains a powerhouse for large enterprise systems, Spring Boot ecosystems, and teams maintaining long-lived corporate platforms.
-- **Python** still dominates data science, machine learning, statistics, and rapid scripting thanks to libraries like pandas, numpy, and scikit-learn.
+- **Go** fits fast APIs, microservices, single-binary CLIs, and concurrency-heavy services.
+- **Java** remains strong for large enterprise systems, Spring Boot platforms, and big teams.
+- **Python** still leads in data science, machine learning, statistics, and quick scripts thanks to pandas, numpy, and scikit-learn.
 
 ---
 
-## Course Slides & Material
+## Course slides and material
 
 <div class="ratio ratio-16x9 my-5 shadow-lg rounded overflow-hidden">
-    <iframe src="https://docs.google.com/presentation/d/1A853kcKhvdhTrXK72xlufd5-wSVjg743HO0T1cuuvuc/embed?start=false&loop=false&delayms=3000" title="Go Course Slides — Téo Me Why" frameborder="0" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+    <iframe src="https://docs.google.com/presentation/d/1A853kcKhvdhTrXK72xlufd5-wSVjg743HO0T1cuuvuc/embed?start=false&loop=false&delayms=3000" title="Go Course Slides - Téo Me Why" frameborder="0" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
 </div>
 
-Official course files are available in [Téo's GitHub repository](https://github.com/TeoMeWhy/curso-go-ds).
+Official course files are in [Téo's GitHub repository](https://github.com/TeoMeWhy/curso-go-ds).
 
 ---
 
-## Final Thoughts
+## Final thoughts
 
-Finishing this course exceeded my expectations. For the final challenge, I built a [sticker album simulator](https://github.com/rafaeldiasgarcia/figurinhas_go) using goroutines and channels to run thousands of parallel Monte Carlo simulations calculating the average number of packs required to complete an album.
+The course exceeded what I expected. For the final challenge, I built a [sticker album simulator](https://github.com/rafaeldiasgarcia/figurinhas_go) using goroutines and channels to run thousands of parallel simulations and find the average number of packs needed to complete an album.
 
-**Is Go worth learning in 2026?** An emphatic yes — especially if you enjoy clean, fast code that works predictably without hidden magic.
+If you are curious about Go, Téo's free course is an easy place to start.
 
 <div class="text-center my-5">
     <a href="https://github.com/rafaeldiasgarcia/curso-go-ds" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-lg px-5 shadow-sm">
@@ -259,4 +247,4 @@ Finishing this course exceeded my expectations. For the final challenge, I built
     </a>
 </div>
 
-*"Simplicity is the ultimate sophistication."* — **Leonardo da Vinci**
+*"Simplicity is the ultimate sophistication."* (Leonardo da Vinci)

@@ -3,7 +3,7 @@ title: "Brazil's National Financial System in practice: how it changed the way I
 excerpt: "A personal synthesis of CWI's introduction to Brazil's National Financial System, connecting credit, investments, treasury, Pix, CNAB, anti-fraud, and software architecture."
 ---
 
-After **Crescer Level 2**, I joined an onboarding track at CWI focused on Brazil's **National Financial System (SFN)**. It was a training program for those of us who had completed Level 2 while waiting to be assigned to our product teams — that transition window where one stage has ended and the next hasn't quite started yet.
+After **Crescer Level 2**, I joined an onboarding track at CWI focused on Brazil's **National Financial System (SFN)**. It was a training program for those of us who had completed Level 2 while waiting to be assigned to our product teams, that transition window where one stage has ended and the next hasn't quite started yet.
 
 The sessions were led by Rafael Johann, Rômulo Thomé Mendes, João Rafael Colombo, Jonas Siqueira Ayres, and João Antonio de Oliveira. What stood out most wasn't memorizing agencies, acronyms, or financial products. It was realizing that behind a seemingly simple banking screen lies a deep chain of rules, controls, integrations, and decisions.
 
@@ -62,7 +62,7 @@ In investments, another idea stuck with me: "balance" and "position" are not jus
 
 An investment position depends on prior events: contributions, redemptions, yield accrual, mark-to-market pricing, custody, settlement, and product-specific rules. The screen displays a single figure, but that number is the outcome of a history.
 
-That changes how carefully you design data models. When users inspect their portfolio, they don't just want a sum — they want to trust that the system knows:
+That changes how carefully you design data models. When users inspect their portfolio, they want more than a sum. They want to trust that the system knows:
 
 - which product was purchased;
 - when the operation took place;
@@ -81,9 +81,9 @@ Treasury and billing are less flashy than a sleek investment dashboard, yet they
 
 A paid bank slip (*boleto*), for instance, isn't just a button flipping to "paid." There are batch files, bank return files, reconciliation, dates, amounts, event codes, identifiers, and settlement rules. In Brazil, standards like CNAB serve as the integration language between companies and banks.
 
-In one exercise, I inspected an **Itaú CNAB400 billing file**. Without publishing the file or its contents, the general structure is straightforward: a fixed-width text file with 400-character lines, a header, detail records, and a trailer. The validator identified the bank as Itaú (`341`) and the payload as an outbound remittance — even though the filename extension `.ret` suggested an inbound return file.
+In one exercise, I inspected an **Itaú CNAB400 billing file**. Without publishing the file or its contents, the general structure is straightforward: a fixed-width text file with 400-character lines, a header, detail records, and a trailer. The validator identified the bank as Itaú (`341`) and the payload as an outbound remittance, even though the filename extension `.ret` suggested an inbound return file.
 
-That small mismatch is a great lesson. In financial systems, filenames are hints, never the source of truth. The system has to parse the actual payload, validate the layout, check sequence numbers, record types, dates, and amounts, and then reconcile everything against the company's internal ledger. Without that cross-check, a file only tells you what arrived in CNAB — it does not prove the receivable is reconciled.
+That small mismatch is a great lesson. In financial systems, filenames are hints, never the source of truth. The system has to parse the actual payload, validate the layout, check sequence numbers, record types, dates, and amounts, and then reconcile everything against the company's internal ledger. Without that cross-check, a file only tells you what arrived in CNAB; it does not prove the receivable is reconciled.
 
 With Pix, the user experience feels instantaneous, yet underneath sits a clearing and settlement infrastructure connecting participants. The Central Bank summarizes Pix as Brazil's instant payment system operating 24/7 on its public [Pix page](https://www.bcb.gov.br/estabilidadefinanceira/pix).
 
@@ -103,7 +103,7 @@ Validating documents, authenticating users, analyzing behavior, scoring risk, an
 
 An anti-fraud system skewed one way approves transactions it should have blocked. Skewed the other way, it blocks legitimate users and creates needless friction. The challenge lives in the middle: combining signals, rules, scores, biometrics, document checks, history, and transaction context to make proportional decisions.
 
-It reminds me a lot of automated testing. It's never purely "pass" or "fail" — it's about confidence, evidence, false positives, false negatives, and the maintenance cost of each decision.
+It reminds me a lot of automated testing. It's never purely "pass" or "fail"; it's about confidence, evidence, false positives, false negatives, and the maintenance cost of each decision.
 
 ---
 
@@ -133,7 +133,7 @@ After this track, a few habits became much more natural:
 | Isolated business rules | Regulation, auditing, and controls |
 | Testing the final output | Testing transitions, permissions, and consistency |
 
-This connects directly to software quality. In financial systems, a bug is rarely just a visual glitch — it can mean wrong balances, duplicate charges, inconsistent proposals, wrongful blocks, approved fraud, or missing audit trails.
+This connects directly to software quality. In financial systems, a bug is rarely just a visual glitch. It can mean wrong balances, duplicate charges, inconsistent proposals, wrongful blocks, approved fraud, or missing audit trails.
 
 I also started caring even more about precise naming. When a domain has closely related concepts like simulation, proposal, contract, disbursement, settlement, write-off, balance, position, and custody, a sloppy identifier in code can hide an important rule.
 
@@ -156,6 +156,6 @@ If you want to explore these topics independently using public material, here ar
 
 What I appreciated most in this track was shifting from *"how do I build this feature?"* to *"what responsibility does this feature carry inside a financial operation?"*
 
-The code is still JavaScript, Java, SQL, endpoints, tables, and tests — yet the weight of what it represents changes significantly.
+The code is still JavaScript, Java, SQL, endpoints, tables, and tests, yet the weight of what it represents changes significantly.
 
-Ultimately, financial software is software with memory, accountability, and consequences. The earlier we internalize that, the better we design systems that not only work, but can also explain what they did.
+Ultimately, financial software is software with memory, accountability, and consequences. The earlier we internalize that, the better we design systems that work and can explain what they did.

@@ -1,0 +1,34 @@
+@if (image(); as img) {
+  <div
+    class="lightbox-backdrop"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="img.caption || localeStore.copy().writing.imagePreview"
+    [attr.data-testid]="testIdPrefix()"
+    (click)="close()"
+  >
+    <button
+      type="button"
+      class="lightbox-close"
+      [attr.data-testid]="testIdPrefix() + '-close'"
+      [attr.aria-label]="localeStore.copy().writing.closeImage"
+      (click)="close(); $event.stopPropagation()"
+    >
+      <app-icon name="x" [size]="20" />
+    </button>
+
+    <figure class="lightbox-figure">
+      <img
+        class="lightbox-img"
+        [attr.data-testid]="testIdPrefix() + '-img'"
+        [src]="img.src"
+        [alt]="img.alt"
+      />
+      @if (img.caption) {
+        <figcaption class="lightbox-caption" [attr.data-testid]="testIdPrefix() + '-caption'">
+          {{ img.caption }}
+        </figcaption>
+      }
+    </figure>
+  </div>
+}

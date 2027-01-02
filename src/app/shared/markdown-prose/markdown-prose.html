@@ -1,0 +1,12 @@
+<div
+  class="article-prose"
+  [attr.data-testid]="proseTestId()"
+  [innerHTML]="safeHtml()"
+  (click)="onProseClick($event)"
+></div>
+
+<app-image-lightbox
+  [image]="lightboxImage()"
+  [testIdPrefix]="lightboxTestIdPrefix()"
+  (closed)="closeLightbox()"
+/>

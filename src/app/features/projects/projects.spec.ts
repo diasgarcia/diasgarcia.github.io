@@ -2,9 +2,11 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { BehaviorSubject, of } from 'rxjs';
-import { describe, expect, it } from 'vitest';
-import { LOCAL_STORAGE_TOKEN } from '../../core/tokens/browser.tokens';
+import { describe, expect, it, vi } from 'vitest';
+import { FETCH_TOKEN, LOCAL_STORAGE_TOKEN } from '../../core/tokens/browser.tokens';
 import { ProjectsPage } from './projects';
+
+const emptyFetchMock = () => vi.fn().mockResolvedValue(new Response('[]', { status: 200 }));
 
 describe('ProjectsPage', () => {
   it('deve listar os projetos agrupados em Public, CWI e Homelab inicialmente colapsados', () => {
@@ -13,6 +15,7 @@ describe('ProjectsPage', () => {
       providers: [
         provideZonelessChangeDetection(),
         provideRouter([]),
+        { provide: FETCH_TOKEN, useValue: emptyFetchMock() },
         { provide: LOCAL_STORAGE_TOKEN, useValue: null },
       ],
     });
@@ -48,6 +51,7 @@ describe('ProjectsPage', () => {
       providers: [
         provideZonelessChangeDetection(),
         provideRouter([]),
+        { provide: FETCH_TOKEN, useValue: emptyFetchMock() },
         { provide: LOCAL_STORAGE_TOKEN, useValue: null },
       ],
     });

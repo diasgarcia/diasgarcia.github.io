@@ -1,0 +1,72 @@
+<div class="page-container reading-shell" data-testid="project-detail-page">
+  @if (loading()) {
+    <p class="state-message" data-testid="project-loading">
+      {{ localeStore.copy().writing.loading }}
+    </p>
+  } @else if (loadError()) {
+    <div class="state-message" data-testid="project-error">
+      <p>{{ localeStore.copy().writing.error }}</p>
+      <button type="button" class="retry-btn" data-testid="project-retry" (click)="reload()">
+        {{ localeStore.copy().writing.retry }}
+      </button>
+    </div>
+  } @else if (notFound()) {
+    <div class="not-found" data-testid="project-not-found">
+      <h1 class="not-found-title">{{ localeStore.copy().projects.notFoundTitle }}</h1>
+      <app-page-bar [enRoute]="enRoute()" [ptRoute]="ptRoute()" />
+      <p class="not-found-body">{{ localeStore.copy().projects.notFoundBody }}</p>
+      <a class="back-link" data-testid="project-not-found-back" [routerLink]="projectsRoute()">
+        <app-icon name="arrow-left" [size]="15" />
+        <span>{{ localeStore.copy().projects.backToProjects }}</span>
+      </a>
+    </div>
+  } @else if (detail(); as current) {
+    <article class="project-document" data-testid="project-document">
+      <app-project-header [project]="current.project" [context]="current.context" />
+      <app-markdown-prose
+        [html]="current.html"
+        proseTestId="project-prose"
+        lightboxTestIdPrefix="project-lightbox"
+      />
+
+      @if (current.project.stack.length > 0) {
+        <section class="project-section" aria-labelledby="project-stack-heading">
+          <h2 id="project-stack-heading" class="project-section-heading">
+            {{ localeStore.copy().projects.stackTitle }}
+          </h2>
+          <p class="project-stack-list" data-testid="project-detail-stack">
+            {{ current.project.stack.join(' · ') }}
+          </p>
+        </section>
+      }
+
+      @if (relatedArticles().length > 0) {
+        <section
+          class="project-section"
+          aria-labelledby="project-related-articles-heading"
+          data-testid="project-related-articles"
+        >
+          <h2 id="project-related-articles-heading" class="project-section-heading">
+            {{ localeStore.copy().projects.relatedArticlesTitle }}
+          </h2>
+          <div class="related-list">
+            @for (article of relatedArticles(); track article.id; let last = $last) {
+              <app-article-row [article]="article" [showBorder]="!last" />
+            }
+          </div>
+        </section>
+      }
+
+      <app-adjacent-nav
+        [previous]="navLinks().previous"
+        [next]="navLinks().next"
+        [ariaLabel]="localeStore.copy().projects.adjacentProjectsLabel"
+        [previousLabel]="localeStore.copy().projects.previousProject"
+        [nextLabel]="localeStore.copy().projects.nextProject"
+        testIdPrefix="project-pagination"
+      />
+    </article>
+  }
+
+  <app-page-footer />
+</div>

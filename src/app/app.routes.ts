@@ -17,9 +17,21 @@ export const routes: Routes = [
     loadComponent: () => import('./features/projects/projects').then((m) => m.ProjectsPage),
   },
   {
+    path: 'projects/:slug',
+    data: { locale: 'en', reuseKey: 'project-detail' },
+    loadComponent: () =>
+      import('./features/projects/project-detail/project-detail').then((m) => m.ProjectDetailPage),
+  },
+  {
     path: 'pt/projetos',
     data: { locale: 'pt-BR', reuseKey: 'projects' },
     loadComponent: () => import('./features/projects/projects').then((m) => m.ProjectsPage),
+  },
+  {
+    path: 'pt/projetos/:slug',
+    data: { locale: 'pt-BR', reuseKey: 'project-detail' },
+    loadComponent: () =>
+      import('./features/projects/project-detail/project-detail').then((m) => m.ProjectDetailPage),
   },
   {
     path: 'articles',
@@ -55,6 +67,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/articles/article-detail/article-detail').then((m) => m.ArticleDetailPage),
   },
+  { path: 'projetos/:slug', redirectTo: 'pt/projetos/:slug' },
   { path: 'artigos/:slug', redirectTo: 'pt/artigos/:slug' },
   { path: 'en', pathMatch: 'full', redirectTo: '' },
   { path: 'en/projects', pathMatch: 'full', redirectTo: 'projects' },

@@ -39,6 +39,15 @@ export interface UiCopy {
     filterHomelab: string;
     showMore: string;
     showLess: string;
+    viewDetails: string;
+    backToProjects: string;
+    stackTitle: string;
+    relatedArticlesTitle: string;
+    previousProject: string;
+    nextProject: string;
+    adjacentProjectsLabel: string;
+    notFoundTitle: string;
+    notFoundBody: string;
   };
   writing: {
     pageTitle: string;
@@ -112,7 +121,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         'Portfólio e artigos técnicos de Rafael Dias Garcia. Desenvolvedor Fullstack na CWI Software, graduando em Engenharia de Software (UNIFIO), pesquisa PIBIC/CNPq e projetos open-source em Angular, Rust e Python.',
       projectsTitle: 'Projetos — Rafael Dias Garcia',
       projectsDescription:
-        'Projetos públicos em Angular, Rust e Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP, MeVeUm), atuação na CWI (OpenCode, Logos, MCP) e homelab no Galaxy M51.',
+        'Projetos públicos em Angular, Rust e Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP), atuação na CWI (OpenCode, Logos, MCP) e homelab no Galaxy M51.',
       articlesTitle: 'Artigos — Rafael Dias Garcia',
       articlesDescription:
         'Artigos técnicos e notas de estudo sobre engenharia de software, desenvolvimento fullstack, sistemas financeiros, testes automatizados, Java, Go e SQL.',
@@ -139,6 +148,15 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       filterHomelab: 'Homelab',
       showMore: 'Ver mais',
       showLess: 'Ver menos',
+      viewDetails: 'Ver detalhes',
+      backToProjects: 'Voltar aos projetos',
+      stackTitle: 'Stack',
+      relatedArticlesTitle: 'Artigos sobre este projeto',
+      previousProject: 'Projeto anterior',
+      nextProject: 'Próximo projeto',
+      adjacentProjectsLabel: 'Projetos adjacentes',
+      notFoundTitle: 'Projeto não encontrado',
+      notFoundBody: 'O endereço acessado não corresponde a nenhuma página de projeto.',
     },
     writing: {
       pageTitle: 'Artigos',
@@ -211,7 +229,7 @@ export const UI_COPY: Record<Locale, UiCopy> = {
         'Portfolio and technical writing by Rafael Dias Garcia. Fullstack Developer at CWI Software, Software Engineering undergraduate (UNIFIO), PIBIC/CNPq researcher, and open-source builder in Angular, Rust, and Python.',
       projectsTitle: 'Projects — Rafael Dias Garcia',
       projectsDescription:
-        'Public projects in Angular, Rust, and Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP, MeVeUm), CWI engineering work (OpenCode, Logos, MCP), and a Galaxy M51 home server.',
+        'Public projects in Angular, Rust, and Python (Tech Skills Brasil, Audile, Thoth, Beremiz, Partituras MCP), CWI engineering work (OpenCode, Logos, MCP), and a Galaxy M51 home server.',
       articlesTitle: 'Articles — Rafael Dias Garcia',
       articlesDescription:
         'Technical notes and articles on software engineering, fullstack development, financial systems, automated testing, Java, Go, and SQL.',
@@ -238,6 +256,15 @@ export const UI_COPY: Record<Locale, UiCopy> = {
       filterHomelab: 'Homelab',
       showMore: 'Show more',
       showLess: 'Show less',
+      viewDetails: 'Details',
+      backToProjects: 'Back to projects',
+      stackTitle: 'Stack',
+      relatedArticlesTitle: 'Articles about this project',
+      previousProject: 'Previous project',
+      nextProject: 'Next project',
+      adjacentProjectsLabel: 'Adjacent projects',
+      notFoundTitle: 'Project not found',
+      notFoundBody: 'The requested URL does not match any project page.',
     },
     writing: {
       pageTitle: 'Articles',

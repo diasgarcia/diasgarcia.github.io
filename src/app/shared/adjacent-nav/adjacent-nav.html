@@ -1,0 +1,39 @@
+@if (previous() || next()) {
+  <nav
+    class="adjacent-nav"
+    [attr.aria-label]="ariaLabel()"
+    [attr.data-testid]="testIdPrefix()"
+  >
+    <div class="nav-slot">
+      @if (previous(); as prev) {
+        <a
+          class="nav-link"
+          [attr.data-testid]="testIdPrefix() + '-prev'"
+          [routerLink]="prev.route"
+        >
+          <span class="nav-label">
+            <app-icon name="arrow-left" [size]="14" />
+            <span>{{ previousLabel() }}</span>
+          </span>
+          <span class="nav-title">{{ prev.title }}</span>
+        </a>
+      }
+    </div>
+
+    <div class="nav-slot is-end">
+      @if (next(); as nextItem) {
+        <a
+          class="nav-link"
+          [attr.data-testid]="testIdPrefix() + '-next'"
+          [routerLink]="nextItem.route"
+        >
+          <span class="nav-label">
+            <span>{{ nextLabel() }}</span>
+            <app-icon name="arrow-right" [size]="14" />
+          </span>
+          <span class="nav-title">{{ nextItem.title }}</span>
+        </a>
+      }
+    </div>
+  </nav>
+}

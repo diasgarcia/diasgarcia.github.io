@@ -23,51 +23,22 @@
   } @else if (article(); as post) {
     <article class="article-document" data-testid="article-document">
       <app-article-header [article]="post" />
-      <div
-        class="article-prose"
-        data-testid="article-prose"
-        [innerHTML]="safeHtml()"
-        (click)="onProseClick($event)"
-      ></div>
-      <app-article-pagination [previous]="neighbors().previous" [next]="neighbors().next" />
+      <app-markdown-prose
+        [html]="post.html"
+        proseTestId="article-prose"
+        lightboxTestIdPrefix="article-lightbox"
+      />
+      <app-adjacent-nav
+        [previous]="navLinks().previous"
+        [next]="navLinks().next"
+        [ariaLabel]="localeStore.copy().writing.adjacentArticlesLabel"
+        [previousLabel]="localeStore.copy().writing.previousArticle"
+        [nextLabel]="localeStore.copy().writing.nextArticle"
+        testIdPrefix="article-pagination"
+      />
       <app-article-comments [slug]="post.id" />
     </article>
   }
 
   <app-page-footer />
 </div>
-
-@if (lightboxImage(); as img) {
-  <div
-    class="lightbox-backdrop"
-    role="dialog"
-    aria-modal="true"
-    [attr.aria-label]="img.caption || localeStore.copy().writing.imagePreview"
-    data-testid="article-lightbox"
-    (click)="closeLightbox()"
-  >
-    <button
-      type="button"
-      class="lightbox-close"
-      data-testid="article-lightbox-close"
-      [attr.aria-label]="localeStore.copy().writing.closeImage"
-      (click)="closeLightbox(); $event.stopPropagation()"
-    >
-      <app-icon name="x" [size]="20" />
-    </button>
-
-    <figure class="lightbox-figure">
-      <img
-        class="lightbox-img"
-        data-testid="article-lightbox-img"
-        [src]="img.src"
-        [alt]="img.alt"
-      />
-      @if (img.caption) {
-        <figcaption class="lightbox-caption" data-testid="article-lightbox-caption">
-          {{ img.caption }}
-        </figcaption>
-      }
-    </figure>
-  </div>
-}

@@ -11,6 +11,7 @@
 
 # Arquivos gerados pelo prebuild de artigos e SEO
 /public/artigos
+/public/projetos
 /public/rss.xml
 /public/pt/rss.xml
 /public/sitemap.xml
